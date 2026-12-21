@@ -38,7 +38,7 @@
 
 ## 화면 캡처
 
-`screenshots/` 폴더에 있습니다.
+`screenshots/` 폴더에 있습니다. (`01`~`11`은 v1.0 리디자인 이전 캡처, `12`~`14`가 v1.1 배포 화면)
 
 | 파일 | 내용 |
 |---|---|
@@ -53,6 +53,9 @@
 | `09_mobile_home.png` | 모바일(390px) 홈 화면 |
 | `10_home_quick_ai_chat.png` | (v1.0 이전 화면) 홈 상단 AI 질문 바 + 우측 하단 플로팅 채팅 패널 |
 | `11_quick_space_apps_tab.png` | `Quick 스페이스 · 미니앱` 탭 — 공유 스페이스 카드 + 미니앱 4종 런처 (배포 URL 실제 화면) |
+| `12_v1.1_home_live.png` | **v1.1 리디자인** 홈 — 배포 URL(`/krm_demo`) 실제 화면 (1920×945) |
+| `13_v1.1_handover_live.png` | **v1.1 리디자인** 전자결재 > 업무인계·인수서 — 배포 URL 실제 화면 |
+| `14_v1.1_quick_space_apps_live.png` | **v1.1 리디자인** Quick 스페이스·미니앱 탭 — 배포 URL 실제 화면 |
 
 ## 동작 메모
 
