@@ -17,7 +17,7 @@ PROVIDERS = {
     },
     "Gemini": {
         "label": "Gemini (Google)",
-        "default_model": "gemini-2.5-flash",
+        "default_model": "gemini-3.5-flash-lite",
         "key_url": "https://aistudio.google.com/apikey",
     },
     "GPT": {
