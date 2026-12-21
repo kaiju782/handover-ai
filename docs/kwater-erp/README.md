@@ -3,7 +3,8 @@
 케이워터기술(주) 경영지원본부의 사내 경영관리·인수인계 포털을 본떠 만든 **단일 파일 HTML/CSS/JS 시연 화면**입니다.
 외부 라이브러리·CDN·서버 없이 `index.html` 하나로 동작하며, GitHub Pages(`docs/`)에서 바로 열립니다.
 
-- 배포 주소: <https://kaiju782.github.io/handover-ai/kwater-erp/>
+- **현재 접속 주소(Streamlit 내장)**: <https://handover-ai-egtb9b3xsikqjcavpmyhvd.streamlit.app/krm_demo>
+- GitHub Pages 예정 주소: <https://kaiju782.github.io/handover-ai/kwater-erp/> — `docs/`에 파일은 올라가 있으나, GitHub App에 Pages/Workflows 권한이 없어 API 활성화가 403으로 막힘. 저장소 Settings → Pages에서 Source를 `main` / `/docs`로 한 번 설정하면 위 주소로 바로 열립니다.
 - 진입점: `docs/index.html` → `./kwater-erp/`로 이동
 - 제작일: 2026-12-22 · 12/23(수) 팀 미팅 시연 준비용
 

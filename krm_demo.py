@@ -1,8 +1,7 @@
 """kRM 시연용 사내 업무포털 — docs/kwater-erp/index.html을 Streamlit 화면에 내장해 보여 준다.
 
-GitHub Pages가 막혀 있을 때를 위한 대체 접속 경로:
-  - 이 페이지: https://handover-ai-egtb9b3xsikqjcavpmyhvd.streamlit.app/krm_demo
-  - 전체 화면(정적 서빙): https://handover-ai-egtb9b3xsikqjcavpmyhvd.streamlit.app/app/static/kwater-erp/index.html
+접속 URL: https://handover-ai-egtb9b3xsikqjcavpmyhvd.streamlit.app/krm_demo
+(GitHub Pages API는 GitHub App 권한 부족으로 403 — docs/kwater-erp/ 파일은 Pages 활성화 시 그대로 사용 가능)
 """
 from __future__ import annotations
 
@@ -27,12 +26,11 @@ st.markdown(
       .krm-bar { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;
                  background:#071d38; color:#dbeafe; border-radius:8px; padding:8px 12px; font-size:12.5px;
                  margin-bottom:8px; }
-      .krm-bar a { color:#7dd3fc; font-weight:700; text-decoration:none; }
-      .krm-bar a:hover { text-decoration:underline; }
+      .krm-bar span.hint { color:#9fb8d2; font-size:11.5px; }
     </style>
     <div class="krm-bar">
       <span>🏢 <b>K-water 기술 | 경영관리시스템(kRM)</b> 시연 화면 — 케이워터기술(주) 실제 내부 시스템이 아닌 시연용 UI입니다.</span>
-      <a href="/app/static/kwater-erp/index.html" target="_blank" rel="noopener">전체 화면으로 열기 ↗</a>
+      <span class="hint">Streamlit 내장 보기 · 전체 화면은 브라우저 F11</span>
     </div>
     """,
     unsafe_allow_html=True,
