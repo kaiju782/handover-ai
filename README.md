@@ -7,9 +7,12 @@
 | 📋 인수인계 현황 | 항목별 진행 상태(시작 전 · 작업 중 · 확인 대기 · 완료), 담당 인계자, 항목별 메모·질문 |
 | 💬 전체 채팅 | 인계자 1·2·3과 인수자가 함께 보는 대화방 (4초마다 자동 새로고침) |
 | 🤖 AI 도우미 | 현황 요약 · 인수자가 꼭 확인할 질문 3개 · 자유 질문 |
+| 📊 계약 현황 대시보드 | 케이워터기술(주) 나라장터 공개 계약 19건(2024~2026) · 계약 현황 요약·상세 목록·AI 에이전트 (`dashboard.py`) |
 | 📄 문서로 인수인계서 만들기 | 부가 기능(`doc_tool.py`) — 자료를 올리면 인수인계서 초안을 만드는 기존 handover-ai 도구 |
 
-- 입구는 `app.py`이고 `st.navigation`으로 두 화면(`portal_home.py`, `doc_tool.py`)을 묶습니다.
+- 입구는 `app.py`이고 `st.navigation`으로 세 화면(`portal_home.py`, `dashboard.py`, `doc_tool.py`)을 묶습니다.
+- 포털 현황판 기본 예시 5개 항목은 케이워터기술(주) 경영지원본부 공개 계약 기록 기반입니다. (`portal_db.py`의 `SEED_VERSION`이 바뀌면 기존 portal.db의 예시가 한 번 갈립니다.)
+- 시연용 예시 서류는 `samples/kwater/`에 있습니다 — 업무인계·인수서 빈서식([별지 제12호서식] 재현), 경영지원본부 작성예시, 공개계약 대장(2024~2026, 19건 xlsx).
 
 ## AI 설정 (임시 → 최종)
 - 지금은 왼쪽 사이드바에서 **Claude · Gemini · GPT** 중 하나를 골라 API 키를 넣으면 AI 기능이 움직입니다. 키는 브라우저 세션에만 머물고 서버에 저장하지 않습니다.
@@ -155,11 +158,17 @@ streamlit run app.py
 
 ```
 handover-ai/
-├─ app.py            # Streamlit 화면 (4단계 워크플로우)
+├─ app.py            # Streamlit 입구 (st.navigation: 포털 · 대시보드 · 문서 도구)
+├─ portal_home.py    # 인수인계 포털 (현황판 · 채팅 · AI 도우미)
+├─ portal_db.py      # 포털 저장소(SQLite portal.db) · 시드 버전 관리
+├─ portal_ai.py      # AI 호출부 (Claude · Gemini · GPT → 추후 AWS Quick)
+├─ dashboard.py      # 계약 현황 대시보드 (계약 19건 · AI 에이전트 탭)
+├─ kwater_contracts.py # 케이워터기술(주) 나라장터 공개 계약 기록 19건 데이터
 ├─ parsers.py        # 파일 추출(HWP/HWPX/PDF/DOCX/XLSX/XLS/CSV/TXT/ZIP) · 자동 분류 · 마스킹
 ├─ llm.py            # 실제 API 어댑터 + 프롬프트(분석·검수·최종) + 데모 생성기
 ├─ exporters.py      # Markdown / Word(.docx) 변환
 ├─ verify.py         # 파싱·대조·유동질문·검수·최종본 자체 점검 스크립트
+├─ samples/          # 수행계획서 샘플 · kwater/ 시연용 예시 서류(인수인계서 빈서식·작성예시·계약대장)
 ├─ requirements.txt
 └─ README.md
 ```

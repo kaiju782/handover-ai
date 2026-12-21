@@ -81,7 +81,7 @@ _STATUS_CLASS = {
 _HERO = (
     '<div class="portal-hero">'
     '<div class="portal-title">🔄 경영사무 인수인계 포털</div>'
-    '<div class="portal-sub">인계자 1·2·3과 인수자가 한 곳에서 — 인수인계 현황 공유 · 질문 · 채팅</div>'
+    '<div class="portal-sub">케이워터기술(주) 경영지원본부 시연 · 인계자 1·2·3과 인수자가 한 곳에서 — 인수인계 현황 공유 · 질문 · 채팅</div>'
     '</div>'
 )
 
@@ -285,7 +285,7 @@ def render_board() -> None:
 
     with st.expander("➕ 새 인수인계 항목 올리기", expanded=(total == 0)):
         with st.form("add_item_form", clear_on_submit=True):
-            n_title = st.text_input("항목 제목", placeholder="예: 월간 지출결의 정리")
+            n_title = st.text_input("항목 제목", placeholder="예: '27년 본사 사옥 시설관리(청소) 용역 계약 인계")
             n_detail = st.text_area(
                 "내용 — 인수자가 알아야 할 절차·파일 위치·담당자를 적어 주세요", height=90
             )
@@ -313,7 +313,7 @@ def render_board() -> None:
     for it in items:
         render_item(it, counts.get(it["id"], 0))
 
-    st.caption("처음 들어 있을 때 보이는 5개 항목은 화면 예시예요. 고치거나 지우고 우리 팀 항목으로 채워 주세요.")
+    st.caption("처음 들어 있을 때 보이는 5개 항목은 케이워터기술(주) 경영지원본부 공개 계약 기록 기반 예시예요. 고치거나 지우고 우리 팀 항목으로 채워 주세요.")
 
 
 # ---------------------------------------------------------------------------

@@ -1,98 +1,67 @@
-"""계약 현황 대시보드 (예시 데이터).
+"""계약 현황 대시보드 — 케이워터기술(주) 나라장터 공개 계약 기록 19건 (2024~2026).
 
 공공기관 계약 현황 대시보드(빅스데이터 Tableau 구축 사례)를 참고해 만든 화면.
-- 위: 예정가격 / 최초 계약 금액 / 최종 계약 금액 타일
-- 왼쪽: 본부별 계약 현황 · 계약자별 계약 현황 Top N
+- 위: 계약 건수 · 예정가격 · 최초 계약 금액 · 최종 계약 금액 타일
+- 왼쪽: 소관 본부별 계약 현황 · 계약자별 계약 현황 Top N
 - 오른쪽: 계약서 구분 · 계약 종류 · 계약 구분 도넛, 계약 방법 · 평균 계약 기간 막대
 - 두 번째 탭: 계약 상세 목록
+- 세 번째 탭: AI 에이전트 (요약 · 다시 확인할 계약 · 질문 3개 · 자유 질문)
 
-모든 수치는 화면 구성을 위한 가상 예시 데이터입니다.
+데이터 출처: 나라장터 공개 계약 기록 기반 (2024~2026, 케이워터기술 주식회사) · 일부 부서/예정가격은 시연용 보완
+- 계약명·계약번호·공고번호·계약상대자·계약방법·계약금액·계약기간: 공개 계약 기록 원문
+- 예정가격: 공개 공고·개찰 자료 또는 공식 낙찰률 역산(수차발전기 영상 1건만 시연용 보완)
+- 소관 본부·계약 구분·정보화 사업 구분: 계약명 기준 시연용 분류
+- '27년 본사 사옥 시설관리(청소) 용역은 원 기록에 체결일이 없어 등록일(2026-12-18)을 체결일로 표기
 """
 from __future__ import annotations
-
-import random
-from datetime import date
 
 import pandas as pd
 import streamlit as st
 
 import portal_ai as ai
+from kwater_contracts import CONTRACTS, SUMMARY
 
 st.set_page_config(page_title="계약 현황 대시보드", layout="wide")
 
 # ---------------------------------------------------------------------------
-# 예시 데이터 만들기 (매번 같은 결과가 나오도록 고정 시드)
+# 케이워터기술(주) 공개 계약 기록 19건 → 화면용 표
 # ---------------------------------------------------------------------------
-BONBU = ["수도운영본부", "수자원본부", "에너지본부", "경영본부", "건설본부"]
-VENDORS = [
-    "한빛정보통신(주)", "대운건설(주)", "청우엔지니어링", "미래테크(주)", "세종전기(주)",
-    "우리시스템즈", "다산엔지니어링(주)", "하나환경(주)", "태백건설(주)", "한국계측기(주)",
-    "보성산업(주)", "경일기계(주)", "나노솔루션", "모아테크(주)", "대성플랜트(주)",
-    "유진테크(주)", "선진엔지니어링", "에이원시스템(주)",
-]
-SUBJECTS = {
-    "공사": ["정수장 여과설비 개선", "노후관 교체", "배수지 보수", "댐 계측설비 설치", "솔라 수중설비 보강"],
-    "용역": ["정보시스템 유지관리", "설계 용역", "안전점검 용역", "수질 분석 용역", "경영 컨설팅"],
-    "물품": ["펌프 구매", "수질 계측기 구매", "전기설비 구매", "사무용 장비 구매", "배관 자재 구매"],
-    "기타": ["보험 가입", "임차", "연료 구매", "폐기물 처리"],
-}
+SOURCE_BADGE = "나라장터 공개 계약 기록 기반 (2024~2026, 케이워터기술 주식회사) · 일부 부서/예정가격은 시연용 보완"
+BONBU = ["경영지원본부", "인프라개선본부"]
 
 
-def make_example_contracts(n: int = 150) -> pd.DataFrame:
-    rnd = random.Random(20261221)
+def make_kwater_contracts() -> pd.DataFrame:
+    """나라장터 공개 계약 기록 19건을 대시보드 열 이름에 맞춰 돌려준다."""
     rows = []
-    for i in range(n):
-        year = rnd.choices([2024, 2025, 2026], weights=[38, 52, 60])[0]
-        month = rnd.randint(1, 12 if year < 2026 else 11)
-        day = rnd.randint(1, 28)
-        kind = rnd.choices(["공사", "용역", "물품", "기타"], weights=[30, 38, 22, 10])[0]
-        method = rnd.choices(
-            ["일반경쟁", "제한경쟁", "지명경쟁", "수의계약"],
-            weights=[35, 30, 10, 25] if kind == "공사" else [30, 25, 5, 40],
-        )[0]
-        bonbu = rnd.choices(BONBU, weights=[30, 24, 18, 16, 12])[0]
-        vendor = rnd.choice(VENDORS)
-        sheet = rnd.choices(["총액계약", "단가계약"], weights=[65, 35])[0]
-        구분 = rnd.choices(["신규", "변경", "계속"], weights=[70, 20, 10])[0]
-        info = rnd.random() < 0.16
-        expect = rnd.randint(30_000_000, 2_500_000_000) // 100_000 * 100_000
-        first = int(expect * rnd.uniform(0.85, 0.995)) // 100_000 * 100_000
-        if 구분 == "변경":
-            final = int(first * rnd.uniform(1.05, 1.25)) // 100_000 * 100_000
-        else:
-            final = first
-        days = {
-            "공사": rnd.randint(150, 540),
-            "용역": rnd.randint(90, 360),
-            "물품": rnd.randint(30, 120),
-            "기타": rnd.randint(30, 180),
-        }[kind]
-        subject = rnd.choice(SUBJECTS[kind])
+    for c in CONTRACTS:
         rows.append(
             {
-                "계약번호": f"K{year}-{i + 1:03d}",
-                "계약명": f"{year}년 {subject}",
-                "체결일": date(year, month, day),
-                "년도": year,
-                "사업본부": bonbu,
-                "계약자": vendor,
-                "계약서 구분": sheet,
-                "계약 종류": kind,
-                "계약 구분": 구분,
-                "계약 방법": method,
-                "정보화 사업": "정보화" if info else "일반",
-                "예정가격": expect,
-                "최초 계약금액": first,
-                "최종 계약금액": final,
-                "계약기간(일)": days,
+                "계약번호": c["계약번호"],
+                "공고번호": c["공고번호"] or "-",
+                "계약명": c["계약명"],
+                "체결일": c["체결일"],
+                "년도": c["년도"],
+                "소관 본부": c["소관본부"],
+                "계약자": c["계약상대자"],
+                "계약서 구분": c["계약서구분"],
+                "계약 종류": c["계약종류"],
+                "계약 구분": c["계약구분"],
+                "계약 방법": c["계약방법"],
+                "정보화 사업": c["정보화사업"],
+                "예정가격": c["예정가격"],
+                "예정가격 근거": c["예정가격근거"],
+                "최초 계약금액": c["계약금액"],
+                "최종 계약금액": c["계약금액"],
+                "계약기간(일)": c["계약기간"],
+                "사업계열": c["사업계열"],
+                "비고": c["비고"],
             }
         )
-    df = pd.DataFrame(rows).sort_values("체결일").reset_index(drop=True)
-    return df
+    return pd.DataFrame(rows).sort_values(["체결일", "계약번호"]).reset_index(drop=True)
 
 
 if "contracts" not in st.session_state:
-    st.session_state["contracts"] = make_example_contracts()
+    st.session_state["contracts"] = make_kwater_contracts()
 df = st.session_state["contracts"]
 
 # ---------------------------------------------------------------------------
@@ -105,6 +74,8 @@ st.markdown(
                   display:flex; justify-content:space-between; align-items:center;}
     .dash-header h2 {margin:0; font-size:22px; color:#fff;}
     .dash-header span {font-size:13px; opacity:.85;}
+    .src-badge {background:#f1f5f9; border:1px solid #d8dee8; border-top:none; border-radius:0 0 10px 10px;
+                padding:7px 22px; font-size:12.5px; color:#475569; margin-bottom:10px;}
     .kpi-row {display:flex; gap:14px; margin:14px 0 4px;}
     .kpi {flex:1; border:1px solid #d8dee8; border-radius:10px; padding:14px 16px; background:#fff;}
     .kpi.dark {background:#123a6b; color:#fff; border-color:#123a6b;}
@@ -133,11 +104,12 @@ st.markdown(
 )
 
 st.markdown(
-    """
+    f"""
     <div class="dash-header">
       <h2>📊 경영사무 계약 현황 대시보드</h2>
-      <span>예시 데이터 · 케이워터 제안 데모 (실제 계약 자료 아님)</span>
+      <span>케이워터기술(주) · 2024~2026 공개 계약 {len(df)}건</span>
     </div>
+    <div class="src-badge">📎 출처: {SOURCE_BADGE}</div>
     """,
     unsafe_allow_html=True,
 )
@@ -149,7 +121,7 @@ c1, c2, c3, _ = st.columns([1.2, 1.2, 1.4, 2.2])
 years = sorted(df["년도"].unique().tolist())
 sel_year = c1.selectbox("계약 체결 연도", ["전체"] + [str(y) for y in years])
 sel_info = c2.selectbox("정보화 사업", ["전체", "정보화", "일반"])
-sel_bonbu = c3.selectbox("사업본부", ["전체"] + BONBU)
+sel_bonbu = c3.selectbox("소관 본부", ["전체"] + BONBU)
 
 dff = df.copy()
 if sel_year != "전체":
@@ -157,7 +129,7 @@ if sel_year != "전체":
 if sel_info != "전체":
     dff = dff[dff["정보화 사업"] == sel_info]
 if sel_bonbu != "전체":
-    dff = dff[dff["사업본부"] == sel_bonbu]
+    dff = dff[dff["소관 본부"] == sel_bonbu]
 
 
 def won(v: float) -> str:
@@ -251,13 +223,13 @@ def build_contract_context(frame: pd.DataFrame) -> str:
     n = len(frame)
     se, sf, so = frame["예정가격"].sum(), frame["최초 계약금액"].sum(), frame["최종 계약금액"].sum()
     L = [
-        f"[조회 조건] 연도={sel_year}, 정보화 사업={sel_info}, 사업본부={sel_bonbu} ({n}건, 예시 데이터)",
+        f"[조회 조건] 연도={sel_year}, 정보화 사업={sel_info}, 소관 본부={sel_bonbu} ({n}건, 케이워터기술(주) 나라장터 공개 계약 기록 기반)",
         f"[총괄] 예정가격 {won(se)}, 최초 계약금액 {won(sf)}, 최종 계약금액 {won(so)}, "
         f"최초 대비 {(so - sf) / sf * 100 if sf else 0:+.2f}%, 예정가격 대비 체결률 {sf / se * 100 if se else 0:.1f}%",
         "",
-        "[본부별 최종 계약금액]",
+        "[소관 본부별 최종 계약금액]",
     ]
-    for k, v in frame.groupby("사업본부")["최종 계약금액"].agg(["sum", "count"]).sort_values("sum", ascending=False).iterrows():
+    for k, v in frame.groupby("소관 본부")["최종 계약금액"].agg(["sum", "count"]).sort_values("sum", ascending=False).iterrows():
         L.append(f"- {k}: {won(v['sum'])} ({int(v['count'])}건)")
 
     for col in ("계약 종류", "계약 방법", "계약 구분", "계약서 구분"):
@@ -271,24 +243,34 @@ def build_contract_context(frame: pd.DataFrame) -> str:
         L.append(f"- {k}: {won(v['sum'])} ({int(v['count'])}건)")
 
     L.append("")
-    L.append("[금액이 늘어난 변경 계약 상위 10 (최초→최종)]")
-    chg = frame[frame["최종 계약금액"] > frame["최초 계약금액"]].copy()
-    chg["증가액"] = chg["최종 계약금액"] - chg["최초 계약금액"]
-    chg = chg.sort_values("증가액", ascending=False).head(10)
-    if chg.empty:
+    L.append("[연도별 갱신 사업 금액 변화 (같은 사업 계열, 체결일 순)]")
+    series = frame[frame["사업계열"].astype(str).str.len() > 0].sort_values("체결일")
+    if series.empty:
         L.append("- 없음")
-    for _, r in chg.iterrows():
+    prev: dict[str, float] = {}
+    for _, r in series.iterrows():
+        key = r["사업계열"]
+        amount = float(r["최종 계약금액"])
+        line = f"- {key} / {r['년도']}년 {r['계약명']} / {r['계약자']} / {won(amount)}"
+        if key in prev and prev[key]:
+            line += f" (전년 대비 {(amount - prev[key]) / prev[key] * 100:+.1f}%)"
+        L.append(line)
+        prev[key] = amount
+
+    L.append("")
+    L.append("[예정가격 대비 체결률이 낮은 계약 상위 5]")
+    low = frame.assign(체결률=frame["최종 계약금액"] / frame["예정가격"] * 100).sort_values("체결률").head(5)
+    for _, r in low.iterrows():
         L.append(
-            f"- {r['계약번호']} {r['계약명']} / {r['사업본부']} / {r['계약자']} / "
-            f"{won(r['최초 계약금액'])}→{won(r['최종 계약금액'])} (+{won(r['증가액'])}, "
-            f"{r['증가액'] / r['최초 계약금액'] * 100:.1f}%) / {r['계약 방법']}"
+            f"- {r['계약번호']} {r['계약명']} / {r['계약자']} / {r['계약 방법']} / "
+            f"체결률 {r['체결률']:.1f}% ({won(r['예정가격'])} 대비 {won(r['최종 계약금액'])}, 근거: {r['예정가격 근거']})"
         )
 
     L.append("")
     L.append("[최종 계약금액 상위 10 계약]")
     for _, r in frame.sort_values("최종 계약금액", ascending=False).head(10).iterrows():
         L.append(
-            f"- {r['계약번호']} {r['계약명']} / {r['사업본부']} / {r['계약자']} / {r['계약 종류']} / "
+            f"- {r['계약번호']} {r['계약명']} / {r['소관 본부']} / {r['계약자']} / {r['계약 종류']} / "
             f"{r['계약 방법']} / {won(r['최종 계약금액'])} / 기간 {int(r['계약기간(일)'])}일 / {r['체결일']}"
         )
     return "\n".join(L)
@@ -313,7 +295,7 @@ st.markdown(
       <div class="kpi"><div class="lab">계약 건수</div><div class="val">{len(dff):,}건</div>
         <div class="sub">예정가격 대비 체결률 {(sum_first / sum_expect * 100 if sum_expect else 0):.1f}%</div></div>
       <div class="kpi"><div class="lab">예정가격</div><div class="val">{won(sum_expect)}</div>
-        <div class="sub">기초금액 합계</div></div>
+        <div class="sub">공개 공고 기준 합계 (일부 낙찰률 역산)</div></div>
       <div class="kpi"><div class="lab">최초 계약 금액</div><div class="val">{won(sum_first)}</div>
         <div class="sub">예정가격 대비 {((sum_first - sum_expect) / sum_expect * 100 if sum_expect else 0):+.1f}%</div></div>
       <div class="kpi dark"><div class="lab">최종 계약 금액</div><div class="val">{won(sum_final)}</div>
@@ -330,10 +312,10 @@ with tab1:
 
     with left:
         by_bonbu = (
-            dff.groupby("사업본부")["최종 계약금액"].sum().sort_values(ascending=False).items()
+            dff.groupby("소관 본부")["최종 계약금액"].sum().sort_values(ascending=False).items()
         )
         st.markdown(
-            '<div class="panel"><h4>본부별 계약 현황</h4>'
+            '<div class="panel"><h4>소관 본부별 계약 현황</h4>'
             + bars_html([(k, v) for k, v in by_bonbu])
             + "</div>",
             unsafe_allow_html=True,
@@ -392,14 +374,14 @@ with tab1:
         )
 
 with tab2:
-    st.caption(f"{len(dff):,}건 · 최종 계약금액 큰 순")
+    st.caption(f"{len(dff):,}건 · 최종 계약금액 큰 순 · {SOURCE_BADGE}")
     show = dff.sort_values("최종 계약금액", ascending=False).copy()
     show["예정가격(만원)"] = (show["예정가격"] / 1e4).round(0)
     show["최초 계약금액(만원)"] = (show["최초 계약금액"] / 1e4).round(0)
     show["최종 계약금액(만원)"] = (show["최종 계약금액"] / 1e4).round(0)
     cols = [
-        "계약번호", "체결일", "계약명", "사업본부", "계약자", "계약서 구분", "계약 종류",
-        "계약 구분", "계약 방법", "예정가격(만원)", "최초 계약금액(만원)", "최종 계약금액(만원)",
+        "계약번호", "공고번호", "체결일", "계약명", "소관 본부", "계약자", "계약서 구분", "계약 종류",
+        "계약 구분", "계약 방법", "예정가격(만원)", "예정가격 근거", "최초 계약금액(만원)", "최종 계약금액(만원)",
         "계약기간(일)", "정보화 사업",
     ]
     st.dataframe(show[cols], width="stretch", hide_index=True)
@@ -408,8 +390,8 @@ with tab2:
 with tab3:
     ready = bool(API_KEY and MODEL)
     st.caption(
-        f"지금 필터 기준(연도 {sel_year} · 정보화 {sel_info} · 본부 {sel_bonbu})의 계약 자료만 읽어서 답해요. "
-        "예시 데이터 기준입니다."
+        f"지금 필터 기준(연도 {sel_year} · 정보화 {sel_info} · 소관 본부 {sel_bonbu})의 계약 자료만 읽어서 답해요. "
+        "나라장터 공개 계약 기록(2024~2026) 기준이며 일부 부서/예정가격은 시연용 보완값입니다."
     )
     if not ready:
         st.info("왼쪽 사이드바 **🤖 AI 설정 (임시)** 에 API 키를 넣으면 AI 에이전트가 바로 움직여요.")
@@ -422,7 +404,7 @@ with tab3:
     with st.form("dash_ai_form", clear_on_submit=True):
         question = st.text_input(
             "AI에게 물어보기", key="dash_ai_question",
-            placeholder="예: 수의계약 비중이 큰 본부는 어디야? / 금액이 많이 늘어난 계약만 보여 줘",
+            placeholder="예: 수의계약 비중이 큰 본부는 어디야? / 임차료가 많이 오른 계약만 보여 줘",
             label_visibility="collapsed",
         )
         ask_button = st.form_submit_button("질문하기", disabled=not ready)
@@ -435,14 +417,15 @@ with tab3:
             if ask_summary:
                 title = "📝 계약 현황 요약"
                 prompt = (
-                    "아래 계약 현황 자료를 보고 ① 총괄 현황 ② 본부별 특징 ③ 눈에 띄는 점(상위 계약자·변경 계약 등)을 "
+                    "아래 계약 현황 자료를 보고 ① 총괄 현황 ② 소관 본부별 특징 ③ 눈에 띄는 점(상위 계약자·연도별 갱신 계약 금액 변화·체결률 등)을 "
                     "3~5개의 짧은 불릿으로 요약해 주세요. 숫자는 자료에 있는 값만 쓰세요.\n\n" + context
                 )
             elif ask_risk:
                 title = "🔎 다시 확인할 계약"
                 prompt = (
                     "아래 계약 현황 자료에서 담당자가 다시 확인해 볼 만한 계약을 3~5개 골라 주세요. "
-                    "최초 대비 최종 금액이 크게 늘어난 변경 계약, 특정 계약자 쏠림, 예정가격 대비 체결률이 낮은 건 등을 근거로 쓰고, "
+                    "연도별 갱신 계약의 금액 상승(청소 용역·단체보험·클라우드 임차료), 특정 계약자 쏠림, "
+                    "예정가격 대비 체결률이 낮은 건, 수의계약 비중 등을 근거로 쓰고, "
                     "각각 왜 눈여겨봐야 하는지 한 줄씩 덧붙여 주세요.\n\n" + context
                 )
             elif ask_q3:
@@ -474,6 +457,10 @@ with tab3:
             st.caption(result["model"])
 
 st.markdown(
-    '<div class="note">※ 위 수치는 화면 구성을 위한 가상 예시 데이터입니다. 실제 계약 자료가 아닙니다.</div>',
+    '<div class="note">※ 출처: 나라장터 공개 계약 기록 기반 (2024~2026, 케이워터기술 주식회사 19건 · 합계 43억 4,337만원; 2024.1.1.~2026.12.20. 등록분). '
+    '예정가격은 공개 공고·개찰 자료 또는 공식 낙찰률 역산값이며 수차발전기 분해점검 교육용 영상 1건만 시연용 보완값입니다. '
+    '소관 본부·계약 구분·정보화 사업 구분은 계약명 기준 시연용 분류입니다. '
+    '최초·최종 계약금액은 공개 계약 기록의 계약금액을 그대로 사용했습니다. '
+    "'27년 본사 사옥 시설관리(청소) 용역은 원 기록에 체결일이 없어 등록일(2026-12-18)을 체결일로 표기했습니다.</div>",
     unsafe_allow_html=True,
 )
