@@ -29,7 +29,7 @@ st.markdown(
       .krm-bar span.hint { color:#9fb8d2; font-size:11.5px; }
       /* 내장 iframe을 현재 창 높이에 맞춰 kRM 화면 내부가 스크롤되게 한다.
          (우측 하단 플로팅 'Quick AI 비서' 버튼이 Streamlit 내장 화면에서도 항상 보이도록) */
-      div.stElementContainer:has(iframe[title="st.iframe"]) { height: calc(100vh - 122px) !important; min-height: 520px; }
+      div.stElementContainer:has(iframe[title="st.iframe"]) { height: calc(100vh - 122px) !important; flex: 0 0 auto !important; min-height: 520px; }
       iframe[title="st.iframe"] { height: 100% !important; }
     </style>
     <div class="krm-bar">
