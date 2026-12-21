@@ -1,0 +1,2144 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K-water 기술 | 경영관리시스템(kRM) · 경영지원본부</title>
+<style>
+:root{
+  --navy:#0b2c54;--navy-2:#0e4278;--navy-3:#071d38;
+  --aqua:#00a3d9;--aqua-2:#0087bb;--aqua-soft:#e6f7fd;
+  --bg:#eef3f8;--card:#ffffff;--line:#d8e2ee;--line-2:#e9eff6;
+  --text:#17202d;--muted:#5d6d81;--muted-2:#8493a6;
+  --blue:#1d5fbf;--blue-soft:#e8f1fc;
+  --green:#0f7a52;--green-soft:#e6f5ee;
+  --amber:#9a5600;--amber-soft:#fff4dd;--amber-line:#efc58a;
+  --red:#b3261e;--red-soft:#fdebea;--red-line:#f0b3ae;
+  --purple:#5b4bb7;--purple-soft:#efecfb;
+  --radius:10px;--shadow:0 1px 2px rgba(15,35,60,.05),0 4px 14px rgba(15,35,60,.05);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR","Segoe UI",sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
+body.no-scroll{overflow:hidden}
+button,input,select,textarea{font-family:inherit;font-size:inherit}
+button{cursor:pointer}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+.hidden{display:none!important}
+.header-wrap{position:sticky;top:0;z-index:60}
+.topbar{height:30px;background:var(--navy-3);color:#b9cde3;font-size:11.5px;display:flex;align-items:center;justify-content:space-between;padding:0 20px}
+.topbar-links{display:flex;gap:15px;align-items:center}
+.topbar a,.topbar button.tlink{color:#c6d7ea;border:0;background:none;padding:0;font-size:11.5px}
+.topbar a:hover,.topbar button.tlink:hover{color:#fff;text-decoration:underline}
+.topbar-right{display:flex;gap:14px;align-items:center;color:#9fb8d2}
+.main-header{height:66px;background:linear-gradient(90deg,#092442 0%,#0d3d6f 55%,#0c5888 100%);color:#fff;display:flex;align-items:center;gap:16px;padding:0 20px;border-bottom:3px solid var(--aqua);box-shadow:0 2px 8px rgba(7,30,59,.18)}
+.mobile-menu-btn{display:none;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;border-radius:6px;width:34px;height:34px;font-size:17px;align-items:center;justify-content:center;flex-shrink:0}
+.brand{display:flex;align-items:center;gap:10px;cursor:pointer;flex-shrink:0}
+.brand-mark{width:36px;height:36px;display:grid;place-items:center;flex-shrink:0}
+.brand-text strong{display:block;font-size:19px;letter-spacing:-.4px;line-height:1.15;font-weight:800}
+.brand-sub{display:block;font-size:11.5px;color:#b7d8f0;margin-top:3px;letter-spacing:.1px}
+.brand-divider{width:1px;height:30px;background:rgba(255,255,255,.23);margin:0 2px}
+.header-search{margin-left:auto;position:relative;width:270px;flex-shrink:1}
+.header-search input{width:100%;height:34px;border-radius:18px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.13);color:#fff;padding:0 36px 0 14px;outline:none;font-size:12.5px}
+.header-search input::placeholder{color:#b9d3ea}
+.header-search input:focus{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.6)}
+.header-search .s-ico{position:absolute;right:12px;top:7px;color:#cfe3f5;font-size:14px;pointer-events:none}
+.search-dropdown{position:absolute;top:40px;left:0;right:0;background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 10px 28px rgba(5,20,40,.22);z-index:75;overflow:hidden;display:none;color:var(--text)}
+.search-dropdown.open{display:block}
+.search-dropdown .sd-head{padding:7px 12px;font-size:10.5px;color:var(--muted-2);background:#f6f9fc;border-bottom:1px solid var(--line-2);font-weight:700}
+.search-result{display:flex;gap:8px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line-2);cursor:pointer;font-size:12.5px}
+.search-result:last-child{border-bottom:0}
+.search-result:hover{background:#f1f8fe}
+.search-result .sr-type{font-size:10px;font-weight:700;border-radius:4px;padding:1px 5px;background:#e9f2fb;color:#23619c;flex-shrink:0}
+.search-result .sr-type.contract{background:#eaf7ef;color:#0c6a48}
+.search-result .sr-label{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.header-right{display:flex;align-items:center;gap:9px;flex-shrink:0}
+.quick-badge{display:flex;align-items:center;gap:7px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:20px;padding:6px 12px;font-size:11.5px;white-space:nowrap;transition:.15s}
+.quick-badge:hover{background:rgba(255,255,255,.2)}
+.quick-badge .q-label{color:#cfe4f7}
+.quick-badge .q-status{font-weight:700}
+.quick-badge .dot{width:8px;height:8px;border-radius:50%;background:#f3b23a;box-shadow:0 0 0 3px rgba(243,178,58,.22);flex-shrink:0}
+.quick-badge.connected{background:rgba(16,185,129,.22);border-color:rgba(110,231,183,.6)}
+.quick-badge.connected .dot{background:#34d399;box-shadow:0 0 0 3px rgba(52,211,153,.22)}
+.icon-btn{position:relative;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);color:#fff;font-size:15px;display:grid;place-items:center}
+.icon-btn:hover{background:rgba(255,255,255,.2)}
+.icon-btn .noti-dot{position:absolute;top:-3px;right:-3px;background:#e74a3b;color:#fff;font-size:9px;font-weight:800;border-radius:9px;min-width:16px;height:16px;display:grid;place-items:center;padding:0 3px;border:1.5px solid #0d3f74}
+.icon-btn.read .noti-dot{display:none}
+.user-chip{display:flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.26);background:rgba(255,255,255,.1);color:#fff;border-radius:22px;padding:4px 10px 4px 4px;text-align:left}
+.user-chip:hover{background:rgba(255,255,255,.2)}
+.user-chip .avatar{width:27px;height:27px;border-radius:50%;background:linear-gradient(135deg,#22b3e0,#0078ad);color:#fff;display:grid;place-items:center;font-size:11.5px;font-weight:800;flex-shrink:0}
+.user-chip .u-text strong{display:block;font-size:11.5px;line-height:1.2;font-weight:700}
+.user-chip .u-text small{display:block;font-size:10px;color:#bad5ec;line-height:1.25}
+.dropdown{position:fixed;top:102px;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 32px rgba(5,20,40,.22);z-index:85;width:310px;overflow:hidden;display:none;color:var(--text)}
+.dropdown.open{display:block}
+#notiDropdown{right:92px}
+#userDropdown{right:20px;width:250px}
+.dd-head{padding:10px 13px;background:#f5f9fd;border-bottom:1px solid var(--line-2);font-size:12px;font-weight:700;color:var(--navy);display:flex;justify-content:space-between;align-items:center}
+.dd-item{padding:9px 13px;border-bottom:1px solid var(--line-2);font-size:12px;cursor:pointer;line-height:1.45}
+.dd-item:last-child{border-bottom:0}
+.dd-item:hover{background:#f4fafe}
+.dd-item .dd-meta{font-size:10.5px;color:var(--muted-2);margin-top:2px}
+.dd-item strong{color:#1f3652}
+.dd-btn{width:100%;border:0;background:#fff;text-align:left;padding:9px 13px;font-size:12.5px;color:#2d4158;border-bottom:1px solid var(--line-2);display:flex;justify-content:space-between;align-items:center}
+.dd-btn:last-child{border-bottom:0}
+.dd-btn:hover{background:#f4fafe}
+.dd-btn.danger{color:var(--red)}
+.subbar{height:40px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 20px;font-size:12px;color:var(--muted)}
+.breadcrumb b{color:var(--navy);font-weight:700}
+.subbar-right{display:flex;align-items:center;gap:18px}
+.mode-switch{display:flex;align-items:center;gap:7px;cursor:pointer;user-select:none;font-size:11.5px;color:#40556e;font-weight:600}
+.mode-switch input{display:none}
+.mode-switch .slider{width:32px;height:18px;border-radius:18px;background:#c5d3e3;position:relative;transition:.2s;flex-shrink:0}
+.mode-switch .slider::after{content:"";position:absolute;width:14px;height:14px;border-radius:50%;background:#fff;top:2px;left:2px;transition:.2s;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.mode-switch input:checked + .slider{background:var(--aqua)}
+.mode-switch input:checked + .slider::after{transform:translateX(14px)}
+.today{font-variant-numeric:tabular-nums;color:#4b6079}
+.handover-banner{background:linear-gradient(90deg,#e4f7fd,#f3fbff);border-bottom:1px solid #b9e2f1;color:#0a5170;padding:9px 20px;font-size:12.5px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.handover-banner strong{color:#07435d}
+.layout{display:flex;align-items:flex-start;min-height:calc(100vh - 136px)}
+.sidebar{width:250px;flex:0 0 250px;background:#fff;border-right:1px solid var(--line);padding:13px 12px 18px;position:sticky;top:96px;height:calc(100vh - 96px);overflow-y:auto}
+.sidebar-overlay{display:none}
+.side-title{font-size:11.5px;font-weight:800;color:var(--navy);padding:5px 10px 10px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line-2);margin-bottom:7px}
+.side-title span{font-size:10px;font-weight:400;color:var(--muted-2)}
+.menu-group{margin-bottom:8px}
+.menu-label{font-size:10px;font-weight:800;color:var(--muted-2);letter-spacing:.6px;padding:8px 10px 4px}
+.menu-item{width:100%;display:flex;align-items:center;gap:8px;border:0;background:transparent;color:#34465c;padding:7px 10px;border-radius:7px;font-size:12.5px;text-align:left;margin:1px 0;position:relative}
+.menu-item:hover{background:#f0f6fb;color:var(--navy)}
+.menu-item.active{background:var(--blue-soft);color:#0b4a9c;font-weight:700}
+.menu-item.active::before{content:"";position:absolute;left:0;top:5px;bottom:5px;width:3px;border-radius:2px;background:var(--aqua)}
+.menu-item .ico{width:17px;text-align:center;color:#6f90b4;font-size:13px;flex-shrink:0}
+.menu-item.active .ico{color:var(--aqua-2)}
+.menu-item .cnt{margin-left:auto;background:#e7eef7;color:#3f5a7a;border-radius:10px;padding:1px 7px;font-size:10px;font-weight:700}
+.menu-item .cnt.warn{background:var(--amber-soft);color:var(--amber)}
+.menu-item .cnt.live{background:#e5f8f0;color:var(--green)}
+.side-foot{margin-top:12px;border-top:1px solid var(--line-2);padding:11px 10px 0;font-size:10.5px;color:var(--muted-2);line-height:1.7}
+.side-foot b{color:#4b6079}
+.content{flex:1;min-width:0;padding:20px 26px 12px;max-width:1560px;margin:0 auto}
+.view{display:none}
+.view.active{display:block}
+.page-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:15px;flex-wrap:wrap}
+.eyebrow{font-size:10.5px;font-weight:800;color:var(--aqua-2);letter-spacing:.7px;margin-bottom:3px}
+.page-head h1{margin:0;font-size:22px;color:var(--navy);letter-spacing:-.6px}
+.page-desc{margin:4px 0 0;color:var(--muted);font-size:12px}
+.page-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{border:1px solid #c8d6e6;background:#fff;color:#27425f;border-radius:7px;padding:8px 12px;font-size:12px;font-weight:700;transition:.12s;display:inline-flex;align-items:center;justify-content:center;gap:5px;line-height:1.2}
+.btn:hover{background:#f3f8fc;border-color:#9fbcd8}
+.btn.primary{background:var(--navy-2);border-color:var(--navy-2);color:#fff}
+.btn.primary:hover{background:#0a4c8c}
+.btn.aqua{background:var(--aqua);border-color:var(--aqua);color:#fff}
+.btn.aqua:hover{background:var(--aqua-2)}
+.btn.danger{color:var(--red);border-color:#e2aaa4}
+.btn.small{padding:5px 9px;font-size:11px}
+.btn.full{width:100%}
+.link{border:0;background:transparent;color:var(--blue);padding:0;font-size:11.5px;font-weight:700}
+.link:hover{text-decoration:underline}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px 13px;box-shadow:var(--shadow);position:relative;overflow:hidden;cursor:pointer;transition:.15s}
+.kpi:hover{border-color:#b7cbe1;transform:translateY(-1px)}
+.kpi::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--aqua)}
+.kpi.blue::before{background:var(--blue)}.kpi.green::before{background:var(--green)}.kpi.warn::before{background:#dd8612}.kpi.red::before{background:var(--red)}
+.kpi .k-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.kpi .k-label{font-size:11.5px;font-weight:800;color:#465a72}
+.kpi .k-ico{width:27px;height:27px;border-radius:7px;background:#eef5fb;display:grid;place-items:center;color:var(--navy-2);font-size:13px}
+.kpi .k-val{font-size:25px;font-weight:800;color:var(--navy);margin-top:6px;letter-spacing:-.7px;font-variant-numeric:tabular-nums;line-height:1.2}
+.kpi .k-val small{font-size:12.5px;font-weight:700;margin-left:2px}
+.kpi .k-sub{font-size:11px;color:var(--muted);margin-top:4px;line-height:1.45}
+.kpi .k-link{font-size:10.5px;color:var(--blue);font-weight:700;margin-top:6px;display:inline-block}
+.kpi .mini-bar{height:5px;border-radius:5px;background:#e7eef6;margin-top:8px;overflow:hidden;display:flex}
+.kpi .mini-bar i{display:block;height:100%}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:14px;overflow:hidden}
+.card-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line-2);flex-wrap:wrap}
+.card-head h2,.card-head h3{margin:0;font-size:14.5px;color:var(--navy);letter-spacing:-.2px}
+.card-head .sub{display:block;font-size:11px;color:var(--muted);font-weight:400;margin-top:3px}
+.card-body{padding:14px 16px}
+.home-grid{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(300px,1fr);gap:14px;align-items:start}
+.home-left,.home-right{min-width:0}
+.owner-chips{display:flex;gap:5px;flex-wrap:wrap}
+.owner-chip{border:1px solid #cbd8e7;background:#fff;color:#455a73;border-radius:14px;padding:3px 9px;font-size:11px;font-weight:600}
+.owner-chip:hover{border-color:#8fb5dd;background:#f4f9fe}
+.owner-chip.active{background:var(--navy-2);border-color:var(--navy-2);color:#fff}
+.progress-block{display:flex;align-items:center;gap:16px;padding:12px 16px;background:#f8fbfe;border-bottom:1px solid var(--line-2);flex-wrap:wrap}
+.progress-main{font-size:12px;color:#42566e;min-width:120px}
+.progress-main b{display:block;font-size:22px;color:var(--navy);line-height:1.2;font-variant-numeric:tabular-nums}
+.seg-bar{flex:1;min-width:180px;display:flex;gap:4px;height:12px;align-items:stretch}
+.seg-bar i{display:block;border-radius:3px;min-width:12px;cursor:default}
+.seg-legend{display:flex;gap:10px;flex-wrap:wrap;font-size:10.5px;color:#5b6d83}
+.seg-legend span{display:inline-flex;align-items:center;gap:4px}
+.seg-legend i{width:8px;height:8px;border-radius:2px;display:inline-block}
+.table-wrap{overflow-x:auto}
+.data-table{width:100%;border-collapse:collapse;font-size:12px}
+.data-table th{background:#f4f8fc;color:#40556e;font-weight:800;text-align:left;padding:8px 10px;border-bottom:1px solid #d7e2ef;white-space:nowrap;font-size:11px}
+.data-table td{padding:8px 10px;border-bottom:1px solid #edf2f8;vertical-align:middle}
+.data-table tbody tr:last-child td{border-bottom:0}
+.data-table tbody tr:hover{background:#f7fbff}
+.data-table tbody tr.clickable{cursor:pointer}
+.data-table .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.data-table .center{text-align:center}
+.data-table .title-cell{font-weight:600;color:#20364f;min-width:210px}
+.data-table .sub-line{display:block;font-size:10.5px;color:var(--muted-2);font-weight:400;margin-top:1px}
+.data-table .muted{color:var(--muted)}
+.data-table .warn-row{background:#fffaf1}
+.data-table .warn-row:hover{background:#fff5e3}
+.badge{display:inline-flex;align-items:center;gap:3px;border-radius:999px;padding:2px 8px;font-size:10px;font-weight:800;white-space:nowrap;line-height:1.65}
+.badge.gray{background:#edf1f6;color:#556579}
+.badge.blue{background:var(--blue-soft);color:#1958b2}
+.badge.green{background:var(--green-soft);color:var(--green)}
+.badge.amber{background:var(--amber-soft);color:var(--amber)}
+.badge.red{background:var(--red-soft);color:var(--red)}
+.badge.aqua{background:var(--aqua-soft);color:#037cae}
+.badge.purple{background:var(--purple-soft);color:var(--purple)}
+.owner-tag{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;color:#46607d;white-space:nowrap}
+.owner-avatar{width:19px;height:19px;border-radius:50%;background:#e4effa;color:#1a5ba3;display:inline-grid;place-items:center;font-size:9.5px;font-weight:800;flex-shrink:0}
+.owner-avatar.o1{background:#e4f4fd;color:#0374a8}.owner-avatar.o2{background:#eaf5eb;color:#1e7b3c}.owner-avatar.o3{background:#f0ecfb;color:#5b4bb7}
+.summary-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;padding:15px 16px}
+.summary-grid > *{min-width:0}
+.donut-wrap{display:flex;align-items:center;gap:14px}
+.donut{width:112px;height:112px;border-radius:50%;position:relative;flex-shrink:0;background:conic-gradient(#1d5fbf 0 68.4%,#00a3d9 68.4% 89.5%,#94a9c0 89.5% 100%)}
+.donut::after{content:"";position:absolute;inset:21px;background:#fff;border-radius:50%}
+.donut .donut-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:2;line-height:1.15}
+.donut .donut-center b{font-size:19px;color:var(--navy);font-variant-numeric:tabular-nums}
+.donut .donut-center span{font-size:9.5px;color:var(--muted-2)}
+.legend-list{font-size:11px;color:#4b6079;display:flex;flex-direction:column;gap:6px}
+.legend-list span{display:flex;align-items:center;gap:6px}
+.legend-list i{width:9px;height:9px;border-radius:2px;display:inline-block;flex-shrink:0}
+.bar-row{display:flex;align-items:center;gap:8px;font-size:11px;margin:7px 0;color:#4b6079}
+.bar-row .bar-name{width:86px;flex-shrink:0;white-space:nowrap}
+.bar-row .bar-track{flex:1;height:9px;background:#e9f0f7;border-radius:5px;overflow:hidden}
+.bar-row .bar-track i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,#2b78c9,#00a3d9)}
+.bar-row .bar-val{width:112px;text-align:right;font-variant-numeric:tabular-nums;color:#3c536c;font-weight:600;white-space:nowrap}
+.summary-title{font-size:11px;font-weight:800;color:#4a5f77;margin-bottom:6px;letter-spacing:.2px}
+.top-vendors{list-style:none;margin:8px 0 0;padding:0;font-size:11.5px}
+.top-vendors li{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px dashed #e2eaf3}
+.top-vendors li:last-child{border-bottom:0}
+.top-vendors .v-name{color:#334a63;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.top-vendors .v-val{font-weight:700;color:var(--navy);white-space:nowrap;font-variant-numeric:tabular-nums}
+.pending-list{padding:4px 12px 8px}
+.pending-item{display:block;width:100%;text-align:left;border:0;background:transparent;padding:9px 4px;border-bottom:1px solid var(--line-2);cursor:pointer}
+.pending-item:last-child{border-bottom:0}
+.pending-item:hover{background:#f7fbff}
+.pending-item .p-title{font-size:12.5px;font-weight:700;color:#20364f;line-height:1.4;display:flex;gap:6px;align-items:flex-start;flex-wrap:wrap}
+.pending-item .p-meta{font-size:10.5px;color:var(--muted-2);margin-top:4px;display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.notice-list{list-style:none;margin:0;padding:4px 14px 8px}
+.notice-list li{padding:8px 2px;border-bottom:1px solid var(--line-2);font-size:12px;cursor:pointer;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.notice-list li:last-child{border-bottom:0}
+.notice-list li:hover{background:#f7fbff}
+.notice-list .n-title{color:#263d56;font-weight:600}
+.notice-list .n-date{color:var(--muted-2);font-size:10.5px;white-space:nowrap}
+.quick-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;padding:12px 14px}
+.quick-tile{border:1px solid var(--line);border-radius:8px;background:#fbfdff;padding:9px 10px;text-align:left;font-size:11.5px;font-weight:700;color:#29445f;display:flex;align-items:center;gap:7px}
+.quick-tile:hover{background:#f0f8ff;border-color:#a9c8e4}
+.quick-tile .qt-ico{width:24px;height:24px;border-radius:6px;background:#e7f2fb;display:grid;place-items:center;color:#145b9c;font-size:12px;flex-shrink:0}
+.subtabs{display:flex;gap:4px;border-bottom:2px solid #cddaea;margin-bottom:14px;flex-wrap:wrap}
+.subtabs button{border:0;background:transparent;padding:9px 15px;font-size:12.5px;font-weight:700;color:#5a6d83;border-bottom:3px solid transparent;margin-bottom:-2px;display:flex;align-items:center;gap:6px}
+.subtabs button:hover{color:var(--navy)}
+.subtabs button.active{color:var(--navy);border-bottom-color:var(--aqua)}
+.subtabs .badge{margin-left:2px}
+.subview{display:block}
+.mini-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.mini-stat{border:1px solid var(--line);background:#fff;border-radius:8px;padding:10px 12px;box-shadow:var(--shadow)}
+.mini-stat .ms-label{font-size:10.5px;color:var(--muted);font-weight:700}
+.mini-stat .ms-val{font-size:19px;font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums;margin-top:2px}
+.mini-stat .ms-sub{font-size:10px;color:var(--muted-2);margin-top:1px}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;flex-wrap:wrap;border-bottom:1px solid var(--line-2);background:#fbfdff}
+.filter-chips{display:flex;gap:5px;flex-wrap:wrap}
+.chip{border:1px solid #cbd8e7;background:#fff;border-radius:14px;padding:4px 10px;font-size:11px;color:#455a73;font-weight:600}
+.chip.active{background:var(--navy-2);border-color:var(--navy-2);color:#fff}
+.toolbar .t-info{font-size:11px;color:var(--muted)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field{display:flex;flex-direction:column;gap:5px}
+.field.full{grid-column:1 / -1}
+.field label{font-size:11.5px;font-weight:800;color:#465b74}
+.field input,.field select,.field textarea,.modal input,.modal select,.modal textarea{border:1px solid #c9d7e7;border-radius:6px;padding:8px 10px;font-size:12.5px;color:#1b2d42;background:#fff;outline:none;width:100%}
+.field textarea{min-height:112px;resize:vertical;line-height:1.55}
+.field input:focus,.field select:focus,.field textarea:focus,.modal input:focus,.modal select:focus,.modal textarea:focus{border-color:var(--aqua);box-shadow:0 0 0 3px rgba(0,163,217,.12)}
+.field .hint{font-size:10.5px;color:var(--muted-2)}
+.draft-layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:14px;align-items:start}
+.form-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px;flex-wrap:wrap}
+.check-list{display:flex;flex-direction:column;gap:5px;font-size:12px;color:#334a63}
+.check-list label{display:flex;align-items:center;gap:6px;cursor:pointer}
+.check-list input{width:auto}
+.alert{border:1px solid var(--amber-line);background:#fff9ef;color:#6f4303;border-radius:8px;padding:10px 13px;font-size:12px;line-height:1.55;display:flex;gap:9px;align-items:flex-start;margin-bottom:12px}
+.alert .a-ico{font-size:15px;line-height:1.2;flex-shrink:0}
+.alert.info{border-color:#b7d7ef;background:#f2f9ff;color:#194a75}
+.alert.red{border-color:var(--red-line);background:#fff5f4;color:#7a1a14}
+.alert strong{font-weight:800}
+.todo-chip-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+.todo-chip{border:1px solid #e4b463;background:#fff;color:#7a4500;border-radius:14px;padding:2px 9px;font-size:10.5px;font-weight:700}
+.todo-chip:hover{background:#fff3db}
+.todo-flag{display:inline-block;background:repeating-linear-gradient(135deg,#fff1cc,#fff1cc 5px,#ffe4a3 5px,#ffe4a3 10px);color:#844900;border:1px solid #e2aa4b;border-radius:4px;padding:0 5px;font-weight:800;font-size:10.5px;font-family:-apple-system,"Malgun Gothic",sans-serif;white-space:nowrap;line-height:1.55}
+.todo-flag.pulse{animation:todoPulse 1.1s ease 2}
+@keyframes todoPulse{0%{box-shadow:0 0 0 0 rgba(224,138,26,.6)}70%{box-shadow:0 0 0 7px rgba(224,138,26,0)}100%{box-shadow:0 0 0 0 rgba(224,138,26,0)}}
+.handover-layout{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:16px;align-items:start}
+.handover-toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.handover-toolbar .ht-spacer{flex:1}
+.handover-toolbar .ht-meta{font-size:11px;color:var(--muted)}
+.paper{background:#fff;border:1px solid #cbd6e3;border-radius:4px;box-shadow:0 2px 10px rgba(15,35,60,.07);padding:30px 34px 26px;font-family:"Batang","바탕","Noto Serif KR",serif;font-size:12.8px;line-height:1.78;color:#1b2533}
+.paper .paper-law{font-size:10.5px;color:#4c5a6b;font-family:-apple-system,"Malgun Gothic",sans-serif;border-bottom:1px solid #3d4b5c;padding-bottom:5px;margin-bottom:20px}
+.paper h2{font-family:-apple-system,"Malgun Gothic",sans-serif;font-size:25px;text-align:center;letter-spacing:7px;margin:6px 0 6px;color:#101a28}
+.paper .paper-sub{text-align:center;font-family:-apple-system,"Malgun Gothic",sans-serif;font-size:11px;color:#5b6a7e;margin:0 0 16px}
+.paper .sign-block{display:flex;justify-content:space-between;gap:18px;margin:12px 0 22px;align-items:flex-start;flex-wrap:wrap}
+.paper .sign-pledge{font-size:13.5px}
+.paper .sign-date{font-size:12.5px;margin:5px 0 8px}
+.paper .sign-line{display:flex;gap:14px;margin-top:4px;align-items:baseline;font-size:12px}
+.paper .sign-line .sign-name{min-width:70px;color:#2d3a4a}
+.paper .sign-line .sign-mark{color:#5b6a7e}
+.paper h3.sec-title{font-family:-apple-system,"Malgun Gothic",sans-serif;font-size:14px;background:#eef3f8;border-left:4px solid var(--navy-2);padding:4px 10px;margin:22px 0 9px;color:#12233b}
+.paper h4{font-size:13px;margin:13px 0 3px;color:#111c2a}
+.paper ul,.paper ol{margin:3px 0 6px;padding-left:20px}
+.paper li{margin:2px 0}
+.paper p{margin:4px 0}
+.paper .note-plain{color:#647084;font-size:11.5px}
+.paper .todo-list li{margin:5px 0}
+.paper .paper-foot{margin-top:22px;border-top:1px solid #ccd5e0;padding-top:8px;font-size:10.5px;color:#5b6a7e;font-family:-apple-system,"Malgun Gothic",sans-serif;line-height:1.65}
+.approval-panel .sticky{position:sticky;top:110px}
+.stamp-line{display:flex;align-items:stretch;gap:4px;margin:12px 0 13px}
+.stamp{flex:1;border:1px solid #c9d6e5;border-radius:6px;padding:7px 2px;text-align:center;background:#fafcff;min-width:0}
+.stamp .stamp-role{font-size:9.5px;font-weight:800;color:#7a8ea5;letter-spacing:.3px}
+.stamp .stamp-title{font-size:10px;color:#344a63;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stamp .stamp-name{font-size:10px;font-weight:800;color:var(--navy);margin-top:2px;white-space:normal;line-height:1.25;word-break:keep-all;letter-spacing:-.2px}
+.stamp .stamp-state{font-size:9.5px;margin-top:3px;color:#7a8ea5;white-space:nowrap}
+.stamp.done{border-color:#a9d7c1;background:#f0faf5}.stamp.done .stamp-state{color:var(--green);font-weight:800}
+.stamp.active{border-color:#86b7e7;background:#eff6ff}.stamp.active .stamp-state{color:var(--blue);font-weight:800}
+.stamp.reject{border-color:#e3aaa4;background:#fff3f2}.stamp.reject .stamp-state{color:var(--red);font-weight:800}
+.stamp-arrow{display:grid;place-items:center;color:#9bb0c7;font-size:11px;flex:0 0 8px}
+.meta-list{margin:0;font-size:11.5px}
+.meta-list div{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dashed #e2eaf3}
+.meta-list div:last-child{border-bottom:0}
+.meta-list dt{color:var(--muted);font-weight:600;flex-shrink:0}
+.meta-list dd{margin:0;text-align:right;color:#2a405a;font-weight:700}
+.todo-summary{border:1px solid #efd09a;background:#fffaf2;border-radius:8px;padding:10px 12px;margin:11px 0;font-size:11.5px;color:#6f4303}
+.todo-summary b{color:#7a3e00}
+.todo-summary ol{margin:5px 0 0;padding-left:17px;font-size:11px;line-height:1.55}
+.panel-actions{display:flex;flex-direction:column;gap:7px;margin-top:11px}
+.ai-hint{font-size:11px;color:var(--muted);margin-top:10px;padding-top:10px;border-top:1px dashed #dbe5f0;line-height:1.55}
+.watch-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.watch-card{border:1px solid var(--amber-line);background:linear-gradient(180deg,#fffaf2,#fff);border-radius:10px;padding:12px 14px;display:flex;gap:11px;align-items:flex-start;cursor:pointer;box-shadow:var(--shadow)}
+.watch-card:hover{border-color:#dda852}
+.watch-card .w-ico{width:34px;height:34px;border-radius:8px;background:#fff0d8;color:#b45f00;display:grid;place-items:center;font-size:15px;flex-shrink:0}
+.watch-card h3{margin:0;font-size:13px;color:#7a3e00;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.watch-card p{margin:3px 0 0;font-size:11.5px;color:#6b5b48;line-height:1.5}
+.watch-card .w-val{font-weight:800;color:var(--red);font-variant-numeric:tabular-nums}
+.watch-card .w-actions{margin-top:6px;display:flex;gap:8px;align-items:center}
+.filter-bar{display:flex;flex-wrap:wrap;gap:10px;padding:13px 16px 11px;align-items:flex-end;border-bottom:1px solid var(--line-2)}
+.filter-item{display:flex;flex-direction:column;gap:4px;min-width:112px}
+.filter-item.grow{flex:1;min-width:190px}
+.filter-item label{font-size:10.5px;font-weight:800;color:#51647c}
+.filter-item select,.filter-item input{height:33px;border:1px solid #cbd8e7;border-radius:6px;padding:0 9px;background:#fff;color:#1c2f45;font-size:12px;outline:none}
+.filter-item input:focus,.filter-item select:focus{border-color:var(--aqua);box-shadow:0 0 0 3px rgba(0,163,217,.12)}
+.table-meta{padding:8px 16px;font-size:11px;color:var(--muted);display:flex;gap:8px;align-items:center;border-bottom:1px solid var(--line-2);background:#fbfdff;flex-wrap:wrap}
+.table-meta b{color:var(--navy)}
+.empty-row{text-align:center;color:var(--muted-2);padding:26px 10px!important}
+.overlay{position:fixed;inset:0;background:rgba(6,20,38,.45);z-index:90;opacity:0;visibility:hidden;transition:.2s}
+.overlay.open{opacity:1;visibility:visible}
+.quick-drawer{position:fixed;top:0;right:0;bottom:0;width:440px;max-width:100vw;background:#fff;z-index:100;box-shadow:-8px 0 30px rgba(5,20,40,.22);transform:translateX(105%);transition:transform .24s ease;display:flex;flex-direction:column}
+.quick-drawer.open{transform:translateX(0)}
+.qd-head{background:linear-gradient(90deg,#0a2748,#0b4d80);color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;flex-shrink:0}
+.qd-head h2{margin:0;font-size:16px;letter-spacing:-.2px}
+.qd-head p{margin:2px 0 0;font-size:10.5px;color:#b9d7ef}
+.qd-close{border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);color:#fff;border-radius:6px;width:30px;height:30px;font-size:15px}
+.qd-body{overflow-y:auto;padding:13px 14px 22px;flex:1;background:#f5f9fd}
+.qd-card{background:#fff;border:1px solid var(--line);border-radius:9px;box-shadow:var(--shadow);padding:12px 13px;margin-bottom:11px}
+.qd-card h3{margin:0 0 7px;font-size:12.5px;color:var(--navy);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.qd-status-row{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11.5px;padding:5px 0;border-bottom:1px dashed #e2eaf3}
+.qd-status-row:last-child{border-bottom:0}
+.qd-status-row span:first-child{color:var(--muted)}
+.qd-status-row span:last-child{font-weight:700;color:#29415c;text-align:right}
+.qd-field{display:flex;flex-direction:column;gap:4px;margin-bottom:8px}
+.qd-field label{font-size:10.5px;font-weight:800;color:#4f647c}
+.qd-field input,.qd-field select{border:1px solid #c9d7e7;border-radius:6px;padding:7px 9px;font-size:11.5px;outline:none;background:#fff}
+.qd-field input:focus,.qd-field select:focus{border-color:var(--aqua);box-shadow:0 0 0 3px rgba(0,163,217,.12)}
+.qd-actions{display:flex;gap:6px;margin-top:6px}
+.qd-test-result{font-size:11px;color:var(--muted);margin-top:7px;line-height:1.5;background:#f7fafd;border:1px dashed #d7e4f1;border-radius:6px;padding:7px 9px}
+.qd-test-result.ok{border-color:#a9d7c1;background:#f0faf5;color:#0c6343}
+.qd-app-list{display:flex;flex-direction:column;gap:6px}
+.qd-app{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:7px;padding:7px 9px;background:#fbfdff;color:#203a55;font-size:11.5px;font-weight:700}
+.qd-app:hover{background:#eef7fe;border-color:#a8c9e6;text-decoration:none}
+.qd-app .app-ico{width:25px;height:25px;border-radius:6px;background:#e7f2fb;color:#145b9c;display:grid;place-items:center;font-size:11px;flex-shrink:0}
+.qd-app small{display:block;font-size:9.5px;color:var(--muted-2);font-weight:400;margin-top:1px}
+.qd-app .ext{margin-left:auto;color:var(--muted-2);font-size:11px}
+.qd-chat{display:flex;flex-direction:column;gap:7px;max-height:230px;overflow-y:auto;padding:2px 1px 6px}
+.chat-bubble{max-width:90%;border-radius:9px;padding:7px 10px;font-size:11.5px;line-height:1.55;white-space:pre-wrap;word-break:break-word}
+.chat-bubble.user{align-self:flex-end;background:var(--navy-2);color:#fff}
+.chat-bubble.bot{align-self:flex-start;background:#eef5fc;color:#20364f;border:1px solid #d9e7f5}
+.chat-suggest{display:flex;flex-wrap:wrap;gap:5px;margin:5px 0 7px}
+.chat-suggest button{border:1px solid #c9d9e9;background:#fff;border-radius:13px;padding:3px 8px;font-size:10.5px;color:#2a5b8e;font-weight:600}
+.chat-suggest button:hover{background:#edf6fe}
+.chat-input-row{display:flex;gap:6px}
+.chat-input-row input{flex:1;border:1px solid #c9d7e7;border-radius:6px;padding:7px 9px;font-size:11.5px;outline:none}
+.chat-input-row button{border:0;background:var(--aqua);color:#fff;border-radius:6px;padding:0 11px;font-size:11.5px;font-weight:700}
+.quick-note{font-size:10px;color:var(--muted-2);line-height:1.55;margin-top:7px}
+.modal-overlay{position:fixed;inset:0;background:rgba(6,20,38,.5);z-index:120;display:flex;align-items:center;justify-content:center;padding:18px}
+.modal{background:#fff;border-radius:12px;width:min(760px,100%);max-height:88vh;display:flex;flex-direction:column;box-shadow:0 20px 50px rgba(5,20,40,.3);overflow:hidden}
+.modal.wide{width:min(860px,100%)}
+.modal-head{display:flex;justify-content:space-between;align-items:center;padding:13px 18px;border-bottom:1px solid var(--line);background:#f8fbfe;gap:10px}
+.modal-head h3{margin:0;font-size:15.5px;color:var(--navy);letter-spacing:-.2px}
+.modal-head button{border:0;background:transparent;font-size:18px;color:#6b7f95;padding:1px 7px;border-radius:5px}
+.modal-head button:hover{background:#e8f0f8}
+.modal-body{padding:16px 18px;overflow-y:auto;font-size:12.5px;line-height:1.6}
+.modal-foot{padding:11px 18px;border-top:1px solid var(--line-2);display:flex;justify-content:flex-end;gap:8px;background:#fbfdff;flex-wrap:wrap}
+.detail-grid{display:grid;grid-template-columns:120px minmax(0,1fr);gap:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:12px;font-size:12px}
+.detail-grid dt{background:#f5f9fd;padding:8px 10px;color:#4c6079;font-weight:700;border-bottom:1px solid var(--line-2);border-right:1px solid var(--line-2);margin:0}
+.detail-grid dd{padding:8px 10px;margin:0;border-bottom:1px solid var(--line-2);color:#1f344c;word-break:break-word}
+.detail-grid dt:last-of-type,.detail-grid dd:last-of-type{border-bottom:0}
+.modal-section-title{font-size:12px;font-weight:800;color:var(--navy);margin:13px 0 6px;padding-left:7px;border-left:3px solid var(--aqua)}
+.note-item{border:1px solid var(--line);border-radius:7px;padding:8px 10px;margin-bottom:6px;background:#fbfdff;font-size:11.5px}
+.note-item .note-meta{font-size:10px;color:var(--muted-2);margin-bottom:2px;display:flex;justify-content:space-between}
+.org-tree{font-size:12px;line-height:1.7}
+.org-tree .org-root{font-weight:800;color:var(--navy);font-size:13px}
+.org-tree ul{list-style:none;margin:4px 0 0;padding-left:18px;border-left:1px dashed #b9cde0}
+.org-tree li{position:relative;padding:2px 0 2px 12px}
+.org-tree li::before{content:"";position:absolute;left:-1px;top:13px;width:10px;border-top:1px dashed #b9cde0}
+.org-tree .org-role{color:#5d6d81;font-size:11px}
+.footer{margin-top:8px;border-top:1px solid var(--line);padding:14px 4px 22px;font-size:10.5px;color:#6a7b90;line-height:1.7}
+.footer .f-disclaimer{background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 13px;margin-bottom:8px;color:#5b6d83}
+.footer .f-disclaimer strong{color:#3a4f69}
+.footer .f-bottom{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.toast-wrap{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:200;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none}
+.toast{background:#0b2c54;color:#fff;padding:10px 16px;border-radius:8px;font-size:12px;box-shadow:0 8px 24px rgba(5,20,40,.3);animation:toastIn .2s ease;max-width:min(92vw,540px);text-align:center;line-height:1.5}
+.toast.ok{background:#0d5c43}.toast.warn{background:#8a4d00}.toast.err{background:#9f2018}
+.toast a{color:#fff;text-decoration:underline}
+@keyframes toastIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.quick-link-inline{font-size:11px;color:var(--blue);font-weight:700;cursor:pointer;border:0;background:none;padding:0}
+.quick-link-inline:hover{text-decoration:underline}
+.status-select{border:1px solid #c9d7e7;border-radius:6px;padding:6px 8px;font-size:12px;outline:none;background:#fff}
+@media (max-width:1180px){
+  .header-search{width:210px}
+  .home-grid{grid-template-columns:1fr}
+  .handover-layout,.draft-layout{grid-template-columns:1fr}
+  .approval-panel .sticky{position:static}
+}
+@media (max-width:960px){
+  .mobile-menu-btn{display:inline-flex}
+  .sidebar{position:fixed;left:0;top:96px;bottom:0;z-index:80;transform:translateX(-105%);transition:transform .22s ease;height:auto;box-shadow:6px 0 24px rgba(5,20,40,.2)}
+  .sidebar.open{transform:translateX(0)}
+  .sidebar-overlay{display:block;position:fixed;inset:96px 0 0 0;background:rgba(6,20,38,.35);z-index:75;opacity:0;visibility:hidden;transition:.2s}
+  .sidebar-overlay.open{opacity:1;visibility:visible}
+  .content{padding:16px 14px 10px}
+  .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .brand-sub{display:none}
+  .header-search{display:none}
+  .summary-grid{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .topbar{padding:0 12px}.topbar-links{display:none}
+  .main-header{padding:0 10px;gap:6px;height:60px}
+  .brand{gap:6px}
+  .brand-mark{width:29px;height:29px}.brand-mark svg{width:29px;height:29px}
+  .brand-text strong{font-size:15px}
+  .brand-divider{display:none}
+  .header-right{gap:4px}
+  .quick-badge .q-label,.quick-badge #quickBadgeText{display:none}
+  .quick-badge{padding:5px 8px;font-size:10.5px;gap:5px}
+  .quick-badge::after{content:"Quick";font-weight:800}
+  .icon-btn{width:30px;height:30px;font-size:13px}
+  .user-chip{padding:2px;border-radius:50%}
+  .user-chip .u-text{display:none}
+  .subbar{padding:0 12px}.subbar-right{gap:10px}.today{display:none}
+  .sidebar{top:90px}.sidebar-overlay{inset:90px 0 0 0}
+  .kpi-grid{grid-template-columns:1fr 1fr;gap:8px}
+  .kpi{padding:11px 12px}.kpi .k-val{font-size:21px}.kpi .k-label{font-size:10.5px}
+  .progress-main{min-width:92px}.seg-bar{min-width:110px}
+  .handover-toolbar .ht-meta{width:100%;font-size:10px}
+  .mini-stats{grid-template-columns:1fr 1fr}
+  .watch-grid{grid-template-columns:1fr}
+  .paper{padding:20px 15px}
+  .paper h2{font-size:21px;letter-spacing:5px}
+  .form-grid{grid-template-columns:1fr}
+  .quick-drawer{width:100vw}
+  #notiDropdown{right:10px;left:10px;width:auto}
+  #userDropdown{right:10px}
+  .filter-bar{padding:11px 12px}
+  .page-head h1{font-size:20px}
+}
+</style>
+</head>
+<body>
+
+<div class="header-wrap">
+  <div class="topbar">
+    <div class="topbar-links">
+      <span><b style="color:#e4f1fc">K-water 기술 통합업무포털</b></span>
+      <button class="tlink" onclick="openOrg()">조직도</button>
+      <button class="tlink" onclick="openMaterials()">인계자료실</button>
+      <button class="tlink" onclick="openManual()">업무 매뉴얼</button>
+      <button class="tlink" onclick="openNotices()">공지사항</button>
+      <a href="https://www.kwater.or.kr" target="_blank" rel="noopener">K-water 공개 홈페이지 ↗</a>
+    </div>
+    <div class="topbar-right">
+      <span>시연용 데모 · 기준일 2026-12-22</span>
+      <span>화면 크기 100%</span>
+    </div>
+  </div>
+  <header class="main-header">
+    <button class="mobile-menu-btn" aria-label="메뉴 열기" onclick="openSidebar()">☰</button>
+    <div class="brand" onclick="go('home')" title="업무 현황판으로">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="36" height="36">
+          <defs><linearGradient id="kwaterMark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4bd0f6"/><stop offset="1" stop-color="#0085bf"/></linearGradient></defs>
+          <circle cx="20" cy="20" r="19" fill="#ffffff" opacity=".12"/>
+          <path d="M20 6.2c5.1 6.9 9.1 11.4 9.1 16.6A9.1 9.1 0 0 1 10.9 22.8c0-5.2 4-9.7 9.1-16.6z" fill="url(#kwaterMark)"/>
+          <path d="M14.3 24.2c2.6 2.7 8.8 2.7 11.4 0" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" opacity=".9"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <strong>K-water 기술</strong>
+        <span class="brand-sub">경영관리시스템(kRM) · 경영지원본부</span>
+      </div>
+    </div>
+    <div class="header-search" id="headerSearchWrap">
+      <input id="globalSearch" type="search" placeholder="메뉴·계약·문서 통합 검색" autocomplete="off" aria-label="통합 검색">
+      <span class="s-ico">⌕</span>
+      <div class="search-dropdown" id="searchDropdown"></div>
+    </div>
+    <div class="header-right">
+      <button class="quick-badge" id="quickBadge" onclick="openQuick()" title="AWS Quick 연결 패널 열기">
+        <span class="dot"></span>
+        <span class="q-label">AWS Quick 연결 상태</span>
+        <span class="q-status" id="quickBadgeText">Enterprise 연결 대기</span>
+      </button>
+      <button class="icon-btn" id="notiBtn" onclick="toggleNoti(event)" aria-label="알림">🔔<span class="noti-dot">4</span></button>
+      <button class="user-chip" onclick="toggleUserMenu(event)" aria-label="사용자 메뉴">
+        <span class="avatar">양</span>
+        <span class="u-text"><strong>양정모 대리</strong><small>경영지원본부</small></span>
+      </button>
+    </div>
+  </header>
+  <div class="subbar">
+    <div class="breadcrumb" id="breadcrumb">홈 &gt; <b>업무 현황판</b></div>
+    <div class="subbar-right">
+      <label class="mode-switch" title="후임자 인수인계 관점으로 표시">
+        <input type="checkbox" id="handoverModeToggle" onchange="toggleHandoverMode()">
+        <span class="slider"></span>
+        <span>인수인계 모드 전환</span>
+      </label>
+      <span class="today" id="todayLabel">2026.12.22 (화) 03:08</span>
+    </div>
+  </div>
+  <div class="handover-banner hidden" id="handoverBanner">
+    <span><strong>인수인계 모드 ON</strong> — 후임자(인수자) 관점으로 전환했습니다. <b>추후 기재 6건</b>과 미결재 문서를 우선 확인하세요.</span>
+    <button class="link" onclick="goApproval('handover')">업무인계·인수서 확인 →</button>
+  </div>
+</div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="업무 메뉴">
+    <div class="side-title">전체 업무 메뉴 <span>계약자산팀</span></div>
+    <div class="menu-group">
+      <div class="menu-label">HOME</div>
+      <button class="menu-item active" data-menu="home" onclick="go('home')"><span class="ico">⌂</span>업무 현황판</button>
+    </div>
+    <div class="menu-group">
+      <div class="menu-label">전자결재</div>
+      <button class="menu-item" data-menu="inbox" onclick="goApproval('inbox')"><span class="ico">▤</span>결재함 <span class="cnt" id="menuInboxCount">4</span></button>
+      <button class="menu-item" data-menu="draft" onclick="goApproval('draft')"><span class="ico">✎</span>기안 작성</button>
+      <button class="menu-item" data-menu="handover" onclick="goApproval('handover')"><span class="ico">▣</span>업무인계·인수서 <span class="cnt warn">추후 6</span></button>
+    </div>
+    <div class="menu-group">
+      <div class="menu-label">계약 · 구매 관리</div>
+      <button class="menu-item" data-menu="contracts" onclick="go('contracts')"><span class="ico">▦</span>계약 현황 <span class="cnt">19</span></button>
+      <button class="menu-item" data-menu="g2b" onclick="goContractsFromG2b()"><span class="ico">↗</span>나라장터 공개기록</button>
+    </div>
+    <div class="menu-group">
+      <div class="menu-label">업무 인수인계</div>
+      <button class="menu-item" data-menu="handover-board" onclick="goHomeHandover()"><span class="ico">◫</span>인수인계 현황 <span class="cnt">5</span></button>
+      <button class="menu-item" data-menu="materials" onclick="openMaterials()"><span class="ico">▧</span>인계자료실</button>
+    </div>
+    <div class="menu-group">
+      <div class="menu-label">업무 지원</div>
+      <button class="menu-item" data-menu="notices" onclick="openNotices()"><span class="ico">◎</span>공지사항</button>
+      <button class="menu-item" data-menu="org" onclick="openOrg()"><span class="ico">⌘</span>조직도</button>
+      <button class="menu-item" data-menu="manual" onclick="openManual()"><span class="ico">⚙</span>사용자 매뉴얼</button>
+    </div>
+    <div class="menu-group">
+      <div class="menu-label">연계 시스템</div>
+      <button class="menu-item" data-menu="quick" onclick="openQuick()"><span class="ico">✦</span>AWS Quick 연동 <span class="cnt warn" id="sideQuickStatus">연결 대기</span></button>
+      <a class="menu-item" style="text-decoration:none" href="https://handover-ai-egtb9b3xsikqjcavpmyhvd.streamlit.app" target="_blank" rel="noopener"><span class="ico">↗</span>인수인계 포털 (기존)</a>
+    </div>
+    <div class="side-foot">
+      <b>kRM 시연용 v0.9</b><br>
+      로그인: 양정모 대리 · 경영지원본부<br>
+      데이터 기준 2026-12-22 · 공개 계약 19건<br>
+      <span style="color:#9a5600">※ 실제 내부 시스템이 아닌 시연용 화면입니다.</span>
+    </div>
+  </aside>
+  <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+
+  <main class="content">
+    <!-- ============ HOME ============ -->
+    <section id="view-home" class="view active">
+      <div class="page-head">
+        <div>
+          <div class="eyebrow">HOME · 업무 현황판</div>
+          <h1>업무 현황판</h1>
+          <p class="page-desc">경영지원본부 계약자산팀 · 전자결재·인수인계·계약 현황을 한눈에 확인합니다. (시연용 예시 데이터)</p>
+        </div>
+        <div class="page-actions">
+          <button class="btn primary" onclick="goApproval('draft')">＋ 새 기안 작성</button>
+          <button class="btn" onclick="goApproval('handover')">업무인계·인수서</button>
+          <button class="btn aqua" onclick="openQuick()">✦ AWS Quick 연결</button>
+        </div>
+      </div>
+
+      <div class="kpi-grid" id="homeKpis"></div>
+
+      <div class="home-grid">
+        <div class="home-left">
+          <div class="card" id="handoverSection">
+            <div class="card-head">
+              <div>
+                <h2>인수인계 현황</h2>
+                <span class="sub">인계자 1·2·3 · 5개 항목 · 공개 계약 기록 기반 예시</span>
+              </div>
+              <div class="owner-chips" id="ownerChips"></div>
+            </div>
+            <div class="progress-block" id="progressBlock"></div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th style="width:74px">상태</th>
+                    <th>인수인계 항목</th>
+                    <th style="width:104px">담당</th>
+                    <th style="width:120px">최근 수정</th>
+                    <th style="width:56px" class="center">관리</th>
+                  </tr>
+                </thead>
+                <tbody id="handoverItemsBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2>계약 현황 요약</h2>
+                <span class="sub">나라장터 공개 계약 기록 19건 (2024~2026) · 합계 43억 4,337만 원</span>
+              </div>
+              <button class="btn small" onclick="go('contracts')">계약 관리에서 보기 →</button>
+            </div>
+            <div class="summary-grid">
+              <div>
+                <div class="summary-title">계약 방법별 비중 (건수 기준)</div>
+                <div class="donut-wrap">
+                  <div class="donut">
+                    <div class="donut-center"><b>19건</b><span>43.4억 원</span></div>
+                  </div>
+                  <div class="legend-list">
+                    <span><i style="background:#1d5fbf"></i>수의계약 13건 (68.4%)</span>
+                    <span><i style="background:#00a3d9"></i>일반경쟁 4건 (21.1%)</span>
+                    <span><i style="background:#94a9c0"></i>제한경쟁 2건 (10.5%)</span>
+                  </div>
+                </div>
+                <div class="summary-title" style="margin-top:13px">소관 본부별 계약 금액</div>
+                <div class="bar-row"><span class="bar-name">경영지원본부</span><span class="bar-track"><i style="width:100%"></i></span><span class="bar-val">14건 · 36억 2,398만</span></div>
+                <div class="bar-row"><span class="bar-name">인프라개선본부</span><span class="bar-track"><i style="width:19.8%"></i></span><span class="bar-val">5건 · 7억 1,939만</span></div>
+              </div>
+              <div>
+                <div class="summary-title">계약 금액 상위 계약상대자</div>
+                <ul class="top-vendors">
+                  <li><span class="v-name">(주)영림원소프트랩</span><span class="v-val">2건 · 16억 6,650만</span></li>
+                  <li><span class="v-name">한화손해보험 주식회사</span><span class="v-val">3건 · 8억 9,838만</span></li>
+                  <li><span class="v-name">엔클라우드24 주식회사</span><span class="v-val">3건 · 6억 4,545만</span></li>
+                  <li><span class="v-name">(주)나다</span><span class="v-val">2건 · 4억 111만</span></li>
+                  <li><span class="v-name">오성</span><span class="v-val">1건 · 2억 5,425만</span></li>
+                </ul>
+                <div class="summary-title" style="margin-top:11px">체결률</div>
+                <div class="bar-row"><span class="bar-name">전체 19건</span><span class="bar-track"><i style="width:93.3%"></i></span><span class="bar-val">93.3% (계약/예정)</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="home-right">
+          <div class="card">
+            <div class="card-head">
+              <div><h2>미결재 · 확인 대기</h2><span class="sub" id="pendingSub"></span></div>
+              <button class="btn small" onclick="goApproval('inbox')">결재함 →</button>
+            </div>
+            <div class="pending-list" id="pendingList"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2>공지사항</h2>
+              <button class="btn small" onclick="openNotices()">전체보기</button>
+            </div>
+            <ul class="notice-list" id="homeNotices"></ul>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><h2>빠른 메뉴</h2></div>
+            <div class="quick-grid">
+              <button class="quick-tile" onclick="goApproval('draft')"><span class="qt-ico">✎</span>새 기안 작성</button>
+              <button class="quick-tile" onclick="goApproval('handover')"><span class="qt-ico">▣</span>업무인계·인수서</button>
+              <button class="quick-tile" onclick="go('contracts')"><span class="qt-ico">▦</span>계약 대장 조회</button>
+              <button class="quick-tile" onclick="openQuick()"><span class="qt-ico">✦</span>AWS Quick 연결</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ APPROVAL ============ -->
+    <section id="view-approval" class="view">
+      <div class="page-head">
+        <div>
+          <div class="eyebrow">전자결재</div>
+          <h1>전자결재 · 업무인계·인수서</h1>
+          <p class="page-desc">법제처 별지 제12호서식 기반 인수인계서 작성과 결재선(기안–검토–승인) 처리를 위한 화면입니다.</p>
+        </div>
+        <div class="page-actions">
+          <button class="btn" onclick="openApprovalHelp()">결재선 안내</button>
+          <button class="btn primary" onclick="goApproval('draft')">＋ 새 기안 작성</button>
+        </div>
+      </div>
+
+      <div class="subtabs" id="approvalSubtabs">
+        <button data-subtab="inbox" onclick="setApprovalSub('inbox')">결재함 <span class="badge gray" id="inboxCount">4</span></button>
+        <button data-subtab="draft" onclick="setApprovalSub('draft')">기안 작성</button>
+        <button data-subtab="handover" onclick="setApprovalSub('handover')">업무인계·인수서 <span class="badge amber">추후 기재 6</span></button>
+      </div>
+
+      <div id="approvalSub-inbox" class="subview">
+        <div class="mini-stats" id="approvalStats"></div>
+        <div class="card">
+          <div class="toolbar">
+            <div class="filter-chips" id="approvalFilterChips">
+              <button class="chip active" data-filter="all" onclick="setApprovalFilter('all')">전체</button>
+              <button class="chip" data-filter="pending" onclick="setApprovalFilter('pending')">미결</button>
+              <button class="chip" data-filter="done" onclick="setApprovalFilter('done')">완료</button>
+            </div>
+            <span class="t-info">결재선: 기안 → 검토(계약자산팀장) → 승인(경영지원본부장) · 시연용</span>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th style="width:118px">문서번호</th>
+                  <th style="width:88px">기안일</th>
+                  <th>제목</th>
+                  <th style="width:96px">기안자</th>
+                  <th style="width:176px">결재선</th>
+                  <th style="width:86px">상태</th>
+                  <th style="width:62px" class="center">상세</th>
+                </tr>
+              </thead>
+              <tbody id="approvalTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div id="approvalSub-draft" class="subview hidden">
+        <div class="draft-layout">
+          <div class="card">
+            <div class="card-head">
+              <div><h2>기안 작성</h2><span class="sub">문서 종류를 선택하고 결재선을 지정해 상신합니다. (시연용 · 실제 저장되지 않습니다)</span></div>
+            </div>
+            <div class="card-body">
+              <div class="form-grid">
+                <div class="field">
+                  <label for="draftType">문서 종류</label>
+                  <select id="draftType">
+                    <option value="업무인계·인수서">업무인계·인수서 (별지 제12호서식)</option>
+                    <option value="계약 체결 품의서">계약 체결 품의서</option>
+                    <option value="지출결의서">지출결의서</option>
+                    <option value="일반 기안문">일반 기안문</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="draftDept">기안부서</label>
+                  <input id="draftDept" type="text" value="경영지원본부 계약자산팀" readonly>
+                </div>
+                <div class="field full">
+                  <label for="draftTitle">제목 <span style="color:var(--red)">*</span></label>
+                  <input id="draftTitle" type="text" placeholder="예) '27년 본사 사옥 시설관리(청소) 용역 계약 체결 품의">
+                </div>
+                <div class="field full">
+                  <label for="draftBody">본문</label>
+                  <textarea id="draftBody" placeholder="기안 내용을 입력하세요. 계약명·금액·기간 등 근거 자료를 함께 적어 주세요."></textarea>
+                  <span class="hint">시연용 예시: “2026-12-02 공고, 2026-12-09 개찰, 비제이엠텍(주) 낙찰(50,603,760원, 낙찰률 90.068%)…”</span>
+                </div>
+                <div class="field">
+                  <label>첨부파일</label>
+                  <div class="check-list">
+                    <label><input type="checkbox" checked> 업무인계·인수서(별지 제12호서식) 빈서식</label>
+                    <label><input type="checkbox" checked> 케이워터기술_공개계약_대장_2024_2026.xlsx</label>
+                    <label><input type="checkbox"> 작성예시.docx</label>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="draftLine">결재선</label>
+                  <select id="draftLine">
+                    <option value="standard">기안(양정모 대리) → 검토(계약자산팀장) → 승인(경영지원본부장)</option>
+                    <option value="direct">기안(양정모 대리) → 승인(경영지원본부장) [전결]</option>
+                    <option value="team">기안(양정모 대리) → 검토(계약자산팀장) [전결]</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="draftDate">기안일</label>
+                  <input id="draftDate" type="text" readonly>
+                </div>
+              </div>
+              <div class="form-actions">
+                <button class="btn" onclick="showToast('기안을 임시저장했습니다. (시연용)')">임시저장</button>
+                <button class="btn" onclick="previewDraft()">미리보기</button>
+                <button class="btn primary" onclick="submitDraft()">기안 상신</button>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3>결재선 미리보기</h3><span class="badge aqua">기안–검토–승인</span></div>
+            <div class="card-body">
+              <div class="stamp-line" id="draftStampPreview"></div>
+              <dl class="meta-list">
+                <div><dt>기안자</dt><dd>양정모 대리</dd></div>
+                <div><dt>기안부서</dt><dd>경영지원본부 계약자산팀</dd></div>
+                <div><dt>보존연한</dt><dd>5년</dd></div>
+                <div><dt>공개구분</dt><dd>대내</dd></div>
+              </dl>
+              <div class="ai-hint">🤖 상신 전에 <button class="link" onclick="openQuick()">AWS Quick AI 도우미</button>에게 초안 검토를 요청할 수 있습니다.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="approvalSub-handover" class="subview hidden">
+        <div class="handover-toolbar">
+          <span class="ht-meta">원 서식: 행정 효율과 협업 촉진에 관한 규정 시행규칙 [별지 제12호서식] &lt;개정 2021. 9. 7.&gt;</span>
+          <span class="ht-spacer"></span>
+          <span class="badge amber" id="handoverTopBadge">추후 기재 6건</span>
+          <button class="btn small" onclick="autoCheckTodos()">추후 기재 6건 자동 점검</button>
+          <button class="btn small" onclick="window.print()">인쇄 / PDF 저장</button>
+        </div>
+        <div class="alert" id="handoverAlert">
+          <span class="a-ico">⚠</span>
+          <div>
+            <strong>추후 기재 6건이 자동 감지되었습니다.</strong> 기안 상신 전에 담당자가 채워야 할 항목을 확인하세요. (별지 제12호서식 · 경영지원본부 계약 업무 인계 예시)
+            <div class="todo-chip-list" id="todoChips"></div>
+          </div>
+        </div>
+        <div class="handover-layout">
+          <article class="paper" id="handoverPaper">
+            <div class="paper-law">■ 행정 효율과 협업 촉진에 관한 규정 시행규칙 [별지 제12호서식] &lt;개정 2021. 9. 7.&gt;</div>
+            <h2>업무인계ㆍ인수서</h2>
+            <p class="paper-sub">케이워터기술(주) 경영지원본부 계약 업무 인계 예시 ｜ 공개 계약 기록 기반 시연용 작성예시</p>
+            <div class="sign-block">
+              <div>
+                <div class="sign-pledge">위와 같이 인계ㆍ인수합니다.</div>
+                <div class="sign-date">2026년 12월 21일</div>
+              </div>
+              <div>
+                <div class="sign-line"><span class="sign-name">인계자</span><span>성명: ○○○</span><span class="sign-mark">(서명 또는 인)</span></div>
+                <div class="sign-line"><span class="sign-name">인수자</span><span>성명: ○○○</span><span class="sign-mark">(서명 또는 인)</span></div>
+                <div class="sign-line"><span class="sign-name">입회자</span><span>성명: ○○○</span><span class="sign-mark">(서명 또는 인)</span></div>
+              </div>
+            </div>
+
+            <h3 class="sec-title">1. 업무현황</h3>
+            <h4>가. 담당 업무</h4>
+            <p>케이워터기술(주) 경영지원본부 계약자산팀 — 물품·용역 계약 체결·이행 관리, 청사 시설관리·보험·정보화 사업 계약 관리</p>
+            <ul>
+              <li>소관: 경영지원본부(대전 서구 대덕대로 226, 명동프라자 7층) — 계약자산팀 주관, 전산기획팀 협업</li>
+              <li>범위: 2024~2026년 공개 계약 19건(계약금액 합계 4,343,371,320원, 계약상대자 13개사)</li>
+              <li>나라장터 입찰·계약 체결(일반경쟁·제한경쟁·수의계약), 계약대장 관리, 검수·대금 지급 협조</li>
+              <li>연간 갱신: ① 본사 사옥 시설관리(청소) 용역 ② 임직원 직장 단체보험 ③ 클라우드(IaaS) 서비스 임차</li>
+              <li>정보화 사업: 업무시스템 재구축(2025년, 16억 4,700만원), ISP(2024년, 9,500만원), ERP 연차 기능 추가 개발(2026년, 1,950만원)</li>
+            </ul>
+
+            <h4>나. 주요 업무계획 및 진행사항</h4>
+            <p>'27년 청소 용역 착수 준비, 2027년도 단체보험 갱신, '27년 클라우드 재계약, ERP 연차 기능 검수 추진</p>
+            <ul>
+              <li>① '27년 본사 사옥 시설관리(청소) 용역 — 2026-12-02 공고(R26BK01871745), 2026-12-09 개찰, 비제이엠텍(주) 낙찰(50,603,760원, 낙찰률 90.068%)
+                <ul>
+                  <li>계약번호 R26TE21104013 / 계약기간 2027-01-01~2027-12-31(365일) / 계약방법 수의계약(소액수의견적)</li>
+                  <li>추정가격 50,486,160원 · 기초금액 55,534,776원 · 183개사 참여 / 대상: 본사 7층(1,867.61㎡), 청소원 1인 상주</li>
+                  <li>계약 기록에 체결일 미기재(등록일 2026-12-18) → 계약서 원본으로 체결일 확인 필요</li>
+                  <li>후속: 착수 전 현장 점검(<span class="note-plain">일자 추후 기재</span>), 착수보고서·청소관리일지·월별 용역보고서 제출 관리</li>
+                </ul>
+              </li>
+              <li>② 2027년도 임직원 직장 단체보험 갱신 — 2026년도 계약 한화손해보험 주식회사 309,965,690원(R26TE14637823, 910명, 2026-04-12~2027-04-11)
+                <ul>
+                  <li>3년 연속 갱신: 2024년 287,209,710원 → 2025년 301,201,210원 → 2026년 309,965,690원</li>
+                  <li>2027년도 갱신 공고 일정: <span class="note-plain">추후 기재</span> (가입인원·보장한도 확정 후 공고)</li>
+                </ul>
+              </li>
+              <li>③ '26년 클라우드(IaaS) 서비스 임차 및 ERP 연차 기능 추가 개발
+                <ul>
+                  <li>'26년 클라우드: 엔클라우드24 주식회사 322,670,000원(R26TE13491580, 2026-04-01~2027-03-31, 예정가격 355,110,000원, 낙찰률 90.86%)</li>
+                  <li>임차료 추이: 2024년 127,273,500원 → 2025년 195,504,300원 → 2026년 322,670,000원</li>
+                  <li>ERP 연차 기능 추가 개발: (주)영림원소프트랩 19,500,000원(R26TE17280535, 2026-08-14 체결, 30일)</li>
+                  <li>업무시스템 재구축: (주)영림원소프트랩 1,647,000,000원(R25TE05058007, 2025-06-19 체결, 304일)</li>
+                  <li>후속: 클라우드 재계약(2027-03-31 종료 전, 공고 일정 <span class="note-plain">추후 기재</span>), ERP 검수·잔금 지급 여부 확인 필요</li>
+                </ul>
+              </li>
+              <li>④ 그 밖의 계약: 자동차보험(메리츠화재 34,182,380원), 장비 구매 4건(진동분석기 2건·오일분석기 4대·휴대용밸브조작기), 수차발전기 분해점검 교육용 영상(해일 37,620,000원), 인사조직체계 개선용역(인싸이트그룹 141,000,000원)
+                <ul><li>요청 부서·자산대장 등재 여부: 확인 필요</li></ul>
+              </li>
+            </ul>
+
+            <h4>다. 현안사항 및 문제점</h4>
+            <p>청소 용역·단체보험·클라우드 임차료 상승, 수의계약 비중 68.4%, 단독 응찰 다수</p>
+            <ul>
+              <li>청소 용역: '25년 46,013,970원 → '26년 46,855,000원 → '27년 50,603,760원 (전년 대비 +8.0%)</li>
+              <li>임직원 단체보험: 3년간 287,209,710원 → 309,965,690원 (+7.9%) — 인원·평균연령 변동 반영</li>
+              <li>클라우드(IaaS): 3년간 127,273,500원 → 322,670,000원 (약 2.5배) — 사용량·사업 확대분 실사 필요</li>
+              <li>수의계약 13건/19건(68.4%) — 분할 발주·계약방법 적정성 점검 필요</li>
+              <li>클라우드·단체보험·진동분석기 등 단독 응찰 다수 — 경쟁성 확보 방안 검토</li>
+              <li>자동차보험은 예정가격 79,540,070원 대비 34,182,380원(낙찰률 42.794%)으로 기록 — 산출 근거 확인 필요</li>
+            </ul>
+
+            <h4>라. 주요 미결사항</h4>
+            <p>6건 — 현장 점검일, 현장 담당자, 단체보험 갱신 일정, 클라우드 재계약 일정, ERP 검수·잔금, 장비 자산 등재</p>
+            <ol class="todo-list">
+              <li id="todo-item-1">'27년 청소 용역 착수 전 현장 점검일 — <span class="todo-flag" data-todo="1">추후 기재</span></li>
+              <li id="todo-item-2">비제이엠텍(주) 현장 담당자 연락처 — <span class="todo-flag" data-todo="2">추후 기재</span></li>
+              <li id="todo-item-3">'27년도 단체보험 가입인원·보장한도·갱신 공고일 — <span class="todo-flag" data-todo="3">추후 기재</span></li>
+              <li id="todo-item-4">'27년 클라우드(IaaS) 재계약 공고 일정 — <span class="todo-flag" data-todo="4">추후 기재</span></li>
+              <li id="todo-item-5">ERP 연차 기능 추가 개발 검수 완료·잔금 지급 여부 — <span class="todo-flag" data-todo="5">추후 기재</span></li>
+              <li id="todo-item-6">인프라개선본부 요청 장비 4건의 자산대장 등재 여부 — <span class="todo-flag" data-todo="6">추후 기재</span></li>
+            </ol>
+
+            <h3 class="sec-title">2. 관련 문서 현황</h3>
+            <p>나라장터 입찰공고문·계약서 19건, 청소 용역 과업지시서, 보험 증권·약관, 정보화 사업 결과보고서, 공개계약 대장 등 10종</p>
+            <ol>
+              <li>나라장터 입찰공고문·계약서(19건) — 계약번호 19건 전체 / 나라장터 전자계약 원본, 사내 전자결재</li>
+              <li>'27년 청소 용역 과업지시서·공고문 — R26BK01871745 / 나라장터 공고 첨부(안전보건수준평가·직접생산확인증명서 포함)</li>
+              <li>'27년 청소 용역 계약 관련 서류 — R26TE21104013 / 계약자산팀 계약 파일 (체결일 미기재 → 원본 확인)</li>
+              <li>2026년도 임직원 단체보험 증권·약관 — R26TE14637823 / 계약자산팀·인사노무팀 (공동보험사 5개사 구성)</li>
+              <li>2024~2025 자동차보험 증권 — 2024090FA0500 / 계약자산팀</li>
+              <li>업무시스템 재구축 검수조서·완료보고서 — R25TE05058007 / 전산기획팀</li>
+              <li>업무시스템 재구축 ISP 최종보고서 — 20240812A1E00 / 전산기획팀</li>
+              <li>ERP 연차 기능 추가 개발 요구사항·검수 문서 — R26TE17280535 / 전산기획팀</li>
+              <li>공개계약 대장(엑셀) — 2024~2026년 19건 / 케이워터기술_공개계약_대장_2024_2026.xlsx</li>
+              <li>예산 편성·집행 내역 — 부서별 배정예산 / 회계세무팀</li>
+            </ol>
+            <p class="note-plain">· 문서 보관 위치(공유드라이브 폴더 경로·전자결재 문서번호): 추후 기재</p>
+
+            <h3 class="sec-title">3. 주요 물품 및 예산 등 인계ㆍ인수가 필요한 사항</h3>
+            <p>계약 19건 합계 4,343,371,320원 · 예정가격 합계 4,657,530,628원 · 체결률 93.3%</p>
+            <ul>
+              <li>예산: '27년 청소 용역 배정예산 55,534,776원(기초금액 동일)·추정가격 50,486,160원 → 계약금액 50,603,760원</li>
+              <li>예산: '26년 단체보험 예정용역비 335,069,410원 → 계약금액 309,965,690원</li>
+              <li>예산: '26년 클라우드 배정예산 355,110,000원·추정가격 322,827,273원 → 계약금액 322,670,000원</li>
+              <li>예산 집행: 회계세무팀 협의, 검수조서·세금계산서 등 증빙 확인 후 지출결의 상신</li>
+              <li>물품: 점검정비 장비 4종(진동분석기 2건, 오일분석기 4대, 휴대용밸브조작기 1건) — 인프라개선본부 요청, 자산대장 등재 여부 확인 필요</li>
+              <li>물품: 청소 용역 소모품(휴지통·롤화장지·핸드타올·비누 등)은 용역업체 부담 — 인수인계 대상 아님</li>
+              <li>인수 대상: 계약대장 원본 파일(엑셀 1식), 계약 관련 공문·증빙 파일철, 담당자 연락처 목록</li>
+              <li>담당 연락처: 경영지원본부 042-342-3844 / 계약자산팀장 042-342-3793, 계약자산팀 담당 042-342-3794·3785 / 회계세무팀 042-342-3795 / 전산기획팀 042-342-3791</li>
+            </ul>
+
+            <h3 class="sec-title">4. 그 밖의 참고사항</h3>
+            <p>나라장터 공개 계약 기록(2024~2026, 19건) 기반 시연용 예시 — 실제 내부 자료 아님</p>
+            <ul>
+              <li>근거 자료: 나라장터 공개 계약 기록(2024-01-01~2026-12-20 등록분, 케이워터기술 주식회사 19건), 공공일감·공공알림 등 공개 공고(R26BK01871745 등), 케이워터기술(주) 홈페이지 부서안내를 바탕으로 작성한 시연용 예시 문서입니다. 실제 내부 자료가 아닙니다.</li>
+              <li>소관 본부(경영지원본부 14건, 인프라개선본부 5건), 계약 구분(계속 9건, 신규 10건), 정보화 사업 구분(6건)은 계약명 기준 분류값입니다.</li>
+              <li>'27년 청소 용역은 원 계약 기록에 체결일이 없어 등록일(2026-12-18)을 체결일로 표기했습니다.</li>
+              <li>예정가격은 공개 공고자료 확인값 또는 공식 낙찰률 역산값이며, 수차발전기 영상 예정가격(40,000,000원)만 시연용 보완값입니다.</li>
+              <li>인계ㆍ인수 일자: 2026년 12월 21일 / 입회자(참관인): 인계자의 바로 위 상급자(계약자산팀장)</li>
+              <li>첨부: 케이워터기술_공개계약_대장_2024_2026.xlsx (계약 19건 상세·요약·출처)</li>
+            </ul>
+            <div class="paper-foot">
+              210mm×297mm(백상지 80g/㎡)<br>
+              비고(이 난은 서식에 포함하지 아니한다)<br>
+              1. 참관인은 인계자의 바로 위 상급자가 된다. 다만, 인계자가 기관장 및 부기관장인 경우에는 바로 아래 하급자가 된다.<br>
+              2. 기재 항목이나 내용은 기관의 실정이나 인계ㆍ인수 사항에 따라 조정하여 사용할 수 있다.<br>
+              3. 인계자, 인수자 및 참관인의 서명 또는 날인은 생략할 수 있다.
+            </div>
+          </article>
+
+          <aside class="approval-panel">
+            <div class="card sticky">
+              <div class="card-head">
+                <h3>결재선</h3>
+                <span class="badge gray" id="handoverStatusBadge">기안 전</span>
+              </div>
+              <div class="card-body">
+                <div class="stamp-line" id="handoverStamps"></div>
+                <dl class="meta-list">
+                  <div><dt>기안부서</dt><dd>경영지원본부 계약자산팀</dd></div>
+                  <div><dt>기안자</dt><dd>양정모 대리</dd></div>
+                  <div><dt>문서번호</dt><dd id="handoverDocNo">경지2026-12-014 (예정)</dd></div>
+                  <div><dt>기안일</dt><dd id="handoverDate">2026-12-22</dd></div>
+                  <div><dt>보존연한</dt><dd>5년</dd></div>
+                  <div><dt>공개구분</dt><dd>대내</dd></div>
+                </dl>
+                <div class="todo-summary" id="todoSummary">
+                  <b>추후 기재 6건</b> — 인계자가 채워야 할 미결 항목
+                  <ol>
+                    <li>현장 점검일 (청소 용역)</li>
+                    <li>비제이엠텍(주) 현장 담당자 연락처</li>
+                    <li>단체보험 가입인원·보장한도·갱신 공고일</li>
+                    <li>클라우드(IaaS) 재계약 공고 일정</li>
+                    <li>ERP 검수 완료·잔금 지급 여부</li>
+                    <li>장비 4건 자산대장 등재 여부</li>
+                  </ol>
+                </div>
+                <div class="panel-actions">
+                  <button class="btn primary full" id="handoverSubmitBtn" onclick="openSubmitHandover()">기안 상신</button>
+                  <button class="btn full" onclick="autoCheckTodos()">추후 기재 6건 자동 점검</button>
+                  <button class="btn full" onclick="window.print()">인쇄 / PDF 저장</button>
+                </div>
+                <div class="ai-hint">🤖 <button class="link" onclick="openQuick()">AWS Quick로 인수인계서 초안 검토 받기 →</button><br>연동 전에는 Quick 연결 패널의 미리보기 AI가 현황을 요약해 줍니다.</div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTRACTS ============ -->
+    <section id="view-contracts" class="view">
+      <div class="page-head">
+        <div>
+          <div class="eyebrow">계약 · 구매 관리</div>
+          <h1>계약 현황</h1>
+          <p class="page-desc">나라장터 공개 계약 기록 19건(2024~2026) 기준 · 일부 소관 본부·예정가격은 시연용 보완값입니다.</p>
+        </div>
+        <div class="page-actions">
+          <button class="btn" onclick="exportCsv()">⬇ 조회 결과 CSV</button>
+          <button class="btn" onclick="openG2b()">나라장터 공개기록 ↗</button>
+        </div>
+      </div>
+
+      <div class="kpi-grid" id="contractKpis"></div>
+      <div class="watch-grid" id="watchCards"></div>
+
+      <div class="card">
+        <div class="filter-bar">
+          <div class="filter-item">
+            <label for="fYear">체결 연도</label>
+            <select id="fYear"><option value="전체">전체</option><option value="2024">2024</option><option value="2025">2025</option><option value="2026">2026</option></select>
+          </div>
+          <div class="filter-item">
+            <label for="fBonbu">소관 본부</label>
+            <select id="fBonbu"><option value="전체">전체</option><option value="경영지원본부">경영지원본부</option><option value="인프라개선본부">인프라개선본부</option></select>
+          </div>
+          <div class="filter-item">
+            <label for="fMethod">계약 방법</label>
+            <select id="fMethod"><option value="전체">전체</option><option value="수의계약">수의계약</option><option value="일반경쟁">일반경쟁</option><option value="제한경쟁">제한경쟁</option></select>
+          </div>
+          <div class="filter-item">
+            <label for="fKind">계약 종류</label>
+            <select id="fKind"><option value="전체">전체</option><option value="용역">용역</option><option value="물품">물품</option></select>
+          </div>
+          <div class="filter-item">
+            <label for="fInfo">정보화 사업</label>
+            <select id="fInfo"><option value="전체">전체</option><option value="정보화">정보화</option><option value="일반">일반</option></select>
+          </div>
+          <div class="filter-item grow">
+            <label for="fQuery">검색</label>
+            <input id="fQuery" type="search" placeholder="계약명 · 계약상대자 · 계약번호 · 공고번호">
+          </div>
+          <button class="btn small" onclick="resetFilters()">초기화</button>
+        </div>
+        <div class="table-meta" id="contractMeta"></div>
+        <div class="table-wrap">
+          <table class="data-table contract-table">
+            <thead>
+              <tr>
+                <th style="width:38px" class="center">연번</th>
+                <th style="width:90px">체결일</th>
+                <th>계약명</th>
+                <th style="width:158px">계약상대자</th>
+                <th style="width:98px">소관 본부</th>
+                <th style="width:76px">계약방법</th>
+                <th style="width:112px" class="num">계약금액</th>
+                <th style="width:108px" class="num">예정가격</th>
+                <th style="width:66px" class="num">체결률</th>
+                <th style="width:96px" class="center">상태</th>
+              </tr>
+            </thead>
+            <tbody id="contractTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="f-disclaimer">
+        <strong>⚠️ 시연용 데모 안내</strong> — 본 화면은 <b>케이워터기술(주)의 실제 내부망·사내 시스템이 아닌 시연용 UI</b>입니다.
+        공개된 기관명(케이워터기술(주) 경영지원본부)과 나라장터 공개 계약 기록 19건(2024~2026, 합계 4,343,371,320원)을 바탕으로 제작했으며,
+        비공개 내부 로고·사원 실명·내부 자료는 사용하지 않았습니다. 로그인 사용자(양정모 대리)와 부서·문서·공지 내용은 시연을 위한 예시입니다.
+        소관 본부·계약 구분·정보화 사업 구분 및 수차발전기 영상 예정가격 1건은 시연용 보완값입니다.
+      </div>
+      <div class="f-bottom">
+        <span>데이터 출처: 나라장터 계약정보서비스 공개 기록(2024.01.01~2026.12.20 등록분, 케이워터기술 주식회사 19건) · 공개 입찰공고(공공일감·공공알림 등) · 케이워터기술(주) 공개 홈페이지 · 서식: 행정 효율과 협업 촉진에 관한 규정 시행규칙 [별지 제12호서식]</span>
+        <span>kRM 시연판 v0.9 · 2026-12-22 · AWS Quick Enterprise 연동 슬롯 포함 · <a href="https://github.com/kaiju782/handover-ai" target="_blank" rel="noopener">kaiju782/handover-ai</a></span>
+      </div>
+    </footer>
+  </main>
+</div>
+
+<!-- ============ AWS QUICK DRAWER ============ -->
+<div class="overlay" id="quickOverlay" onclick="closeQuick()"></div>
+<aside class="quick-drawer" id="quickDrawer" aria-hidden="true" aria-label="AWS Quick 연결 패널">
+  <div class="qd-head">
+    <div>
+      <h2>✦ AWS Quick Enterprise 연동</h2>
+      <p>케이워터기술 경영지원본부 시연 시스템 · 내일(12/23) 연결 슬롯</p>
+    </div>
+    <button class="qd-close" onclick="closeQuick()" aria-label="닫기">✕</button>
+  </div>
+  <div class="qd-body">
+    <div class="qd-card">
+      <h3>연결 상태 <span class="badge amber" id="quickPlanBadge">Enterprise 연결 대기</span></h3>
+      <div class="qd-status-row"><span>현재 체험 계정</span><span>Quick Plus · 계정 074416823212</span></div>
+      <div class="qd-status-row"><span>Enterprise 30일 무료체험</span><span>가능 확인 · 25명 / 미리 결제 없음</span></div>
+      <div class="qd-status-row"><span>SSO / IAM Identity Center</span><span id="quickSsoStatus">연결 대기</span></div>
+      <div class="qd-status-row"><span>스페이스</span><span id="quickSpaceStatus">6338cd70… 준비됨</span></div>
+      <div class="qd-test-result" id="quickStatusNote">아래 설정을 확인하고 <b>연결 테스트</b>를 누르면 Enterprise 연결 준비 상태를 점검합니다. (실제 외부 호출 없음)</div>
+    </div>
+
+    <div class="qd-card">
+      <h3>연결 설정 <span class="badge gray">시연용</span></h3>
+      <div class="qd-field">
+        <label for="quickSpaceId">스페이스 ID</label>
+        <input id="quickSpaceId" type="text" value="" placeholder="예) 6338cd70adb941559fd9504b6d16e41e">
+      </div>
+      <div class="qd-field">
+        <label for="quickEndpoint">에이전트 / 스페이스 엔드포인트</label>
+        <input id="quickEndpoint" type="text" value="" placeholder="https://quick.aws.com/sn/account/…/start/spaces/…">
+      </div>
+      <div class="qd-field">
+        <label for="quickSsoSelect">SSO 연결 상태</label>
+        <select id="quickSsoSelect">
+          <option value="연결 대기">연결 대기 (IAM Identity Center 연결 예정)</option>
+          <option value="연결됨">연결됨 (SSO 로그인 연동)</option>
+        </select>
+      </div>
+      <div class="qd-field">
+        <label for="quickPlanSelect">Enterprise 구독 상태</label>
+        <select id="quickPlanSelect">
+          <option value="체험 확인">30일 무료체험 확인 (구독 전)</option>
+          <option value="구독 예정">구독 예정 (내일 팀 회의 후)</option>
+          <option value="활성">활성 (Enterprise 연결 완료)</option>
+        </select>
+      </div>
+      <div class="qd-actions">
+        <button class="btn small primary" onclick="testQuick()">연결 테스트</button>
+        <button class="btn small" onclick="saveQuick()">설정 저장</button>
+      </div>
+      <div class="qd-test-result" id="quickTestResult">연결 테스트 결과가 여기에 표시됩니다.</div>
+    </div>
+
+    <div class="qd-card">
+      <h3>기존 Quick 스페이스 · 앱 바로가기 <span class="badge aqua">미리보기</span></h3>
+      <div class="qd-app-list">
+        <a class="qd-app" href="https://quick.aws.com/sn/account/074416823212/start/spaces/6338cd70adb941559fd9504b6d16e41e" target="_blank" rel="noopener">
+          <span class="app-ico">◈</span><span>경영지원본부 업무 인수인계 스페이스<small>자료 4건 공유 · 인수자 질의 · 출처 표시</small></span><span class="ext">↗</span>
+        </a>
+        <a class="qd-app" href="https://quick.aws.com/sn/account/074416823212/start/apps?appId=cc67019f-4864-4cb6-85a9-86a4684fd84e" target="_blank" rel="noopener">
+          <span class="app-ico">▦</span><span>케이워터기술 계약 현황 대시보드<small>공개 계약 19건 · 필터 · 주의 계약 강조</small></span><span class="ext">↗</span>
+        </a>
+        <a class="qd-app" href="https://quick.aws.com/sn/account/074416823212/start/apps?appId=49f44f4a-ec59-4cec-a871-350c767ed3e3" target="_blank" rel="noopener">
+          <span class="app-ico">▣</span><span>케이워터기술 업무인계인수서<small>별지 제12호서식 · 추후 기재 경고 · md/html/txt</small></span><span class="ext">↗</span>
+        </a>
+        <a class="qd-app" href="https://quick.aws.com/sn/account/074416823212/start/apps?appId=40f5196d-28ed-4afb-9aa1-5106cb600887" target="_blank" rel="noopener">
+          <span class="app-ico">✓</span><span>경영지원본부 업무 인수인계 체크리스트<small>역할별 항목 추가 · 진행률 20→40% 확인</small></span><span class="ext">↗</span>
+        </a>
+        <a class="qd-app" href="https://quick.aws.com/sn/account/074416823212/start/apps?appId=a2197e6b-145d-4506-9c10-56d85cb05b68" target="_blank" rel="noopener">
+          <span class="app-ico">⌕</span><span>문서 검색·일괄 수정 도구<small>추후 기재 14건 검색 → 일괄 수정 → ZIP 다운로드</small></span><span class="ext">↗</span>
+        </a>
+        <a class="qd-app" href="https://quick.aws.com/sn/account/074416823212/start/chat" target="_blank" rel="noopener">
+          <span class="app-ico">💬</span><span>AWS Quick 채팅 (AI 비서)<small>스페이스·문서 기반 질문 · Enterprise 연결 후 계속</small></span><span class="ext">↗</span>
+        </a>
+      </div>
+      <div class="quick-note">※ 위 링크는 정모 님 AWS Quick 계정의 초안(게시 전) 스페이스·앱으로 이동합니다. 새 탭에서 열리며 로그인 상태에 따라 접근됩니다.</div>
+    </div>
+
+    <div class="qd-card">
+      <h3>AI 비서 미리보기 <span class="badge gray">로컬 시연</span></h3>
+      <div class="qd-chat" id="quickChat"></div>
+      <div class="chat-suggest">
+        <button onclick="askQuick('추후 기재 6건 알려줘')">추후 기재 6건</button>
+        <button onclick="askQuick('주의 계약 2건 요약해줘')">주의 계약 2건</button>
+        <button onclick="askQuick('인수인계 현황 요약해줘')">인수인계 현황</button>
+        <button onclick="askQuick('클라우드 임차료 추이 알려줘')">클라우드 추이</button>
+      </div>
+      <div class="chat-input-row">
+        <input id="quickChatInput" type="text" placeholder="예: 추후 기재 항목이 뭐야?" onkeydown="if(event.key==='Enter'){askQuick(this.value);this.value='';}">
+        <button onclick="askQuick(document.getElementById('quickChatInput').value);document.getElementById('quickChatInput').value='';">전송</button>
+      </div>
+      <div class="quick-note">※ 미리보기 답변은 이 페이지에 내장된 19건 계약·인수인계 예시 데이터를 바탕으로 생성됩니다. 실제 Quick AI 연결 후에는 <b>Quick 채팅</b>에서 같은 질문을 이어서 할 수 있습니다.</div>
+    </div>
+  </div>
+</aside>
+
+<!-- ============ NOTI / USER DROPDOWNS ============ -->
+<div class="dropdown" id="notiDropdown">
+  <div class="dd-head"><span>알림 · 미결재/확인 대기</span><button class="link" onclick="markAllRead()">모두 읽음</button></div>
+  <div id="notiList"></div>
+</div>
+<div class="dropdown" id="userDropdown">
+  <div class="dd-head"><span>양정모 대리</span><span style="font-weight:400;color:var(--muted-2);font-size:10.5px">경영지원본부 · 계약자산팀</span></div>
+  <button class="dd-btn" onclick="closeDropdowns();goApproval('inbox')">내 결재함 <span style="color:var(--muted-2);font-size:10.5px">미결 4</span></button>
+  <button class="dd-btn" onclick="closeDropdowns();goApproval('handover')">업무인계·인수서 <span class="badge amber">추후 6</span></button>
+  <button class="dd-btn" onclick="closeDropdowns();openQuick()">AWS Quick 연결 <span style="color:var(--amber);font-size:10.5px" id="userQuickStatus">연결 대기</span></button>
+  <button class="dd-btn" onclick="closeDropdowns();toggleHandoverMode(true)">인수인계 모드 <span style="font-size:10.5px;color:var(--muted-2)" id="userModeStatus">OFF</span></button>
+  <button class="dd-btn danger" onclick="closeDropdowns();showToast('시연용 화면입니다. 로그아웃 기능은 제공하지 않습니다.','warn')">로그아웃 (시연)</button>
+</div>
+
+<!-- ============ MODAL ============ -->
+<div class="modal-overlay hidden" id="modalOverlay" onclick="if(event.target===this)closeModal()">
+  <div class="modal" id="modalBox" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-head">
+      <h3 id="modalTitle">제목</h3>
+      <button onclick="closeModal()" aria-label="모달 닫기">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-foot" id="modalFoot"></div>
+  </div>
+</div>
+
+<div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+
+<script>
+/* =========================================================
+   kRM 시연용 업무포털 — 데이터와 화면 동작 (단일 파일 · 외부 호출 없음)
+   데이터: 케이워터기술(주) 나라장터 공개 계약 기록 19건 (2024~2026)
+   ========================================================= */
+const CONTRACTS = [{"연번": 1, "년도": 2024, "체결일": "2024-01-29", "계약번호": "2024011152100", "공고번호": "2023123728200", "계약명": "오일분석기 4대 구매", "계약종류": "물품", "원본분류": "미확보", "계약상대자": "오성", "계약방법": "일반경쟁", "계약금액": 254253600, "예정가격": 316800000, "예정가격근거": "공고 추정가격(공개)", "계약기간": 50, "계약기간표기": "2024-01-29 ~ 2024-03-18", "소관본부": "인프라개선본부", "정보화사업": "일반", "계약서구분": "총액계약", "계약구분": "신규", "사업계열": "", "비고": "추정가격 288,000,000원 / 배정예산 316,800,000원 / 37개사 참여 / 낙찰률 80.676%", "링크": "https://www.g2b.go.kr/link/FIUA027_01/single/?ctrtNo=20240111521_1&ctrtChgOrd=00&prcmBsneSeCd=조070001&srchName=ctrtCrst&openUrl=Y"}, {"연번": 2, "년도": 2024, "체결일": "2024-04-01", "계약번호": "20240314BC000", "공고번호": "2024032055701", "계약명": "업무시스템 운영을 위한 클라우드(IaaS) 서비스 임차", "계약종류": "용역", "원본분류": "전산장비유지관리서비스", "계약상대자": "엔클라우드24 주식회사", "계약방법": "수의계약", "계약금액": 127273500, "예정가격": 133835454, "예정가격근거": "공식 낙찰률 역산", "계약기간": 365, "계약기간표기": "착공후 365일", "소관본부": "경영지원본부", "정보화사업": "정보화", "계약서구분": "총액계약", "계약구분": "계속", "사업계열": "클라우드 IaaS", "비고": "추정가격 121,668,480원 / 낙찰률 95.097% / 1개사 참여", "링크": "https://www.g2b.go.kr/link/FIUA027_01/single/?ctrtNo=20240314BC0_5&ctrtChgOrd=00&prcmBsneSeCd=조070003&srchName=ctrtCrst&openUrl=Y"}, {"연번": 3, "년도": 2024, "체결일": "2024-04-09", "계약번호": "202404071D900", "공고번호": "2024040579000", "계약명": "2024년도 케이워터기술 임직원 단체보험", "계약종류": "용역", "원본분류": "단체보험", "계약상대자": "한화손해보험 주식회사", "계약방법": "일반경쟁", "계약금액": 287209710, "예정가격": 292796690, "예정가격근거": "공고 추정가격(공개)", "계약기간": 365, "계약기간표기": "착공후 365일", "소관본부": "경영지원본부", "정보화사업": "일반", "계약서구분": "총액계약", "계약구분": "계속", "사업계열": "임직원 단체보험", "비고": "추정가격·배정예산 292,796,690원 / 낙찰률 98.091% / 1개사 참여", "링크": "https://www.g2b.go.kr/link/FIUA027_01/single/?ctrtNo=202404071D9_5&ctrtChgOrd=00&prcmBsneSeCd=조070003&srchName=ctrtCrst&openUrl=Y"}, {"연번": 4, "년도": 2024, "체결일": "2024-06-14", "계약번호": "20231211F2C01", "공고번호": "2023103361600", "계약명": "케이워터기술(주) 인사조직체계 개선용역", "계약종류": "용역", "원본분류": "조직인사연구조사서비스", "계약상대자": "인싸이트그룹 주식회사", "계약방법": "제한경쟁", "계약금액": 141000000, "예정가격": 175333880, "예정가격근거": "공식 낙찰률 역산", "계약기간": 180, "계약기간표기": "착공후 180일", "소관본부": "경영지원본부", "정보화사업": "일반", "계약서구분": "총액계약", "계약구분": "신규", "사업계열": "", "비고": "추정가격 160,000,000원 / 낙찰률 80.418% / 4개사 참여", "링크": "https://www.g2b.go.kr/link/FIUA027_01/single/?ctrtNo=20231211F2C_5&ctrtChgOrd=01&prcmBsneSeCd=조070003&srchName=ctrtCrst&openUrl=Y"}, {"연번": 5, "년도": 2024, "체결일": "2024-08-23", "계약번호": "2024040398401", "공고번호": "", "계약명": "수차발전기 분해점검 교육용 영상 제작구매", "계약종류": "물품", "원본분류": "미확보", "계약상대자": "해일", "계약방법": "수의계약", "계약금액": 37620000, "예정가격": 40000000, "예정가격근거": "시연용 보완", "계약기간": 144, "계약기간표기": "2024-04-09 ~ 2024-08-30", "소관본부": "인프라개선본부", "정보화사업": "일반", "계약서구분": "총액계약", "계약구분": "신규", "사업계열": "", "비고": "공고번호 미확보 / 예정가격은 시연용 보완값", "링크": "https://www.g2b.go.kr/link/FIUA027_01/single/?ctrtNo=20240403984_1&ctrtChgOrd=01&prcmBsneSeCd=조070001&srchName=ctrtCrst&openUrl=Y"}, {"연번": 6, "년도": 2024, "체결일": "2024-09-03", "계약번호": "20240812A1E00", "공고번호": "2024063507601", "계약명": "업무시스템 재구축을 위한 ISP", "계약종류": "용역", "원본분류": "정보화전략계획서비스", "계약상대자": "이너플러스그룹 주식회사", "계약방법": "일반경쟁", "계약금액": 95000000, "예정가격": 100000000, "예정가격근거": "공고 배정예산(공개)", "계약기간": 90, "계약기간표기": "계약체결후 90일", "소관본부": "경영지원본부", "정보화사업": "정보화", "계약서구분": "총액계약", "계약구분": "신규", "사업계열": "", "비고": "추정가격 90,909,091원 / 배정예산 100,000,000원 / 낙찰률 95.0% / 3개사 참여", "링크": "https://www.g2b.go.kr/link/FIUA027_01/single/?ctrtNo=20240812A1E_5&ctrtChgOrd=00&prcmBsneSeCd=조070003&srchName=ctrtCrst&openUrl=Y"}, {"연번": 7, "년도": 2024, "체결일": "2024-09-27", "계약번호": "2024090FA0500", "공고번호": "2024090644201", "계약명": "2024~2025 케이워터기술(주) 자동차보험", "계약종류": "용역", "원본분류": "자동차보험", "계약상대자": "메리츠화재해상보험주식회사", "계약방법": "일반경쟁", "계약금액": 34182380, "예정가격": 79540070, "예정가격근거": "공고 추정가격(공개)", "계약기간": 365, "계약기간표기": "착공후 365일", "소관본부": "경영지원본부", "정보화사업": "일반", "계약서구분": "총액계약", "계약구분": "신규", "사업계열": "", "비고": "추정가격·배정예산 79,540,070원 / 낙찰률 42.794% / 5개사 참여", "링크": "https://www.g2b.go.kr/link/FIUA027_01/single/?ctrtNo=2024090FA05_5&ctrtChgOrd=00&prcmBsneSeCd=조070003&srchName=ctrtCrst&openUrl=Y"}, {"연번": 8, "년도": 2024, "체결일": "2024-10-16", "계약번호": "2024100870500", "공고번호": "2024100904700", "계약명": "점검정비 업무용 장비(휴대용밸브조작기) 구매", "계약종류": "물품", "원본분류": "미확보", "계약상대자": "(주)삼진이앤아이", "계약방법": "수의계약", "계약금액": 26400000, "예정가격": 28479272, "예정가격근거": "공식 낙찰률 역산", "계약기간": 60, "계약기간표기": "2024-10-16 ~ 2024-12-14", "소관본부": "인프라개선본부", "정보화사업": "일반", "계약서구분": "총액계약", "계약구분": "신규", "사업계열": "", "비고": "추정가격 25,890,000원 / 낙찰률 92.699% / 1개사 참여", "링크": "https://www.g2b.go.kr/link/FIUA027_01/single/?ctrtNo=20241008705_1&ctrtChgOrd=00&prcmBsneSeCd=조070001&srchName=ctrtCrst&openUrl=Y"}, {"연번": 9, "년도": 2024, "체결일": "2024-10-25", "계약번호": "202410106D600", "공고번호": "2024101933700", "계약명": "점검정비 업무용 장비(진동분석기) 구매", "계약종류": "물품", "원본분류": "미확보", "계약상대자": "(주)나다", "계약방법": "수의계약", "계약금액": 259118200, "예정가격": 272767485, "예정가격근거": "공식 낙찰률 역산", "계약기간": 61, "계약기간표기": "2024-10-24 ~ 2024-12-23", "소관본부": "인프라개선본부", "정보화사업": "일반", "계약서구분": "총액계약", "계약구분": "신규", "사업계열": "진동분석기", "비고": "추정가격 247,968,000원 / 낙찰률 94.996% / 1개사 참여", "링크": "https://www.g2b.go.kr/link/FIUA027_01/single/?ctrtNo=202410106D6_1&ctrtChgOrd=00&prcmBsneSeCd=조070001&srchName=ctrtCrst&openUrl=Y"}, {"연번": 10, "년도": 2024, "체결일": "2024-12-26", "계약번호": "202432000CD00", "공고번호": "2024120326600", "계약명": "'25년 본사 사옥 시설관리(청소) 용역", "계약종류": "용역", "원본분류": "건물청소서비스", "계약상대자": "엔케이매니지먼트 주식회사", "계약방법": "수의계약", "계약금액": 46013970, "예정가격": 51124300, "예정가격근거": "개찰 예정가격(공개)", "계약기간": 365, "계약기간표기": "착공후 365일", "소관본부": "경영지원본부", "정보화사업": "일반", "계약서구분": "총액계약", "계약구분": "계속", "사업계열": "청소 용역", "비고": "추정가격 46,652,444원 / 기초금액 51,317,688원 / 낙찰률 90.000% / 151개사 참여", "링크": "https://www.g2b.go.kr/link/FIUA027_01/single/?ctrtNo=202432000CD_5&ctrtChgOrd=00&prcmBsneSeCd=조070003&srchName=ctrtCrst&openUrl=Y"}, {"연번": 11, "년도": 2025, "체결일": "2025-03-31", "계약번호": "R25TA0032261900", "공고번호": "R25BK00726817", "계약명": "'25년 업무시스템 운영을 위한 클라우드(IaaS) 서비스 임차", "계약종류": "용역", "원본분류": "클라우드서비스", "계약상대자": "엔클라우드24 주식회사", "계약방법": "수의계약", "계약금액": 195504300, "예정가격": 202199113, "예정가격근거": "공식 낙찰률 역산", "계약기간": 365, "계약기간표기": "금차 365일, 총차 365일", "소관본부": "경영지원본부", "정보화사업": "정보화", "계약서구분": "총액계약", "계약구분": "계속", "사업계열": "클라우드 IaaS", "비고": "추정가격 183,816,480원 / 낙찰률 96.689% / 1개사 참여", "링크": "https://www.g2b.go.kr/link/FIUA027_01/single/?ctrtNo=R25TA00322619&ctrtChgOrd=00&prcmBsneSeCd=조070003&srchName=ctrtCrst&openUrl=Y"}, {"연번": 12, "년도": 2025, "체결일": "2025-04-01", "계약번호": "R25TE02448122", "공고번호": "R25BK00735419", "계약명": "2025년도 케이워터기술 임직원 단체보험", "계약종류": "용역", "원본분류": "단체보험", "계약상대자": "한화손해보험 주식회사", "계약방법": "수의계약", "계약금액": 301201210, "예정가격": 323950000, "예정가격근거": "공고 추정가격(공개)", "계약기간": 365, "계약기간표기": "금차 365일, 총차 365일", "소관본부": "경영지원본부", "정보화사업": "일반", "계약서구분": "총액계약", "계약구분": "계속", "사업계열": "임직원 단체보험", "비고": "추정가격·배정예산 323,950,000원 / 낙찰률 92.98% / 1개사 참여 (앞선 2회 유찰 후 재공고)", "링크": "https://www.g2b.go.kr/link/FIUA027_01/single/?ctrtNo=R25TA00352474&ctrtChgOrd=00&prcmBsneSeCd=조070003&srchName=ctrtCrst&openUrl=Y"}, {"연번": 13, "년도": 2025, "체결일": "2025-06-18", "계약번호": "R25TE05017512", "공고번호": "R25BK00899454", "계약명": "점검정비용 진동분석기 구매", "계약종류": "물품", "원본분류": "미확보", "계약상대자": "(주)나다", "계약방법": "수의계약", "계약금액": 142000000, "예정가격": 150727099, "예정가격근거": "공식 낙찰률 역산", "계약기간": 61, "계약기간표기": "2025-06-19 ~ 2025-08-18", "소관본부": "인프라개선본부", "정보화사업": "일반", "계약서구분": "총액계약", "계약구분": "신규", "사업계열": "진동분석기", "비고": "추정가격 137,400,000원 / 낙찰률 94.21% / 1개사 참여", "링크": "https://www.g2b.go.kr/link/FIUA027_01/single/?ctrtNo=R25TA00641075&ctrtChgOrd=00&prcmBsneSeCd=조070001&srchName=ctrtCrst&openUrl=Y"}, {"연번": 14, "년도": 2025, "체결일": "2025-06-19", "계약번호": "R25TE05058007", "공고번호": "R25BK00791403", "계약명": "케이워터기술(주) 업무시스템 재구축", "계약종류": "용역", "원본분류": "패키지소프트웨어개발및도입서비스", "계약상대자": "(주)영림원소프트랩", "계약방법": "제한경쟁", "계약금액": 1647000000, "예정가격": 1672000000, "예정가격근거": "공고 배정예산(공개)", "계약기간": 304, "계약기간표기": "금차 304일, 총차 304일", "소관본부": "경영지원본부", "정보화사업": "정보화", "계약서구분": "총액계약", "계약구분": "신규", "사업계열": "", "비고": "추정가격 1,520,000,000원 / 배정예산 1,672,000,000원 / 낙찰률 98.494% / 2개사 참여 / 협상에의한계약", "링크": "https://www.g2b.go.kr/link/FIUA027_01/single/?ctrtNo=R25TA00643997&ctrtChgOrd=00&prcmBsneSeCd=조070003&srchName=ctrtCrst&openUrl=Y"}, {"연번": 15, "년도": 2025, "체결일": "2025-12-24", "계약번호": "R25TE10558670", "공고번호": "R25BK01213624", "계약명": "'26년 본사 사옥 시설관리(청소) 용역", "계약종류": "용역", "원본분류": "건물청소서비스", "계약상대자": "주식회사 신진이엔지", "계약방법": "수의계약", "계약금액": 46855000, "예정가격": 52048525, "예정가격근거": "개찰 예정가격(공개)", "계약기간": 365, "계약기간표기": "금차 365일, 총차 365일", "소관본부": "경영지원본부", "정보화사업": "일반", "계약서구분": "총액계약", "계약구분": "계속", "사업계열": "청소 용역", "비고": "추정가격 47,091,556원 / 기초금액 51,800,712원 / 낙찰률 90.020% / 175개사 참여", "링크": "https://www.g2b.go.kr/link/FIUA027_01/single/?ctrtNo=R25TA01258770&ctrtChgOrd=00&prcmBsneSeCd=조070003&srchName=ctrtCrst&openUrl=Y"}, {"연번": 16, "년도": 2026, "체결일": "2026-04-01", "계약번호": "R26TE13491580", "공고번호": "R26BK01429949", "계약명": "'26년 클라우드(IaaS) 서비스 임차", "계약종류": "용역", "원본분류": "클라우드지원서비스", "계약상대자": "엔클라우드24 주식회사", "계약방법": "수의계약", "계약금액": 322670000, "예정가격": 355110000, "예정가격근거": "개찰 예정가격(공개)", "계약기간": 365, "계약기간표기": "금차 365일, 총차 365일", "소관본부": "경영지원본부", "정보화사업": "정보화", "계약서구분": "총액계약", "계약구분": "계속", "사업계열": "클라우드 IaaS", "비고": "추정가격 322,827,273원 / 배정예산·예정가격 355,110,000원 / 낙찰률 90.86% / 1개사 참여", "링크": "https://www.g2b.go.kr/link/FIUA027_01/single/?ctrtNo=R26TA01693673&ctrtChgOrd=00&prcmBsneSeCd=조070003&srchName=ctrtCrst&openUrl=Y"}, {"연번": 17, "년도": 2026, "체결일": "2026-04-08", "계약번호": "R26TE14637823", "공고번호": "R26BK01426051", "계약명": "2026년도 케이워터기술 임직원 직장 단체보험", "계약종류": "용역", "원본분류": "단체보험", "계약상대자": "한화손해보험 주식회사", "계약방법": "수의계약", "계약금액": 309965690, "예정가격": 335069410, "예정가격근거": "공고 추정가격(공개)", "계약기간": 365, "계약기간표기": "금차 365일, 총차 365일", "소관본부": "경영지원본부", "정보화사업": "일반", "계약서구분": "총액계약", "계약구분": "계속", "사업계열": "임직원 단체보험", "비고": "예정용역비 335,069,410원 / 낙찰률 92.507% / 1개사 참여 / 임직원 910명(2026-01-31 기준) / 보험기간 2026-04-12~2027-04-11", "링크": "https://www.g2b.go.kr/link/FIUA027_01/single/?ctrtNo=R26TA01716784&ctrtChgOrd=01&prcmBsneSeCd=조070003&srchName=ctrtCrst&openUrl=Y"}, {"연번": 18, "년도": 2026, "체결일": "2026-08-14", "계약번호": "R26TE17280535", "공고번호": "R26BK01670024", "계약명": "ERP 시스템 연차 기능 추가 개발", "계약종류": "용역", "원본분류": "소프트웨어유지및지원서비스", "계약상대자": "(주)영림원소프트랩", "계약방법": "수의계약", "계약금액": 19500000, "예정가격": 19565455, "예정가격근거": "공고 추정가격(공개)", "계약기간": 30, "계약기간표기": "금차 30일, 총차 30일", "소관본부": "경영지원본부", "정보화사업": "정보화", "계약서구분": "총액계약", "계약구분": "신규", "사업계열": "", "비고": "추정가격 19,565,455원 / 배정예산 21,522,000원 / 낙찰률 100% / 1개사 참여", "링크": "https://www.g2b.go.kr/link/FIUA027_01/single/?ctrtNo=R26TA02134877&ctrtChgOrd=00&prcmBsneSeCd=조070003&srchName=ctrtCrst&openUrl=Y"}, {"연번": 19, "년도": 2026, "체결일": "2026-12-18", "계약번호": "R26TE21104013", "공고번호": "R26BK01871745", "계약명": "'27년 본사 사옥 시설관리(청소) 용역", "계약종류": "용역", "원본분류": "건물청소서비스", "계약상대자": "비제이엠텍(주)", "계약방법": "수의계약", "계약금액": 50603760, "예정가격": 56183875, "예정가격근거": "개찰 예정가격(공개)", "계약기간": 365, "계약기간표기": "금차 365일, 총차 365일", "소관본부": "경영지원본부", "정보화사업": "일반", "계약서구분": "총액계약", "계약구분": "계속", "사업계열": "청소 용역", "비고": "추정가격 50,486,160원 / 기초금액·배정예산 55,534,776원 / 낙찰률 90.068% / 183개사 참여 / 계약일 미기재(등록일 2026-12-18) / 계약기간 2027-01-01~2027-12-31", "링크": "https://www.g2b.go.kr/link/FIUA027_01/single/?ctrtNo=R26TA02576788&ctrtChgOrd=00&prcmBsneSeCd=조070003&srchName=ctrtCrst&openUrl=Y"}];
+
+const HANDOVER_ITEMS = [
+  {id:1, title:"'27년 본사 사옥 시설관리(청소) 용역 계약 인계", owner:"인계자 1", status:"확인 대기", updated:"2026-12-22 02:13",
+   detail:"비제이엠텍(주) 낙찰(50,603,760원, 낙찰률 90.068%). 계약번호 R26TE21104013, 공고번호 R26BK01871745, 계약기간 2027-01-01~2027-12-31(365일). 대상은 본사 7층(1,867.61㎡), 청소원 1인 상주. 착수 전 현장 점검일과 용역업체 현장 담당자 연락처는 확인이 필요합니다.",
+   notes:[
+     {author:"인수자", at:"2026-12-22 02:34", body:"'27년 청소 용역 착수 전 현장 점검일은 언제로 잡혀 있나요? 비제이엠텍(주) 현장 담당자 연락처도 알려 주세요."},
+     {author:"인계자 1", at:"2026-12-22 02:40", body:"현장 점검일은 용역업체와 조율 중이라 아직 확정 전이에요. 확정되면 여기에 남길게요."}
+   ]},
+  {id:2, title:"2026년 임직원 직장 단체보험 갱신", owner:"인계자 2", status:"작업 중", updated:"2026-12-22 01:08",
+   detail:"한화손해보험 주식회사와 2026년도 계약 체결(309,965,690원, 계약번호 R26TE14637823, 365일, 직원 910명). 3년 연속 갱신으로 보험료가 2024년 287,209,710원 → 2026년 309,965,690원으로 올랐습니다. 2027년도 갱신 전 가입인원·보장한도 확정이 필요합니다.",
+   notes:[{author:"인수자", at:"2026-12-22 02:52", body:"2027년도 단체보험 갱신 공고는 언제 예정인가요?"}]},
+  {id:3, title:"'26년 클라우드(IaaS) 서비스 임차 및 ERP 연차 기능 개발", owner:"인계자 3", status:"작업 중", updated:"2026-12-22 00:08",
+   detail:"엔클라우드24 주식회사와 '26년 클라우드(IaaS) 임차 계약(322,670,000원, 계약번호 R26TE13491580, 365일, 2027-03-31 종료). (주)영림원소프트랩 ERP 연차 기능 추가 개발(19,500,000원, 계약번호 R26TE17280535, 30일)은 2026-08-14 체결. 재계약 일정과 검수·잔금 지급 여부를 확인해야 합니다.",
+   notes:[{author:"인계자 3", at:"2026-12-22 02:58", body:"'26년 클라우드 계약은 2027-03-31까지예요. 재계약 공고 전에 사용량 실사가 먼저 필요합니다."}]},
+  {id:4, title:"경영지원본부 업무인계·인수서(별지 제12호서식) 취합", owner:"인계자 1", status:"시작 전", updated:"2026-12-21 22:08",
+   detail:"행정 효율과 협업 촉진에 관한 규정 시행규칙 [별지 제12호서식] 기준으로 경영지원본부의 1. 업무현황 / 2. 관련 문서 현황 / 3. 주요 물품 및 예산 / 4. 그 밖의 참고사항을 취합합니다. 빈서식·작성예시·공개계약 대장(xlsx)을 기준으로 부서별 보완 후 서명·입회 절차를 진행합니다.",
+   notes:[{author:"인수자", at:"2026-12-22 03:03", body:"작성예시 문서에 남긴 '추후 기재' 항목은 담당자가 직접 채우면 되나요?"}]},
+  {id:5, title:"자회사·협력사 ESG 행동 규범 서류 관리", owner:"인계자 2", status:"완료", updated:"2026-12-21 22:28",
+   detail:"협력사와 계약 체결·갱신 시 ESG 행동 규범 서약서 징구 여부를 계약대장과 대조해 관리합니다. 2024~2026년 공개 계약 상대자 13개사 목록은 공개계약 대장에서 확인할 수 있습니다.", notes:[]}
+];
+
+let APPROVALS = [
+  {id:"AP-003", no:"경지2026-12-013", date:"2026-12-19", title:"'27년 본사 사옥 시설관리(청소) 용역 계약 체결 품의", drafter:"계약자산팀", dept:"경영지원본부 계약자산팀", status:"승인 대기", files:["공고문(R26BK01871745)","견적·입찰 결과","과업지시서"],
+   line:[{role:"기안", title:"담당", name:"계약자산팀", state:"done", at:"2026-12-19 09:10"},{role:"검토", title:"팀장", name:"계약자산팀장", state:"done", at:"2026-12-19 11:25"},{role:"승인", title:"본부장", name:"경영지원본부장", state:"active", at:""}],
+   body:"2026-12-02 공고(R26BK01871745), 2026-12-09 개찰 결과 비제이엠텍(주)이 50,603,760원(낙찰률 90.068%)으로 낙찰되었습니다.\n\n- 계약번호: R26TE21104013\n- 계약기간: 2027-01-01 ~ 2027-12-31 (365일)\n- 예정가격: 56,183,875원 / 추정가격: 50,486,160원 / 기초금액: 55,534,776원\n- 참여업체: 183개사\n- 대상: 본사 7층(1,867.61㎡), 청소원 1인 상주\n\n계약 기록에 체결일이 미기재(등록일 2026-12-18)되어 있어 계약서 원본으로 체결일 확인 후 계약 체결을 진행하고자 합니다."},
+  {id:"AP-002", no:"인사2026-12-007", date:"2026-12-18", title:"2027년도 임직원 직장 단체보험 갱신 계획(안)", drafter:"인사노무팀", dept:"경영지원본부 인사노무팀", status:"검토 대기", files:["보험 증권·약관(2026)","가입인원 현황"],
+   line:[{role:"기안", title:"담당", name:"인사노무팀", state:"done", at:"2026-12-18 14:02"},{role:"검토", title:"팀장", name:"계약자산팀장", state:"active", at:""},{role:"승인", title:"본부장", name:"경영지원본부장", state:"waiting", at:""}],
+   body:"2026년도 단체보험(한화손해보험 주식회사, 309,965,690원, 직원 910명, 보험기간 2026-04-12~2027-04-11)의 갱신 계획입니다.\n\n- 3년 연속 갱신: 2024년 287,209,710원 → 2025년 301,201,210원 → 2026년 309,965,690원\n- 2027년도 가입인원·보장한도 확정 후 갱신 공고 일정을 확정할 예정입니다. (현재 추후 기재 항목)\n- 계약부서 검토 후 갱신 공고를 진행하고자 합니다."},
+  {id:"AP-001", no:"전산2026-12-004", date:"2026-12-17", title:"ERP 시스템 연차 기능 추가 개발 검수 및 잔금 지급 결의", drafter:"전산기획팀", dept:"경영지원본부 전산기획팀", status:"검토 대기", files:["요구사항 정의서","검수조서(초안)","세금계산서"],
+   line:[{role:"기안", title:"담당", name:"전산기획팀", state:"done", at:"2026-12-17 10:30"},{role:"검토", title:"팀장", name:"계약자산팀장", state:"active", at:""},{role:"승인", title:"본부장", name:"경영지원본부장", state:"waiting", at:""}],
+   body:"(주)영림원소프트랩과 2026-08-14 체결한 ERP 시스템 연차 기능 추가 개발(계약번호 R26TE17280535, 19,500,000원, 계약기간 30일)의 검수 결과를 확인하고 잔금 지급을 결의하고자 합니다.\n\n- 검수 완료 여부: 확인·보완 필요 (추후 기재 항목)\n- 지급 조건: 검수조서 확인 후 지출결의 상신"},
+  {id:"AP-018", no:"경지2026-11-018", date:"2026-12-16", title:"2024~2025 자동차보험 낙찰률(42.79%) 확인 요청", drafter:"계약자산팀", dept:"경영지원본부 계약자산팀", status:"확인 대기", files:["계약 기록(2024090FA0500)","입찰 결과"],
+   line:[{role:"기안", title:"담당", name:"계약자산팀", state:"done", at:"2026-12-16 16:20"},{role:"검토", title:"팀장", name:"계약자산팀장", state:"active", at:""},{role:"승인", title:"본부장", name:"경영지원본부장", state:"waiting", at:""}],
+   body:"2024~2025 케이워터기술(주) 자동차보험(메리츠화재해상보험주식회사) 계약의 낙찰률이 예정가격 79,540,070원 대비 34,182,380원(42.794%)으로 기록되어 있어 산출 근거와 적정성을 확인 요청드립니다.\n\n- 계약번호: 2024090FA0500\n- 참여: 5개사 / 낙찰률 42.794%\n- 시연용 데모에서는 '주의 계약 2건' 중 하나로 표시합니다."},
+  {id:"AP-004", no:"경지2026-12-004", date:"2026-12-15", title:"2026년 4분기 계약대장 정기 점검 결과 보고", drafter:"계약자산팀", dept:"경영지원본부 계약자산팀", status:"승인 완료", files:["공개계약 대장(2024~2026)","점검 결과표"],
+   line:[{role:"기안", title:"담당", name:"계약자산팀", state:"done", at:"2026-12-15 09:00"},{role:"검토", title:"팀장", name:"계약자산팀장", state:"done", at:"2026-12-15 13:40"},{role:"승인", title:"본부장", name:"경영지원본부장", state:"done", at:"2026-12-15 17:05"}],
+   body:"2024~2026년 나라장터 공개 계약 기록 19건(계약금액 합계 4,343,371,320원, 예정가격 합계 4,657,530,628원, 체결률 93.3%)을 점검한 결과를 보고합니다.\n\n- 수의계약 13건(68.4%) — 분할 발주·계약방법 적정성 점검 필요\n- 주의 계약 2건: 자동차보험 낙찰률 42.79%, '27년 청소 용역 계약일 미기재\n- 단독 응찰 다수 — 경쟁성 확보 방안 검토"}
+];
+
+const NOTICES = [
+  {d:"2026-12-22", t:"AWS Quick Enterprise 시범 연동 안내 (12/23~)", body:"내일(12/23) 팀 회의 후 AWS Quick Enterprise 30일 무료체험 연결을 진행합니다. 본 kRM 시연 화면 우측 상단의 'AWS Quick 연결 상태'에서 스페이스 ID·엔드포인트·SSO 상태를 설정하고, 준비된 스페이스와 앱으로 바로 이동할 수 있습니다. (시연용 공지)"},
+  {d:"2026-12-21", t:"업무인계·인수서(별지 제12호서식) 작성 안내", body:"행정 효율과 협업 촉진에 관한 규정 시행규칙 [별지 제12호서식] 기준으로 경영지원본부 계약 업무 인계 예시를 작성했습니다. 전자결재 > 업무인계·인수서 탭에서 추후 기재 6건을 확인하고 기안 상신할 수 있습니다. (시연용 공지)"},
+  {d:"2026-12-19", t:"'27년 본사 사옥 시설관리(청소) 용역 낙찰 결과", body:"2026-12-02 공고(R26BK01871745), 2026-12-09 개찰 결과 비제이엠텍(주)이 50,603,760원(낙찰률 90.068%)으로 낙찰되었습니다. 계약번호 R26TE21104013, 계약기간 2027-01-01~2027-12-31. 계약 기록에 체결일이 미기재(등록일 2026-12-18)되어 원본 확인이 필요합니다."},
+  {d:"2026-12-15", t:"2027년 예산 편성 일정 안내", body:"2027년도 예산 편성 및 배정 일정을 안내합니다. 부서별 배정예산 확정 후 나라장터 발주 계획을 수립해 주시기 바랍니다. (시연용 공지)"},
+  {d:"2026-12-09", t:"2026년 4분기 계약대장 정기 점검 결과", body:"공개 계약 기록 19건을 점검했습니다. 수의계약 비중 68.4%, 단독 응찰 다수, 자동차보험 낙찰률 42.79%, '27년 청소 용역 계약일 미기재 항목은 추가 확인이 필요합니다."}
+];
+
+const OWNER_BADGE_CLASS = {"인계자 1":"o1","인계자 2":"o2","인계자 3":"o3"};
+const STATUS_CLASS = {"시작 전":"gray","작업 중":"blue","확인 대기":"amber","완료":"green"};
+const APPROVAL_STATUS_CLASS = {"승인 대기":"amber","검토 대기":"blue","확인 대기":"purple","승인 완료":"green","반려":"red"};
+
+const state = {
+  view:"home",
+  approvalSub:"inbox",
+  approvalFilter:"all",
+  ownerFilter:"전체",
+  handoverMode:false,
+  docSeq:14,
+  handoverDocId:null,
+  quick:{spaceId:"6338cd70adb941559fd9504b6d16e41e", endpoint:"https://quick.aws.com/sn/account/074416823212/start/spaces/6338cd70adb941559fd9504b6d16e41e", sso:"연결 대기", plan:"체험 확인"}
+};
+
+const $ = (s, el=document) => el.querySelector(s);
+const $$ = (s, el=document) => Array.from(el.querySelectorAll(s));
+const nf = new Intl.NumberFormat("ko-KR");
+const won = n => nf.format(n) + "원";
+const shortWon = n => {
+  const eok = Math.floor(n / 100000000);
+  const man = Math.floor((n % 100000000) / 10000);
+  if (eok && man) return eok + "억 " + nf.format(man) + "만원";
+  if (eok) return eok + "억원";
+  return nf.format(Math.round(n / 10000)) + "만원";
+};
+const rate = c => (c.계약금액 / c.예정가격 * 100);
+const esc = s => String(s).replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+
+function totalAmount(){ return CONTRACTS.reduce((a,c)=>a+c.계약금액,0); }
+function totalExpect(){ return CONTRACTS.reduce((a,c)=>a+c.예정가격,0); }
+function todayStamp(){
+  const d = new Date();
+  const p = n => String(n).padStart(2,"0");
+  return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate());
+}
+function nowTime(){
+  const d = new Date(); const p = n => String(n).padStart(2,"0");
+  return todayStamp()+" "+p(d.getHours())+":"+p(d.getMinutes());
+}
+function updateClock(){
+  const d = new Date();
+  const days = ["일","월","화","수","목","금","토"];
+  const p = n => String(n).padStart(2,"0");
+  const el = $("#todayLabel");
+  if(el) el.textContent = `${d.getFullYear()}.${p(d.getMonth()+1)}.${p(d.getDate())} (${days[d.getDay()]}) ${p(d.getHours())}:${p(d.getMinutes())}`;
+}
+
+/* ---------- Toast / Modal ---------- */
+function showToast(msg, tone="info"){
+  const wrap = $("#toastWrap");
+  const t = document.createElement("div");
+  t.className = "toast " + (tone === "ok" ? "ok" : tone === "warn" ? "warn" : tone === "err" ? "err" : "");
+  t.textContent = msg;
+  wrap.appendChild(t);
+  setTimeout(()=>{ t.style.opacity="0"; t.style.transition="opacity .25s"; setTimeout(()=>t.remove(),260); }, 3400);
+}
+function openModal(title, bodyHtml, footHtml="", wide=false){
+  $("#modalTitle").textContent = title;
+  $("#modalBody").innerHTML = bodyHtml;
+  $("#modalFoot").innerHTML = footHtml;
+  $("#modalBox").classList.toggle("wide", !!wide);
+  const ov = $("#modalOverlay");
+  ov.classList.remove("hidden");
+  document.body.classList.add("no-scroll");
+}
+function closeModal(){
+  $("#modalOverlay").classList.add("hidden");
+  if(!$("#quickDrawer").classList.contains("open")) document.body.classList.remove("no-scroll");
+}
+function modalCloseBtn(){ return `<button class="btn" onclick="closeModal()">닫기</button>`; }
+
+/* ---------- Navigation ---------- */
+const BREADCRUMBS = {
+  home:"홈 > <b>업무 현황판</b>",
+  inbox:"홈 > 전자결재 > <b>결재함</b>",
+  draft:"홈 > 전자결재 > <b>기안 작성</b>",
+  handover:"홈 > 전자결재 > <b>업무인계·인수서</b>",
+  contracts:"홈 > 계약·구매 관리 > <b>계약 현황</b>",
+  g2b:"홈 > 계약·구매 관리 > <b>나라장터 공개기록</b>",
+  "handover-board":"홈 > 업무 인수인계 > <b>인수인계 현황</b>"
+};
+function setActiveMenu(key){
+  $$(".menu-item[data-menu]").forEach(el=>el.classList.toggle("active", el.dataset.menu === key));
+}
+function switchView(view, menuKey){
+  state.view = view;
+  $$(".view").forEach(v=>v.classList.remove("active"));
+  const v = $("#view-"+view); if(v) v.classList.add("active");
+  setActiveMenu(menuKey || (view === "approval" ? (state.approvalSub === "inbox" ? "inbox" : state.approvalSub) : view));
+  $("#breadcrumb").innerHTML = BREADCRUMBS[menuKey || (view === "approval" ? state.approvalSub : view)] || BREADCRUMBS[view] || "";
+  window.scrollTo({top:0, behavior:"smooth"});
+  closeSidebar();
+}
+function go(view){ switchView(view, view==="contracts"?"contracts":view); }
+function goApproval(sub){
+  switchView("approval", sub);
+  setApprovalSub(sub);
+}
+function goHomeHandover(){
+  switchView("home", "handover-board");
+  setTimeout(()=>{ const el=$("#handoverSection"); if(el) el.scrollIntoView({behavior:"smooth", block:"start"}); }, 60);
+}
+function goContractsFromG2b(){
+  switchView("contracts", "g2b");
+  resetFilters();
+  setTimeout(()=>{ const el=$("#fQuery"); if(el){ el.focus(); el.scrollIntoView({behavior:"smooth",block:"center"}); } showToast("나라장터 공개 계약 기록 19건을 표시합니다. 검색어로 계약을 찾아보세요."); }, 80);
+}
+function openG2b(){ window.open("https://www.g2b.go.kr", "_blank", "noopener"); }
+
+/* ---------- Sidebar / dropdowns ---------- */
+function openSidebar(){ $("#sidebar").classList.add("open"); $("#sidebarOverlay").classList.add("open"); }
+function closeSidebar(){ $("#sidebar").classList.remove("open"); $("#sidebarOverlay").classList.remove("open"); }
+function closeDropdowns(){ $$(".dropdown").forEach(d=>d.classList.remove("open")); }
+function toggleNoti(e){
+  e.stopPropagation(); const d=$("#notiDropdown"); const was=d.classList.contains("open"); closeDropdowns(); if(!was) d.classList.add("open");
+}
+function toggleUserMenu(e){
+  e.stopPropagation(); const d=$("#userDropdown"); const was=d.classList.contains("open"); closeDropdowns(); if(!was) d.classList.add("open");
+}
+function markAllRead(){
+  $("#notiBtn").classList.add("read"); closeDropdowns(); showToast("알림을 모두 읽음 처리했습니다.");
+}
+function toggleHandoverMode(force){
+  const el = $("#handoverModeToggle");
+  if(typeof force === "boolean") el.checked = force; else el.checked = !el.checked;
+  state.handoverMode = el.checked;
+  $("#handoverBanner").classList.toggle("hidden", !state.handoverMode);
+  $("#userModeStatus").textContent = state.handoverMode ? "ON" : "OFF";
+  document.body.classList.toggle("handover-mode", state.handoverMode);
+  showToast(state.handoverMode ? "인수인계 모드 ON — 후임자 관점으로 전환했습니다." : "인수인계 모드 OFF — 일반 업무 화면입니다.", state.handoverMode ? "ok" : "info");
+}
+
+/* ---------- HOME ---------- */
+const WEIGHTS = {"시작 전":0, "작업 중":50, "확인 대기":80, "완료":100};
+const STATUS_COLORS = {"시작 전":"#a9b8c9", "작업 중":"#2b78c9", "확인 대기":"#e09a24", "완료":"#19a06b"};
+function handoverProgress(){
+  const items = HANDOVER_ITEMS;
+  const val = items.reduce((a,i)=>a + WEIGHTS[i.status], 0) / items.length;
+  const counts = {"시작 전":0,"작업 중":0,"확인 대기":0,"완료":0};
+  items.forEach(i=>counts[i.status]++);
+  return {val, counts};
+}
+function pendingApprovals(){ return APPROVALS.filter(a=>a.status !== "승인 완료" && a.status !== "반려"); }
+function renderHome(){
+  const pending = pendingApprovals();
+  const c1 = pending.filter(a=>a.status==="승인 대기").length;
+  const c2 = pending.filter(a=>a.status==="검토 대기").length;
+  const c3 = pending.filter(a=>a.status==="확인 대기").length;
+  const prog = handoverProgress();
+  const total = totalAmount(), expect = totalExpect();
+
+  $("#homeKpis").innerHTML = `
+    <div class="kpi blue" onclick="goApproval('inbox')">
+      <div class="k-top"><span class="k-label">미결재 · 확인 대기</span><span class="k-ico">▤</span></div>
+      <div class="k-val">${pending.length}<small>건</small></div>
+      <div class="k-sub">승인 대기 ${c1} · 검토 대기 ${c2} · 확인 대기 ${c3}</div>
+      <span class="k-link">결재함에서 보기 →</span>
+    </div>
+    <div class="kpi green" onclick="goHomeHandover()">
+      <div class="k-top"><span class="k-label">인수인계 진행률</span><span class="k-ico">◫</span></div>
+      <div class="k-val">${Math.round(prog.val)}<small>%</small></div>
+      <div class="k-sub">5개 항목 · 완료 ${prog.counts["완료"]} · 확인 대기 ${prog.counts["확인 대기"]} · 작업 중 ${prog.counts["작업 중"]}</div>
+      <div class="mini-bar">
+        <i style="width:${prog.counts["완료"]/5*100}%;background:#19a06b"></i>
+        <i style="width:${prog.counts["확인 대기"]/5*100}%;background:#e09a24"></i>
+        <i style="width:${prog.counts["작업 중"]/5*100}%;background:#2b78c9"></i>
+        <i style="width:${prog.counts["시작 전"]/5*100}%;background:#c8d4e2"></i>
+      </div>
+    </div>
+    <div class="kpi" onclick="go('contracts')">
+      <div class="k-top"><span class="k-label">계약 현황 (2024~2026)</span><span class="k-ico">▦</span></div>
+      <div class="k-val">${CONTRACTS.length}<small>건</small></div>
+      <div class="k-sub">${shortWon(total)} · 예정가격 ${shortWon(expect)}<br>체결률 ${(total/expect*100).toFixed(1)}% · 계약상대자 ${new Set(CONTRACTS.map(c=>c.계약상대자)).size}개사</div>
+      <span class="k-link">계약 관리에서 보기 →</span>
+    </div>
+    <div class="kpi warn" onclick="go('contracts')">
+      <div class="k-top"><span class="k-label">주의 계약</span><span class="k-ico">⚠</span></div>
+      <div class="k-val">2<small>건</small></div>
+      <div class="k-sub">자동차보험 체결률 43%<br>'27년 청소 용역 계약일 미기재</div>
+      <span class="k-link">주의 계약 확인 →</span>
+    </div>`;
+
+  // owner chips
+  const owners = ["전체","인계자 1","인계자 2","인계자 3"];
+  $("#ownerChips").innerHTML = owners.map(o=>{
+    const n = o === "전체" ? HANDOVER_ITEMS.length : HANDOVER_ITEMS.filter(i=>i.owner===o).length;
+    return `<button class="owner-chip ${state.ownerFilter===o?"active":""}" onclick="setOwnerFilter('${o}')">${o} ${n}</button>`;
+  }).join("");
+
+  // progress block
+  const segs = HANDOVER_ITEMS.map(i=>`<i style="flex:1;background:${STATUS_COLORS[i.status]}" title="${esc(i.title)} (${i.status})"></i>`).join("");
+  $("#progressBlock").innerHTML = `
+    <div class="progress-main"><span>전체 ${HANDOVER_ITEMS.length}개 항목 진행률</span><b>${Math.round(prog.val)}%</b></div>
+    <div class="seg-bar">${segs}</div>
+    <div class="seg-legend">
+      <span><i style="background:#a9b8c9"></i>시작 전 ${prog.counts["시작 전"]}</span>
+      <span><i style="background:#2b78c9"></i>작업 중 ${prog.counts["작업 중"]}</span>
+      <span><i style="background:#e09a24"></i>확인 대기 ${prog.counts["확인 대기"]}</span>
+      <span><i style="background:#19a06b"></i>완료 ${prog.counts["완료"]}</span>
+    </div>`;
+
+  // items
+  const items = state.ownerFilter === "전체" ? HANDOVER_ITEMS : HANDOVER_ITEMS.filter(i=>i.owner===state.ownerFilter);
+  $("#handoverItemsBody").innerHTML = items.map(it=>`
+    <tr class="clickable" onclick="openItem(${it.id})">
+      <td><span class="badge ${STATUS_CLASS[it.status]}">${it.status}</span></td>
+      <td class="title-cell">${esc(it.title)}<span class="sub-line">${esc(it.detail.slice(0,56))}${it.detail.length>56?"…":""}</span></td>
+      <td><span class="owner-tag"><span class="owner-avatar ${OWNER_BADGE_CLASS[it.owner]||""}">${it.owner.replace("인계자 ","")}</span>${it.owner}</span></td>
+      <td class="muted" style="white-space:nowrap;font-size:11px">${it.updated}</td>
+      <td class="center"><button class="link" onclick="event.stopPropagation();openItem(${it.id})">상세</button></td>
+    </tr>`).join("");
+
+  // pending list
+  $("#pendingSub").textContent = `미결 ${pending.length}건 · 승인 대기 ${c1} · 검토 대기 ${c2} · 확인 대기 ${c3}`;
+  $("#pendingList").innerHTML = pending.slice(0,4).map(a=>`
+    <button class="pending-item" onclick="openApprovalModal('${a.id}')">
+      <div class="p-title"><span class="badge ${APPROVAL_STATUS_CLASS[a.status]}">${a.status}</span>${esc(a.title)}</div>
+      <div class="p-meta"><span>${a.no}</span><span>기안 ${esc(a.drafter)}</span><span>${a.date}</span></div>
+    </button>`).join("");
+
+  // notices
+  $("#homeNotices").innerHTML = NOTICES.slice(0,3).map((n,i)=>`
+    <li onclick="openNotice(${i})"><span class="n-title">${esc(n.t)}</span><span class="n-date">${n.d}</span></li>`).join("");
+
+  // counts
+  const inboxCount = pending.length;
+  $("#inboxCount").textContent = inboxCount;
+  $("#menuInboxCount").textContent = inboxCount;
+  renderNotiList();
+}
+function setOwnerFilter(o){ state.ownerFilter = o; renderHome(); }
+function openItem(id){
+  const it = HANDOVER_ITEMS.find(x=>x.id===id); if(!it) return;
+  const statusOpts = ["시작 전","작업 중","확인 대기","완료"].map(s=>`<option ${it.status===s?"selected":""}>${s}</option>`).join("");
+  const notesHtml = it.notes.length ? it.notes.map(n=>`<div class="note-item"><div class="note-meta"><span>${esc(n.author)}</span><span>${n.at}</span></div>${esc(n.body)}</div>`).join("") : `<div class="note-item" style="color:var(--muted-2)">등록된 메모·질문이 없습니다.</div>`;
+  openModal("인수인계 항목 상세", `
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px">
+      <span class="badge ${STATUS_CLASS[it.status]}">${it.status}</span>
+      <span class="owner-tag"><span class="owner-avatar ${OWNER_BADGE_CLASS[it.owner]||""}">${it.owner.replace("인계자 ","")}</span>${it.owner}</span>
+      <span style="color:var(--muted-2);font-size:11px">최근 수정 ${it.updated}</span>
+    </div>
+    <div class="modal-section-title">${esc(it.title)}</div>
+    <p style="margin:0 0 10px;line-height:1.65">${esc(it.detail)}</p>
+    <div style="display:flex;gap:8px;align-items:center;margin:10px 0 4px">
+      <label style="font-size:11.5px;font-weight:800;color:#465b74">상태 변경</label>
+      <select class="status-select" onchange="setItemStatus(${it.id}, this.value)">${statusOpts}</select>
+      <span style="font-size:10.5px;color:var(--muted-2)">변경 즉시 홈 진행률에 반영됩니다. (시연용 · 새로고침 시 초기화)</span>
+    </div>
+    <div class="modal-section-title">메모 · 질문 (${it.notes.length})</div>
+    ${notesHtml}
+    <div style="display:flex;gap:6px;margin-top:8px">
+      <input id="newNoteInput" type="text" placeholder="질문이나 메모를 입력하세요" style="flex:1" onkeydown="if(event.key==='Enter'){addNote(${it.id})}">
+      <button class="btn small" onclick="addNote(${it.id})">메모 추가</button>
+    </div>
+  `, `${modalCloseBtn()}<button class="btn primary" onclick="closeModal();goApproval('handover')">업무인계·인수서 보기</button>`, true);
+}
+function setItemStatus(id, status){
+  const it = HANDOVER_ITEMS.find(x=>x.id===id); if(!it) return;
+  it.status = status; it.updated = "방금 전";
+  renderHome(); openItem(id); // refresh modal
+  showToast(`'${it.title.slice(0,22)}…' 상태를 '${status}'(으)로 변경했습니다.`, "ok");
+}
+function addNote(id){
+  const input = $("#newNoteInput"); if(!input) return;
+  const body = input.value.trim(); if(!body){ showToast("메모 내용을 입력해 주세요.","warn"); return; }
+  const it = HANDOVER_ITEMS.find(x=>x.id===id); if(!it) return;
+  it.notes.push({author:"양정모 대리", at:nowTime(), body});
+  renderHome(); openItem(id); showToast("메모를 추가했습니다.", "ok");
+}
+function openNotice(i){
+  const n = NOTICES[i]; if(!n) return;
+  openModal("공지사항", `<div style="display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:8px"><b style="font-size:14px;color:var(--navy)">${esc(n.t)}</b><span style="font-size:11px;color:var(--muted-2)">${n.d}</span></div><p style="margin:0;line-height:1.75">${esc(n.body)}</p>`, modalCloseBtn());
+}
+function openNotices(){
+  openModal("공지사항", `<div>${NOTICES.map((n,i)=>`<div class="note-item" style="cursor:pointer" onclick="openNotice(${i})"><div class="note-meta"><span style="font-weight:800;color:var(--navy);font-size:12.5px">${esc(n.t)}</span><span>${n.d}</span></div><div style="color:var(--muted);font-size:11.5px">${esc(n.body.slice(0,70))}…</div></div>`).join("")}</div>`, modalCloseBtn(), true);
+}
+
+/* ---------- NOTIFICATIONS ---------- */
+function renderNotiList(){
+  const pending = pendingApprovals();
+  const html = pending.map(a=>`<div class="dd-item" onclick="closeDropdowns();openApprovalModal('${a.id}')"><strong>[${a.status}]</strong> ${esc(a.title)}<div class="dd-meta">${a.no} · ${a.date}</div></div>`).join("")
+    + `<div class="dd-item" onclick="closeDropdowns();goApproval('handover')"><strong>[자동 점검]</strong> 업무인계·인수서에 '추후 기재' 6건이 있습니다.<div class="dd-meta">별지 제12호서식 · 미결 항목 확인 필요</div></div>`;
+  $("#notiList").innerHTML = html;
+}
+
+/* ---------- APPROVAL ---------- */
+function setApprovalSub(sub){
+  state.approvalSub = sub;
+  $$("#approvalSubtabs button").forEach(b=>b.classList.toggle("active", b.dataset.subtab===sub));
+  ["inbox","draft","handover"].forEach(s=>{
+    const el = $("#approvalSub-"+s); if(el) el.classList.toggle("hidden", s!==sub);
+  });
+  if(sub === "inbox") renderApprovals();
+  if(sub === "draft"){ const dt=$("#draftDate"); if(dt) dt.value = todayStamp(); renderDraftPreview(); }
+  if(sub === "handover") renderHandoverPanel();
+  if(state.view === "approval") setActiveMenu(sub);
+}
+function setApprovalFilter(f){
+  state.approvalFilter = f;
+  $$("#approvalFilterChips .chip").forEach(c=>c.classList.toggle("active", c.dataset.filter===f));
+  renderApprovals();
+}
+function stampHtml(line){
+  return line.map((s,i)=>{
+    const cls = s.state==="done"?"done":s.state==="active"?"active":s.state==="reject"?"reject":"";
+    const label = s.state==="done"?(s.role==="기안"?"작성":"승인"):s.state==="active"?"대기":s.state==="reject"?"반려":"예정";
+    return `<div class="stamp ${cls}"><div class="stamp-role">${s.role}</div><div class="stamp-title">${s.title}</div><div class="stamp-name">${esc(s.name)}</div><div class="stamp-state">${label}${s.at?"<br>"+s.at.slice(5):""}</div></div>${i<line.length-1?'<div class="stamp-arrow">→</div>':""}`;
+  }).join("");
+}
+function compactLine(line){
+  return line.map(s=>`<span class="badge ${s.state==="done"?"green":s.state==="active"?"blue":"gray"}" style="font-size:9.5px;padding:1px 6px">${s.role}</span>`).join(" → ");
+}
+function renderApprovals(){
+  const pending = pendingApprovals();
+  const c1 = pending.filter(a=>a.status==="승인 대기").length;
+  const c2 = pending.filter(a=>a.status==="검토 대기").length;
+  const c3 = pending.filter(a=>a.status==="확인 대기").length;
+  const done = APPROVALS.filter(a=>a.status==="승인 완료").length;
+  $("#approvalStats").innerHTML = `
+    <div class="mini-stat"><div class="ms-label">전체 문서</div><div class="ms-val">${APPROVALS.length}</div><div class="ms-sub">최근 1개월 · 시연용</div></div>
+    <div class="mini-stat"><div class="ms-label">미결재 · 확인 대기</div><div class="ms-val" style="color:#9a5600">${pending.length}</div><div class="ms-sub">승인 대기 ${c1} · 검토 대기 ${c2} · 확인 대기 ${c3}</div></div>
+    <div class="mini-stat"><div class="ms-label">승인 완료</div><div class="ms-val" style="color:#0f7a52">${done}</div><div class="ms-sub">최근 완료 문서</div></div>
+    <div class="mini-stat"><div class="ms-label">결재선</div><div class="ms-val" style="font-size:15px;line-height:1.6">기안 → 검토 → 승인</div><div class="ms-sub">계약자산팀장 · 경영지원본부장</div></div>`;
+  const f = state.approvalFilter;
+  const rows = APPROVALS.filter(a=> f==="all" ? true : f==="pending" ? (a.status!=="승인 완료" && a.status!=="반려") : (a.status==="승인 완료"));
+  const sorted = rows.slice().sort((a,b)=>b.date.localeCompare(a.date) || b.id.localeCompare(a.id));
+  $("#approvalTbody").innerHTML = sorted.length ? sorted.map(a=>`
+    <tr class="clickable" onclick="openApprovalModal('${a.id}')">
+      <td style="font-size:11px;color:#4c6179">${a.no}</td>
+      <td style="white-space:nowrap">${a.date}</td>
+      <td class="title-cell">${esc(a.title)}${a.id.startsWith("AP-1")||a.title.includes("업무인계")?' <span class="badge amber">추후 기재 6</span>':""}</td>
+      <td>${esc(a.drafter)}</td>
+      <td><div style="display:flex;align-items:center;gap:2px;flex-wrap:wrap">${compactLine(a.line)}</div></td>
+      <td><span class="badge ${APPROVAL_STATUS_CLASS[a.status]||"gray"}">${a.status}</span></td>
+      <td class="center"><button class="link" onclick="event.stopPropagation();openApprovalModal('${a.id}')">보기</button></td>
+    </tr>`).join("") : `<tr><td colspan="7" class="empty-row">조건에 맞는 결재 문서가 없습니다.</td></tr>`;
+  const pendingCount = pending.length;
+  $("#inboxCount").textContent = pendingCount;
+  $("#menuInboxCount").textContent = pendingCount;
+}
+function openApprovalModal(id){
+  const a = APPROVALS.find(x=>x.id===id); if(!a) return;
+  const files = (a.files||[]).map(f=>`<li>${esc(f)}</li>`).join("");
+  const body = `
+    <div style="display:flex;gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap">
+      <span class="badge ${APPROVAL_STATUS_CLASS[a.status]||"gray"}">${a.status}</span>
+      <span style="font-size:11px;color:var(--muted)">${a.no}</span>
+      <span style="font-size:11px;color:var(--muted-2)">기안일 ${a.date}</span>
+    </div>
+    <h3 style="margin:0 0 10px;font-size:16px;color:var(--navy);letter-spacing:-.2px">${esc(a.title)}</h3>
+    <div class="stamp-line">${stampHtml(a.line)}</div>
+    <dl class="detail-grid">
+      <dt>문서번호</dt><dd>${a.no}</dd>
+      <dt>기안부서</dt><dd>${esc(a.dept)}</dd>
+      <dt>기안자</dt><dd>${esc(a.drafter)} · 양정모 대리 (계약자산팀)</dd>
+      <dt>보존연한</dt><dd>5년</dd>
+      <dt>공개구분</dt><dd>대내</dd>
+    </dl>
+    <div class="modal-section-title">본문</div>
+    <p style="white-space:pre-wrap;margin:0 0 10px;line-height:1.75">${esc(a.body)}</p>
+    ${files?`<div class="modal-section-title">첨부파일</div><ul style="margin:0 0 6px;padding-left:18px;font-size:12px">${files}</ul>`:""}
+    ${a.id==="AP-H"?'<div class="alert info" style="margin-top:10px"><span class="a-ico">ℹ</span><div><strong>업무인계·인수서 원문</strong>은 <b>업무인계·인수서</b> 탭에서 별지 제12호서식 서식으로 확인할 수 있습니다. 추후 기재 6건이 자동 표시됩니다.</div></div>':""}
+  `;
+  let foot = "";
+  if(a.status !== "승인 완료" && a.status !== "반려"){
+    foot += `<button class="btn danger" onclick="processApproval('${a.id}','반려')">반려</button><button class="btn" onclick="processApproval('${a.id}','보류')">보류</button><button class="btn primary" onclick="processApproval('${a.id}','승인 완료')">승인</button>`;
+  }
+  if(a.handover){ foot += `<button class="btn" onclick="closeModal();goApproval('handover')">업무인계·인수서 열기</button>`; }
+  foot += modalCloseBtn();
+  openModal("전자결재 문서 상세", body, foot, true);
+}
+function processApproval(id, result){
+  const a = APPROVALS.find(x=>x.id===id); if(!a) return;
+  if(result === "반려"){ a.status = "반려"; a.line.forEach(s=>{ if(s.state==="active"){ s.state="reject"; s.at=nowTime(); } }); showToast("문서를 반려 처리했습니다. (시연용)", "warn"); }
+  else if(result === "보류"){ showToast("문서를 보류 처리했습니다. (시연용)", "warn"); return; }
+  else { a.status = "승인 완료"; a.line.forEach(s=>{ s.state="done"; if(!s.at) s.at=nowTime(); }); showToast(`${a.no} 문서를 승인 완료 처리했습니다. (시연용)`, "ok"); }
+  closeModal(); renderHome(); renderApprovals(); if(state.approvalSub==="handover") renderHandoverPanel();
+}
+function openApprovalHelp(){
+  openModal("결재선(기안–검토–승인) 안내", `
+    <p style="margin:0 0 8px">전자결재 문서는 다음 3단계 결재선을 기본으로 합니다. (시연용 예시)</p>
+    <div class="stamp-line">
+      <div class="stamp done"><div class="stamp-role">기안</div><div class="stamp-title">담당</div><div class="stamp-name">양정모 대리</div><div class="stamp-state">작성</div></div>
+      <div class="stamp-arrow">→</div>
+      <div class="stamp active"><div class="stamp-role">검토</div><div class="stamp-title">팀장</div><div class="stamp-name">계약자산팀장</div><div class="stamp-state">대기</div></div>
+      <div class="stamp-arrow">→</div>
+      <div class="stamp"><div class="stamp-role">승인</div><div class="stamp-title">본부장</div><div class="stamp-name">경영지원본부장</div><div class="stamp-state">예정</div></div>
+    </div>
+    <ul style="margin:8px 0 0;padding-left:18px;line-height:1.75">
+      <li><b>기안</b>: 업무 담당자가 문서 종류·제목·본문·첨부파일과 결재선을 지정해 상신합니다.</li>
+      <li><b>검토</b>: 계약자산팀장이 내용·근거·금액의 적정성을 검토합니다.</li>
+      <li><b>승인</b>: 경영지원본부장이 최종 승인합니다. 문서 종류에 따라 전결·직결로 조정할 수 있습니다.</li>
+      <li>업무인계·인수서는 <b>별지 제12호서식</b>의 4개 절(업무현황 / 관련 문서 현황 / 주요 물품 및 예산 / 그 밖의 참고사항)을 갖춥니다.</li>
+    </ul>`, modalCloseBtn());
+}
+function renderDraftPreview(){
+  const lineSel = $("#draftLine");
+  const v = lineSel ? lineSel.value : "standard";
+  let line;
+  if(v === "direct") line = [{role:"기안",title:"담당",name:"양정모 대리",state:"done"},{role:"승인",title:"본부장",name:"경영지원본부장",state:"active"}];
+  else if(v === "team") line = [{role:"기안",title:"담당",name:"양정모 대리",state:"done"},{role:"검토",title:"팀장",name:"계약자산팀장",state:"active"}];
+  else line = [{role:"기안",title:"담당",name:"양정모 대리",state:"done"},{role:"검토",title:"팀장",name:"계약자산팀장",state:"active"},{role:"승인",title:"본부장",name:"경영지원본부장",state:"waiting"}];
+  $("#draftStampPreview").innerHTML = line.map((s,i)=>`<div class="stamp ${s.state==="done"?"done":s.state==="active"?"active":""}"><div class="stamp-role">${s.role}</div><div class="stamp-title">${s.title}</div><div class="stamp-name">${s.name}</div><div class="stamp-state">${s.state==="done"?"작성":s.state==="active"?"대기":"예정"}</div></div>${i<line.length-1?'<div class="stamp-arrow">→</div>':""}`).join("");
+}
+function previewDraft(){
+  const title = ($("#draftTitle").value || "").trim();
+  if(!title){ showToast("제목을 입력해 주세요.","warn"); $("#draftTitle").focus(); return; }
+  const type = $("#draftType").value, dept = $("#draftDept").value, body = $("#draftBody").value || "(본문 없음)", date = todayStamp();
+  openModal("기안 미리보기", `
+    <div style="display:flex;gap:8px;align-items:center;margin-bottom:10px"><span class="badge aqua">${esc(type)}</span><span style="font-size:11px;color:var(--muted)">기안일 ${date}</span></div>
+    <h3 style="margin:0 0 10px;font-size:16px;color:var(--navy)">${esc(title)}</h3>
+    <div class="stamp-line">${$("#draftStampPreview").innerHTML}</div>
+    <dl class="detail-grid"><dt>기안부서</dt><dd>${esc(dept)}</dd><dt>기안자</dt><dd>양정모 대리</dd><dt>보존연한</dt><dd>5년</dd><dt>공개구분</dt><dd>대내</dd></dl>
+    <div class="modal-section-title">본문</div><p style="white-space:pre-wrap;line-height:1.75;margin:0">${esc(body)}</p>
+  `, `${modalCloseBtn()}<button class="btn primary" onclick="closeModal();submitDraft()">기안 상신</button>`, true);
+}
+function submitDraft(){
+  const title = ($("#draftTitle").value || "").trim();
+  if(!title){ showToast("제목을 입력해 주세요.","warn"); $("#draftTitle").focus(); return; }
+  const type = $("#draftType").value, dept = $("#draftDept").value, body = ($("#draftBody").value || "(본문 없음)");
+  const lineSel = $("#draftLine").value;
+  let line;
+  if(lineSel === "direct") line = [{role:"기안",title:"담당",name:"양정모 대리",state:"done",at:nowTime()},{role:"승인",title:"본부장",name:"경영지원본부장",state:"active",at:""}];
+  else if(lineSel === "team") line = [{role:"기안",title:"담당",name:"양정모 대리",state:"done",at:nowTime()},{role:"검토",title:"팀장",name:"계약자산팀장",state:"active",at:""}];
+  else line = [{role:"기안",title:"담당",name:"양정모 대리",state:"done",at:nowTime()},{role:"검토",title:"팀장",name:"계약자산팀장",state:"active",at:""},{role:"승인",title:"본부장",name:"경영지원본부장",state:"waiting",at:""}];
+  state.docSeq++;
+  const no = "경지2026-12-" + String(state.docSeq).padStart(3,"0");
+  const doc = {id:"AP-N"+state.docSeq, no, date:todayStamp(), title, drafter:"양정모 대리", dept, status:"검토 대기", files:["(첨부파일 생략 · 시연용)"], line, body, type};
+  APPROVALS.unshift(doc);
+  $("#draftTitle").value = ""; $("#draftBody").value = "";
+  showToast(`${no} 기안을 상신했습니다. 결재선: ${line.map(s=>s.role+"("+s.name+")").join(" → ")}`, "ok");
+  renderHome(); goApproval("inbox"); setApprovalFilter("all");
+}
+
+/* ---------- HANDOVER FORM ---------- */
+function renderHandoverPanel(){
+  const hd = state.handoverDocId ? APPROVALS.find(a=>a.id===state.handoverDocId) : null;
+  const line = hd ? hd.line : [
+    {role:"기안", title:"담당", name:"양정모 대리", state:"done", at:todayStamp()},
+    {role:"검토", title:"팀장", name:"계약자산팀장", state:"active", at:""},
+    {role:"승인", title:"본부장", name:"경영지원본부장", state:"waiting", at:""}
+  ];
+  $("#handoverStamps").innerHTML = stampHtml(line);
+  $("#handoverStatusBadge").textContent = hd ? hd.status : "기안 전";
+  $("#handoverStatusBadge").className = "badge " + (hd ? (APPROVAL_STATUS_CLASS[hd.status]||"gray") : "gray");
+  $("#handoverDocNo").textContent = hd ? hd.no : "경지2026-12-014 (예정)";
+  $("#handoverDate").textContent = hd ? hd.date : todayStamp();
+  const btn = $("#handoverSubmitBtn");
+  if(btn) btn.textContent = hd ? "결재함에서 확인" : "기안 상신";
+  // todo chips
+  const flags = $$(".todo-flag[data-todo]");
+  $("#todoChips").innerHTML = flags.map(f=>{
+    const li = f.closest("li");
+    const txt = li ? li.textContent.replace("추후 기재","").replace("—","").trim() : "추후 기재";
+    return `<button class="todo-chip" onclick="jumpTodo(${f.dataset.todo})" title="해당 항목으로 이동">${f.dataset.todo}. ${esc(txt.slice(0,26))}</button>`;
+  }).join("");
+  $("#handoverTopBadge").textContent = `추후 기재 ${flags.length}건`;
+}
+function jumpTodo(n){
+  const li = $("#todo-item-"+n); if(!li) return;
+  li.scrollIntoView({behavior:"smooth", block:"center"});
+  const flag = li.querySelector(".todo-flag"); if(flag){ flag.classList.remove("pulse"); void flag.offsetWidth; flag.classList.add("pulse"); }
+}
+function autoCheckTodos(){
+  const flags = $$(".todo-flag[data-todo]");
+  flags.forEach(f=>{ f.classList.remove("pulse"); void f.offsetWidth; f.classList.add("pulse"); });
+  const first = $("#handoverPaper"); if(first) first.scrollIntoView({behavior:"smooth", block:"start"});
+  setTimeout(()=>{ const t=$("#todo-item-1"); if(t) t.scrollIntoView({behavior:"smooth", block:"center"}); }, 200);
+  showToast(`추후 기재 ${flags.length}건을 확인했습니다. (현장 점검일·현장 담당자·단체보험 갱신·클라우드 재계약·ERP 검수·잔금·장비 자산 등재)`, "warn");
+}
+function openSubmitHandover(){
+  if(state.handoverDocId){
+    closeModal(); goApproval("inbox");
+    setTimeout(()=>openApprovalModal(state.handoverDocId), 120);
+    return;
+  }
+  const flags = $$(".todo-flag[data-todo]");
+  const todos = flags.map(f=>{ const li=f.closest("li"); return esc(li.textContent.replace("추후 기재","").replace("—","").trim()); });
+  openModal("업무인계·인수서 기안 상신", `
+    <div class="alert" style="margin-bottom:10px"><span class="a-ico">⚠</span><div><strong>추후 기재 ${flags.length}건</strong>이 포함되어 있습니다. 상신 후에도 담당자가 확인·보완해야 합니다.<ul style="margin:5px 0 0;padding-left:18px;font-size:11.5px">${todos.map(t=>`<li>${t}</li>`).join("")}</ul></div></div>
+    <div class="form-grid">
+      <div class="field"><label for="subjDept">기안부서</label><input id="subjDept" type="text" value="경영지원본부 계약자산팀" readonly></div>
+      <div class="field"><label for="subjDate">기안일</label><input id="subjDate" type="text" value="${todayStamp()}" readonly></div>
+      <div class="field"><label for="subjReviewer">검토자</label><select id="subjReviewer"><option value="계약자산팀장">계약자산팀장 (기본)</option><option value="경영지원본부장">경영지원본부장 (전결)</option></select></div>
+      <div class="field"><label for="subjApprover">승인자</label><select id="subjApprover"><option value="경영지원본부장">경영지원본부장 (기본)</option><option value="—">생략 (전결 시)</option></select></div>
+      <div class="field full"><label for="subjComment">상신 의견</label><textarea id="subjComment" style="min-height:72px">별지 제12호서식 기준 경영지원본부 계약 업무 업무인계·인수서를 상신합니다. 추후 기재 6건은 착수 전 현장 점검 및 계약 원본 확인 후 보완하겠습니다.</textarea></div>
+    </div>
+    <p style="font-size:11px;color:var(--muted);margin:8px 0 0">※ 시연용 화면입니다. 상신하면 결재함에 문서가 추가됩니다.</p>
+  `, `<button class="btn" onclick="closeModal()">취소</button><button class="btn primary" onclick="confirmSubmitHandover()">기안 상신</button>`, true);
+}
+function confirmSubmitHandover(){
+  if(state.handoverDocId){ closeModal(); return; }
+  const reviewer = $("#subjReviewer").value;
+  const approver = $("#subjApprover").value;
+  const comment = $("#subjComment").value.trim();
+  const line = [{role:"기안", title:"담당", name:"양정모 대리", state:"done", at:nowTime()}];
+  if(reviewer === "경영지원본부장" && approver === "—"){
+    line.push({role:"승인", title:"본부장", name:"경영지원본부장", state:"active", at:""});
+  } else if(approver === "—" || reviewer === "경영지원본부장"){
+    line.push({role:"검토", title:"팀장", name:"계약자산팀장", state:"active", at:""});
+  } else {
+    line.push({role:"검토", title:"팀장", name:"계약자산팀장", state:"active", at:""});
+    line.push({role:"승인", title:"본부장", name:"경영지원본부장", state:"waiting", at:""});
+  }
+  const no = "경지2026-12-014";
+  if(state.docSeq < 14) state.docSeq = 14;
+  const doc = {
+    id:"AP-H", no, date:todayStamp(), title:"경영지원본부 업무인계·인수서(별지 제12호서식) 기안", drafter:"양정모 대리", dept:"경영지원본부 계약자산팀",
+    status:"검토 대기", files:["케이워터기술_업무인계인수서_빈서식.docx","케이워터기술_경영지원본부_업무인계인수서_작성예시.docx","케이워터기술_공개계약_대장_2024_2026.xlsx"],
+    line, handover:true,
+    body:"행정 효율과 협업 촉진에 관한 규정 시행규칙 [별지 제12호서식] 기준으로 경영지원본부 계약 업무 업무인계·인수서를 상신합니다.\n\n- 대상: 경영지원본부 계약자산팀 계약 업무\n- 범위: 2024~2026년 공개 계약 19건(4,343,371,320원 · 계약상대자 13개사)\n- 추후 기재 6건: 현장 점검일 / 비제이엠텍(주) 현장 담당자 연락처 / 단체보험 가입인원·보장한도·갱신 공고일 / 클라우드 재계약 공고 일정 / ERP 검수 완료·잔금 지급 여부 / 장비 4건 자산대장 등재 여부\n\n상신 의견: " + (comment || "(없음)")
+  };
+  APPROVALS.unshift(doc);
+  state.handoverDocId = "AP-H";
+  state.docSeq = 14;
+  closeModal();
+  renderHome(); renderHandoverPanel();
+  showToast(`${no} 업무인계·인수서를 상신했습니다. 결재선: ${line.map(s=>s.role+"("+s.name+")").join(" → ")}`, "ok");
+  goApproval("inbox"); setApprovalFilter("all");
+}
+
+/* ---------- CONTRACTS ---------- */
+const WATCH = {
+  car: {id:7, title:"2024~2025 케이워터기술(주) 자동차보험", sub:"체결률 43.0% · 낙찰률 42.794% (예정가격 79,540,070원 대비 34,182,380원)", query:"자동차보험"},
+  clean: {id:19, title:"'27년 본사 사옥 시설관리(청소) 용역", sub:"계약일 미기재 · 등록일 2026-12-18 · 비제이엠텍(주) 50,603,760원", query:"'27년 본사 사옥"}
+};
+function renderContractTop(){
+  const total = totalAmount(), expect = totalExpect();
+  const uniqueVendors = new Set(CONTRACTS.map(c=>c.계약상대자)).size;
+  const privateCount = CONTRACTS.filter(c=>c.계약방법==="수의계약").length;
+  $("#contractKpis").innerHTML = `
+    <div class="kpi blue"><div class="k-top"><span class="k-label">공개 계약 기록</span><span class="k-ico">▦</span></div><div class="k-val">${CONTRACTS.length}<small>건</small></div><div class="k-sub">2024.01.01~2026.12.20 등록분 · 케이워터기술(주)</div></div>
+    <div class="kpi"><div class="k-top"><span class="k-label">계약금액 합계</span><span class="k-ico">₩</span></div><div class="k-val">${shortWon(total)}</div><div class="k-sub">${won(total)} · 계약상대자 ${uniqueVendors}개사</div></div>
+    <div class="kpi green"><div class="k-top"><span class="k-label">예정가격 대비 체결률</span><span class="k-ico">%</span></div><div class="k-val">${(total/expect*100).toFixed(1)}<small>%</small></div><div class="k-sub">예정가격 합계 ${won(expect)}</div></div>
+    <div class="kpi warn"><div class="k-top"><span class="k-label">수의계약 비중</span><span class="k-ico">⚠</span></div><div class="k-val">${privateCount}<small>건</small></div><div class="k-sub">${(privateCount/CONTRACTS.length*100).toFixed(1)}% · 분할 발주·적정성 점검 필요</div></div>`;
+  const c7 = CONTRACTS.find(c=>c.연번===7), c19 = CONTRACTS.find(c=>c.연번===19);
+  $("#watchCards").innerHTML = `
+    <div class="watch-card" onclick="openContract(7)">
+      <div class="w-ico">⚠</div>
+      <div style="flex:1">
+        <h3>자동차보험 체결률 43% <span class="badge red">확인 필요</span></h3>
+        <p>${esc(c7.계약명)} · ${esc(c7.계약상대자)}<br>예정가격 ${won(c7.예정가격)} 대비 <span class="w-val">${won(c7.계약금액)} (${rate(c7).toFixed(1)}%)</span></p>
+        <div class="w-actions"><button class="btn small" onclick="event.stopPropagation();openContract(7)">상세 보기</button><button class="btn small" onclick="event.stopPropagation();applyWatchFilter('자동차보험')">표에서 보기</button></div>
+      </div>
+    </div>
+    <div class="watch-card" onclick="openContract(19)">
+      <div class="w-ico">📌</div>
+      <div style="flex:1">
+        <h3>'27년 청소 용역 계약일 미기재 <span class="badge amber">원본 확인</span></h3>
+        <p>${esc(c19.계약명)} · ${esc(c19.계약상대자)}<br>등록일 2026-12-18 · ${won(c19.계약금액)} · 계약기간 2027-01-01~2027-12-31</p>
+        <div class="w-actions"><button class="btn small" onclick="event.stopPropagation();openContract(19)">상세 보기</button><button class="btn small" onclick="event.stopPropagation();applyWatchFilter('\\'27년 본사 사옥')">표에서 보기</button></div>
+      </div>
+    </div>`;
+}
+function filteredContracts(){
+  const y = $("#fYear").value, b = $("#fBonbu").value, m = $("#fMethod").value, k = $("#fKind").value, info = $("#fInfo").value;
+  const q = ($("#fQuery").value || "").trim().toLowerCase();
+  return CONTRACTS.filter(c=>{
+    if(y !== "전체" && String(c.년도) !== y) return false;
+    if(b !== "전체" && c.소관본부 !== b) return false;
+    if(m !== "전체" && c.계약방법 !== m) return false;
+    if(k !== "전체" && c.계약종류 !== k) return false;
+    if(info !== "전체" && c.정보화사업 !== info) return false;
+    if(q){
+      const hay = [c.계약명, c.계약상대자, c.계약번호, c.공고번호, c.소관본부, c.비고, c.사업계열].join(" ").toLowerCase();
+      if(!hay.includes(q)) return false;
+    }
+    return true;
+  });
+}
+function renderContracts(){
+  const rows = filteredContracts().slice().sort((a,b)=> b.체결일.localeCompare(a.체결일) || b.연번-a.연번);
+  const sum = rows.reduce((a,c)=>a+c.계약금액,0), exp = rows.reduce((a,c)=>a+c.예정가격,0);
+  $("#contractMeta").innerHTML = `<span>조회 결과 <b>${rows.length}건</b> / 전체 ${CONTRACTS.length}건</span><span>·</span><span>계약금액 합계 <b>${won(sum)}</b></span><span>·</span><span>예정가격 합계 <b>${won(exp)}</b></span><span>·</span><span>체결률 <b>${exp?(sum/exp*100).toFixed(1):0}%</b></span>`;
+  $("#contractTbody").innerHTML = rows.length ? rows.map(c=>{
+    const r = rate(c);
+    const watch = c.연번 === 7 ? '<span class="badge red">주의 · 43%</span>' : c.연번 === 19 ? '<span class="badge amber">주의 · 계약일 미기재</span>' : '<span class="badge gray">정상</span>';
+    const rateCls = r < 60 ? "color:var(--red);font-weight:800" : r >= 95 ? "color:#0f7a52;font-weight:700" : "";
+    return `<tr class="clickable ${c.연번===7||c.연번===19?"warn-row":""}" onclick="openContract(${c.연번})">
+      <td class="center">${c.연번}</td>
+      <td style="white-space:nowrap">${c.체결일}</td>
+      <td class="title-cell">${esc(c.계약명)}<span class="sub-line">${esc(c.계약번호)}${c.공고번호?" · 공고 "+esc(c.공고번호):""}</span></td>
+      <td>${esc(c.계약상대자)}</td>
+      <td>${esc(c.소관본부)}</td>
+      <td>${esc(c.계약방법)}</td>
+      <td class="num">${nf.format(c.계약금액)}</td>
+      <td class="num">${nf.format(c.예정가격)}</td>
+      <td class="num" style="${rateCls}">${r.toFixed(1)}%</td>
+      <td class="center">${watch}</td>
+    </tr>`;
+  }).join("") : `<tr><td colspan="10" class="empty-row">조건에 맞는 계약이 없습니다. 검색어나 필터를 초기화해 보세요.</td></tr>`;
+}
+function resetFilters(){
+  $("#fYear").value = "전체"; $("#fBonbu").value = "전체"; $("#fMethod").value = "전체"; $("#fKind").value = "전체"; $("#fInfo").value = "전체"; $("#fQuery").value = "";
+  renderContracts();
+}
+function applyWatchFilter(q){
+  resetFilters();
+  $("#fQuery").value = q;
+  renderContracts();
+  const el = $("#contractTbody"); if(el) el.scrollIntoView({behavior:"smooth", block:"center"});
+  showToast(`검색어 '${q}'로 계약을 필터링했습니다.`, "info");
+}
+function openContract(연번){
+  const c = CONTRACTS.find(x=>x.연번===연번); if(!c) return;
+  const r = rate(c);
+  const watchMsg = c.연번===7 ? "예정가격 79,540,070원 대비 낙찰률 42.794% — 산출 근거 확인 필요." : c.연번===19 ? "원 계약 기록에 체결일이 없어 등록일(2026-12-18)을 체결일로 표기했습니다." : "";
+  openModal("계약 상세 — " + c.계약명, `
+    <div style="display:flex;gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap">
+      <span class="badge aqua">연번 ${c.연번}</span><span class="badge ${c.계약방법==="수의계약"?"amber":"blue"}">${esc(c.계약방법)}</span><span class="badge gray">${esc(c.계약종류)}</span>
+      ${c.연번===7?'<span class="badge red">주의 · 체결률 43%</span>':""}${c.연번===19?'<span class="badge amber">주의 · 계약일 미기재</span>':""}
+    </div>
+    <dl class="detail-grid">
+      <dt>계약명</dt><dd><b>${esc(c.계약명)}</b></dd>
+      <dt>계약상대자</dt><dd>${esc(c.계약상대자)}</dd>
+      <dt>계약번호</dt><dd>${esc(c.계약번호)}</dd>
+      <dt>공고번호</dt><dd>${c.공고번호?esc(c.공고번호):"—"}</dd>
+      <dt>체결일</dt><dd>${c.체결일}${c.연번===19?' <span style="color:var(--amber);font-weight:700">(원 기록 체결일 미기재 · 등록일 기준)</span>':""}</dd>
+      <dt>계약금액</dt><dd><b>${won(c.계약금액)}</b></dd>
+      <dt>예정가격</dt><dd>${won(c.예정가격)} <span style="color:var(--muted-2);font-size:11px">(${esc(c.예정가격근거)})</span></dd>
+      <dt>체결률</dt><dd><b style="${r<60?'color:var(--red)':''}">${r.toFixed(1)}%</b> (계약금액 / 예정가격)</dd>
+      <dt>계약기간</dt><dd>${esc(c.계약기간표기)} (${c.계약기간}일)</dd>
+      <dt>소관 본부</dt><dd>${esc(c.소관본부)} <span style="color:var(--muted-2);font-size:11px">(계약명 기준 시연용 분류)</span></dd>
+      <dt>계약 구분</dt><dd>${esc(c.계약구분)} · ${esc(c.계약서구분)}${c.사업계열?" · "+esc(c.사업계열):""}</dd>
+      <dt>정보화 사업</dt><dd>${esc(c.정보화사업)}</dd>
+      <dt>비고</dt><dd>${esc(c.비고)}</dd>
+    </dl>
+    ${watchMsg?`<div class="alert" style="margin-bottom:10px"><span class="a-ico">⚠</span><div><strong>확인 필요</strong> — ${esc(watchMsg)}</div></div>`:""}
+    <p style="font-size:10.5px;color:var(--muted-2);margin:0">출처: 나라장터 공개 계약 기록 기반 · 일부 소관 본부·계약 구분·정보화 사업 구분은 시연용 보완값</p>
+  `, `<a class="btn" href="${esc(c.링크)}" target="_blank" rel="noopener">나라장터에서 보기 ↗</a>${modalCloseBtn()}`, true);
+}
+function exportCsv(){
+  const rows = filteredContracts().slice().sort((a,b)=>b.체결일.localeCompare(a.체결일)||b.연번-a.연번);
+  if(!rows.length){ showToast("내보낼 계약이 없습니다.","warn"); return; }
+  const headers = ["연번","체결일","계약번호","공고번호","계약명","계약상대자","계약방법","계약종류","소관본부","계약금액","예정가격","체결률(%)","계약기간(일)","비고"];
+  const lines = [headers.join(",")].concat(rows.map(c=>[
+    c.연번, c.체결일, c.계약번호, c.공고번호, c.계약명, c.계약상대자, c.계약방법, c.계약종류, c.소관본부, c.계약금액, c.예정가격, rate(c).toFixed(1), c.계약기간, c.비고
+  ].map(v=>`"${String(v).replace(/"/g,'""')}"`).join(",")));
+  const blob = new Blob(["\uFEFF"+lines.join("\r\n")], {type:"text/csv;charset=utf-8;"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "케이워터기술_공개계약_조회결과_" + todayStamp() + ".csv";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href), 2000);
+  showToast(`${rows.length}건의 계약을 CSV로 내려받았습니다.`, "ok");
+}
+
+/* ---------- QUICK DRAWER ---------- */
+function openQuick(){
+  closeDropdowns();
+  $("#quickOverlay").classList.add("open");
+  $("#quickDrawer").classList.add("open");
+  $("#quickDrawer").setAttribute("aria-hidden","false");
+  document.body.classList.add("no-scroll");
+  loadQuickFields();
+  const qdBody = document.querySelector("#quickDrawer .qd-body");
+  if(qdBody) qdBody.scrollTop = 0;
+}
+function closeQuick(){
+  $("#quickOverlay").classList.remove("open");
+  $("#quickDrawer").classList.remove("open");
+  $("#quickDrawer").setAttribute("aria-hidden","true");
+  if($("#modalOverlay").classList.contains("hidden")) document.body.classList.remove("no-scroll");
+}
+function loadQuickFields(){
+  let saved = {};
+  try{ saved = JSON.parse(localStorage.getItem("krm_quick_settings_v1") || "{}"); }catch(e){}
+  const q = Object.assign({}, state.quick, saved);
+  state.quick = q;
+  $("#quickSpaceId").value = q.spaceId;
+  $("#quickEndpoint").value = q.endpoint;
+  $("#quickSsoSelect").value = q.sso;
+  $("#quickPlanSelect").value = q.plan;
+  applyQuickStatusUI();
+}
+function applyQuickStatusUI(){
+  const q = state.quick;
+  const connected = q.plan === "활성";
+  const badge = $("#quickBadge");
+  badge.classList.toggle("connected", connected);
+  const text = connected ? "AWS Quick 연결됨" : q.plan === "구독 예정" ? "Enterprise 연결 예정" : "Enterprise 연결 대기";
+  $("#quickBadgeText").textContent = text;
+  const side = $("#sideQuickStatus");
+  if(side) side.textContent = connected ? "연결됨" : "연결 대기";
+  const badge2 = $("#quickPlanBadge");
+  if(badge2){ badge2.textContent = text; badge2.className = "badge " + (connected ? "green" : q.plan === "구독 예정" ? "blue" : "amber"); }
+  const sso = $("#quickSsoStatus"); if(sso) sso.textContent = q.sso;
+  const sp = $("#quickSpaceStatus"); if(sp) sp.textContent = (q.spaceId ? q.spaceId.slice(0,8) + "…" : "미설정") + " " + (connected ? "연결됨" : "준비됨");
+  const uq = $("#userQuickStatus"); if(uq) uq.textContent = connected ? "연결됨" : q.plan === "구독 예정" ? "구독 예정" : "연결 대기";
+}
+function testQuick(){
+  const el = $("#quickTestResult");
+  el.className = "qd-test-result";
+  el.textContent = "연결 슬롯을 확인하는 중…";
+  setTimeout(()=>{
+    const space = $("#quickSpaceId").value.trim(), endpoint = $("#quickEndpoint").value.trim(), sso = $("#quickSsoSelect").value, plan = $("#quickPlanSelect").value;
+    if(!space || !endpoint){
+      el.textContent = "스페이스 ID와 엔드포인트를 입력해 주세요. (기본값은 이미 채워져 있습니다)";
+      showToast("스페이스 ID와 엔드포인트를 확인해 주세요.", "warn");
+      return;
+    }
+    el.className = "qd-test-result ok";
+    el.textContent = plan === "활성" && sso === "연결됨"
+      ? "연결 테스트 성공 — Enterprise · SSO 연결됨. Quick 스페이스와 앱을 실제 사용할 준비가 되었습니다. (시연용 검증)"
+      : `슬롯 검증 완료 — 스페이스 ID ${space.slice(0,8)}… / 엔드포인트 형식 확인. Enterprise 구독과 SSO(${sso})를 연결하면 이 설정으로 바로 연동됩니다. (시연용 · 실제 외부 호출 없음)`;
+    showToast("AWS Quick 연결 슬롯을 점검했습니다. (시연용)", "ok");
+  }, 700);
+}
+function saveQuick(){
+  state.quick = {
+    spaceId: $("#quickSpaceId").value.trim(),
+    endpoint: $("#quickEndpoint").value.trim(),
+    sso: $("#quickSsoSelect").value,
+    plan: $("#quickPlanSelect").value
+  };
+  try{ localStorage.setItem("krm_quick_settings_v1", JSON.stringify(state.quick)); }catch(e){}
+  applyQuickStatusUI();
+  const result = $("#quickTestResult");
+  result.className = "qd-test-result ok";
+  result.textContent = "연결 설정을 저장했습니다. " + (state.quick.plan === "활성" ? "상단 배지가 'AWS Quick 연결됨'으로 표시됩니다." : "내일 Enterprise 연결 시 그대로 이어서 사용합니다.");
+  showToast("AWS Quick 연결 설정을 저장했습니다.", "ok");
+}
+const QUICK_GREETING = "안녕하세요! AWS Quick 연동 전 미리보기 AI입니다. 이 화면의 인수인계 5개 항목과 공개 계약 19건을 바탕으로 답변합니다.\n예: '추후 기재 6건 알려줘', '주의 계약 2건 요약해줘', '인수인계 현황 요약해줘'";
+let quickChatInit = false;
+function initQuickChat(){
+  if(quickChatInit) return;
+  quickChatInit = true;
+  appendChat("bot", QUICK_GREETING);
+}
+function appendChat(who, text){
+  const box = $("#quickChat"); if(!box) return;
+  const div = document.createElement("div");
+  div.className = "chat-bubble " + who;
+  div.textContent = text;
+  box.appendChild(div);
+  box.scrollTop = box.scrollHeight;
+}
+function askQuick(raw){
+  const text = (raw || "").trim(); if(!text) return;
+  initQuickChat();
+  appendChat("user", text);
+  setTimeout(()=>appendChat("bot", quickAnswer(text)), 180);
+}
+function quickAnswer(q){
+  const flags = $$(".todo-flag[data-todo]");
+  const todos = flags.map(f=>{ const li=f.closest("li"); return li.textContent.replace("추후 기재","").replace("—","").trim(); });
+  const c7 = CONTRACTS.find(c=>c.연번===7), c19 = CONTRACTS.find(c=>c.연번===19);
+  const c14 = CONTRACTS.find(c=>c.연번===14);
+  const prog = handoverProgress();
+  if(/추후|기재|미결/.test(q)){
+    return "업무인계·인수서(별지 제12호서식)에서 자동 감지된 '추후 기재' 항목은 6건입니다.\n" + todos.map((t,i)=>`${i+1}. ${t}`).join("\n") + "\n\n현재는 인계자 확인이 필요한 상태이며, 기안 상신 후에도 담당자가 보완해야 합니다.";
+  }
+  if(/주의|자동차|청소|계약일/.test(q)){
+    return `주의가 필요한 계약은 2건입니다.\n1) 2024~2025 자동차보험 — 예정가격 ${won(c7.예정가격)} 대비 계약금액 ${won(c7.계약금액)} (체결률 ${rate(c7).toFixed(1)}%, 5개사 참여)\n2) '27년 본사 사옥 시설관리(청소) 용역 — ${won(c19.계약금액)} (비제이엠텍(주)), 원 계약 기록에 체결일이 없어 등록일 2026-12-18만 확인됨\n\n계약 관리 탭에서 상세를 확인할 수 있습니다.`;
+  }
+  if(/인수인계|현황|진행/.test(q)){
+    const lines = HANDOVER_ITEMS.map(i=>`· [${i.status}] ${i.title} (${i.owner})`).join("\n");
+    return `인수인계 현황은 총 5개 항목, 진행률 ${Math.round(prog.val)}%입니다.\n완료 ${prog.counts["완료"]} · 확인 대기 ${prog.counts["확인 대기"]} · 작업 중 ${prog.counts["작업 중"]} · 시작 전 ${prog.counts["시작 전"]}\n\n${lines}`;
+  }
+  if(/클라우드|IaaS/i.test(q)){
+    return "클라우드(IaaS) 임차료 추이입니다.\n· 2024년: 127,273,500원 (엔클라우드24, 수의계약)\n· 2025년: 195,504,300원 (엔클라우드24, 수의계약)\n· 2026년: 322,670,000원 (엔클라우드24, 수의계약 · 2027-03-31 종료)\n3년간 약 2.5배 상승 — 사용량·사업 확대분 실사와 재계약(공고 일정 추후 기재)이 필요합니다.";
+  }
+  if(/단체보험|보험/.test(q)){
+    return "임직원 직장 단체보험 갱신 추이입니다.\n· 2024년: 287,209,710원 (한화손해보험)\n· 2025년: 301,201,210원 (한화손해보험)\n· 2026년: 309,965,690원 (한화손해보험 · 직원 910명 · 2026-04-12~2027-04-11)\n3년간 +7.9%. 2027년도 가입인원·보장한도·갱신 공고일은 추후 기재 항목입니다.";
+  }
+  if(/청소|시설관리/.test(q)){
+    return "'27년 본사 사옥 시설관리(청소) 용역입니다.\n· 계약상대자: 비제이엠텍(주)\n· 계약금액: 50,603,760원 (낙찰률 90.068% · 183개사 참여)\n· 계약번호: R26TE21104013 / 공고번호 R26BK01871745\n· 계약기간: 2027-01-01~2027-12-31\n· 원 계약 기록에 체결일 미기재(등록일 2026-12-18) → 계약서 원본 확인 필요\n· 착수 전 현장 점검일은 추후 기재 항목입니다.";
+  }
+  if(/영림원|재구축|ERP/.test(q)){
+    return `업무시스템 재구축은 (주)영림원소프트랩과 2025-06-19 체결, ${won(c14.계약금액)}(예정가격 ${won(c14.예정가격)}, 체결률 ${rate(c14).toFixed(1)}%)입니다.\nERP 연차 기능 추가 개발은 2026-08-14 체결 19,500,000원(R26TE17280535)이며, 검수 완료·잔금 지급 여부는 추후 기재 항목입니다.`;
+  }
+  return `이 화면 기준 요약입니다.\n· 공개 계약 ${CONTRACTS.length}건 / 합계 ${won(totalAmount())} / 예정가격 ${won(totalExpect())} / 체결률 ${(totalAmount()/totalExpect()*100).toFixed(1)}%\n· 인수인계 5개 항목 / 진행률 ${Math.round(prog.val)}%\n· 미결재·확인 대기 ${pendingApprovals().length}건 / 추후 기재 ${flags.length}건\n\n구체적으로 '추후 기재 6건', '주의 계약 2건', '인수인계 현황'을 물어보시면 정리해 드립니다.`;
+}
+
+/* ---------- MATERIALS / ORG / MANUAL ---------- */
+function openMaterials(){
+  const base = "https://github.com/kaiju782/handover-ai/tree/main/samples/kwater";
+  openModal("인계자료실 — 시연용 예시 서류", `
+    <table class="data-table" style="border:1px solid var(--line)">
+      <thead><tr><th>구분</th><th>파일명</th><th>설명</th><th class="center">위치</th></tr></thead>
+      <tbody>
+        <tr><td><span class="badge gray">빈서식</span></td><td>케이워터기술_업무인계인수서_빈서식.docx</td><td>별지 제12호서식 재현 · 4개 절</td><td class="center"><a href="${base}" target="_blank" rel="noopener">열기 ↗</a></td></tr>
+        <tr><td><span class="badge blue">작성예시</span></td><td>케이워터기술_경영지원본부_업무인계인수서_작성예시.docx</td><td>공개 계약 19건 반영 · 추후 기재 6건 포함</td><td class="center"><a href="${base}" target="_blank" rel="noopener">열기 ↗</a></td></tr>
+        <tr><td><span class="badge green">계약대장</span></td><td>케이워터기술_공개계약_대장_2024_2026.xlsx</td><td>2024~2026 나라장터 공개 계약 19건 · 요약·출처</td><td class="center"><a href="${base}" target="_blank" rel="noopener">열기 ↗</a></td></tr>
+        <tr><td><span class="badge purple">기타</span></td><td>인수인계_현장메모.txt · 인수인계_요약메모.hwpx</td><td>예시 폴더 5파일 구성 (일괄 수정 시연용)</td><td class="center"><a href="${base}" target="_blank" rel="noopener">열기 ↗</a></td></tr>
+      </tbody>
+    </table>
+    <div class="alert info" style="margin-top:10px"><span class="a-ico">ℹ</span><div>위 파일은 공개 계약 기록을 바탕으로 만든 <b>시연용 예시 서류</b>입니다. 실제 사내 자료가 아닙니다.</div></div>
+  `, modalCloseBtn(), true);
+}
+function openOrg(){
+  openModal("조직도 — 경영지원본부 (시연용)", `
+    <div class="org-tree">
+      <div class="org-root">경영지원본부 <span class="org-role">(본부장)</span></div>
+      <ul>
+        <li><b>계약자산팀</b> <span class="org-role">— 계약 체결·이행, 계약대장, 청사 시설관리·보험·정보화 사업 계약 (팀장 · 담당 양정모 대리)</span>
+          <ul><li>계약·자산 담당 <span class="org-role">물품·용역 계약, 검수·대금 지급 협조</span></li></ul>
+        </li>
+        <li><b>인사노무팀</b> <span class="org-role">— 임직원 직장 단체보험, 노무</span></li>
+        <li><b>회계세무팀</b> <span class="org-role">— 예산 편성·집행, 지출결의, 세무</span></li>
+        <li><b>전산기획팀</b> <span class="org-role">— 업무시스템 재구축·ISP·ERP 연차 기능, 클라우드(IaaS)</span></li>
+      </ul>
+      <div style="margin-top:10px;color:var(--muted-2);font-size:11px">※ 실제 사내 조직·인원 실명이 아닌 시연용 역할 표기입니다. (공개 부서 안내 및 계약 이행 부서 참고)</div>
+    </div>`, modalCloseBtn());
+}
+function openManual(){
+  openModal("kRM 시연용 업무포털 사용 안내", `
+    <div class="modal-section-title">1. 화면 구성</div>
+    <ul style="margin:0 0 8px;padding-left:18px;line-height:1.75">
+      <li><b>업무 현황판</b>: 미결재·확인 대기, 인수인계 진행률(5개 항목·인계자 1·2·3), 계약 요약(19건·43억 4,337만 원), 주의 계약 2건</li>
+      <li><b>전자결재</b>: 결재함 · 기안 작성 · 업무인계·인수서(별지 제12호서식, 추후 기재 6건 자동 경고)</li>
+      <li><b>계약 현황</b>: 나라장터 공개 계약 19건 필터·검색·상세 보기·CSV 내려받기</li>
+      <li><b>AWS Quick 연동 패널</b>: 우측 상단 'AWS Quick 연결 상태' 배지 또는 사이드 메뉴에서 열기 — 스페이스 ID·엔드포인트·SSO·Enterprise 상태 설정, 기존 Quick 스페이스·앱 6개 바로가기, 미리보기 AI</li>
+    </ul>
+    <div class="modal-section-title">2. 시연 순서 제안 (12/23 팀 미팅)</div>
+    <ol style="margin:0 0 8px;padding-left:18px;line-height:1.75">
+      <li>업무 현황판에서 <b>인수인계 5개 항목</b>과 <b>주의 계약 2건</b>을 먼저 보여 줍니다.</li>
+      <li>전자결재 &gt; 업무인계·인수서에서 <b>추후 기재 6건 자동 점검</b> → <b>기안 상신</b> → 결재함에 추가된 문서를 확인합니다.</li>
+      <li>계약 관리에서 연도·본부·계약방법 필터를 적용하고 <b>자동차보험 43%</b>와 <b>'27년 청소 용역 계약일 미기재</b>를 상세 확인합니다.</li>
+      <li>우측 상단 <b>AWS Quick 연결 상태</b>를 눌러 연결 설정과 기존 Quick 스페이스·앱을 연결하고, <b>Quick 채팅</b>으로 이어갑니다.</li>
+    </ol>
+    <div class="modal-section-title">3. 주의</div>
+    <p style="margin:0;color:var(--muted)">본 화면은 시연용 데모이며 실제 케이워터기술 내부 시스템·인트라넷이 아닙니다. 입력·설정은 브라우저에만 반영되고 서버에 전송되지 않습니다.</p>
+  `, modalCloseBtn(), true);
+}
+
+/* ---------- GLOBAL SEARCH ---------- */
+const SEARCH_MENU = [
+  {label:"업무 현황판", type:"메뉴", fn:()=>go("home")},
+  {label:"전자결재 — 결재함", type:"메뉴", fn:()=>goApproval("inbox")},
+  {label:"전자결재 — 기안 작성", type:"메뉴", fn:()=>goApproval("draft")},
+  {label:"업무인계·인수서 (추후 기재 6건)", type:"문서", fn:()=>goApproval("handover")},
+  {label:"계약 현황 — 공개 계약 19건", type:"메뉴", fn:()=>go("contracts")},
+  {label:"인수인계 현황 — 5개 항목", type:"메뉴", fn:()=>goHomeHandover()},
+  {label:"공지사항", type:"메뉴", fn:()=>openNotices()},
+  {label:"조직도", type:"메뉴", fn:()=>openOrg()},
+  {label:"인계자료실 — 예시 서류", type:"자료", fn:()=>openMaterials()},
+  {label:"AWS Quick 연결 패널", type:"연계", fn:()=>openQuick()},
+  {label:"사용자 매뉴얼", type:"메뉴", fn:()=>openManual()}
+];
+function handleGlobalSearch(){
+  const input = $("#globalSearch"), q = (input.value || "").trim().toLowerCase(), dd = $("#searchDropdown");
+  if(!q){ dd.classList.remove("open"); return; }
+  const menu = SEARCH_MENU.filter(m=>m.label.toLowerCase().includes(q)).slice(0,5);
+  const contracts = CONTRACTS.filter(c=>[c.계약명,c.계약상대자,c.계약번호,c.공고번호].join(" ").toLowerCase().includes(q)).slice(0,6);
+  let html = "";
+  if(menu.length) html += `<div class="sd-head">메뉴 · 문서 (${menu.length})</div>` + menu.map((m,i)=>`<div class="search-result" onclick="runSearch(${JSON.stringify(m.fn)},false)"><span class="sr-type">${m.type}</span><span class="sr-label">${esc(m.label)}</span></div>`).join("");
+  if(contracts.length) html += `<div class="sd-head">계약 (${contracts.length})</div>` + contracts.map(c=>`<div class="search-result" onclick="runSearchContract(${c.연번})"><span class="sr-type contract">계약</span><span class="sr-label">${esc(c.계약명)} <span style="color:var(--muted-2)">· ${esc(c.계약상대자)}</span></span></div>`).join("");
+  if(!html) html = `<div style="padding:12px 14px;font-size:12px;color:var(--muted-2)">검색 결과가 없습니다. 다른 검색어를 입력해 보세요.</div>`;
+  dd.innerHTML = html; dd.classList.add("open");
+}
+function runSearch(fn){ $("#searchDropdown").classList.remove("open"); $("#globalSearch").value = ""; fn(); }
+function runSearchContract(연번){ $("#searchDropdown").classList.remove("open"); $("#globalSearch").value = ""; go("contracts"); setTimeout(()=>openContract(연번), 80); }
+
+/* ---------- INIT ---------- */
+function init(){
+  updateClock(); setInterval(updateClock, 30000);
+  renderHome(); renderApprovals(); renderContractTop(); renderContracts(); renderHandoverPanel(); initQuickChat();
+  // load quick settings and silent apply
+  let saved = {};
+  try{ saved = JSON.parse(localStorage.getItem("krm_quick_settings_v1") || "{}"); }catch(e){}
+  state.quick = Object.assign({}, state.quick, saved);
+  applyQuickStatusUI();
+
+  // filters
+  ["fYear","fBonbu","fMethod","fKind","fInfo"].forEach(id=>{ const el=$("#"+id); if(el) el.addEventListener("change", renderContracts); });
+  $("#fQuery").addEventListener("input", renderContracts);
+  $("#draftLine").addEventListener("change", renderDraftPreview);
+  $("#draftType").addEventListener("change", ()=>{ const t=$("#draftType").value; const title=$("#draftTitle"); if(t==="업무인계·인수서" && !title.value) title.placeholder="경영지원본부 업무인계·인수서(별지 제12호서식) 기안"; });
+  $("#globalSearch").addEventListener("input", handleGlobalSearch);
+  $("#globalSearch").addEventListener("keydown", e=>{
+    if(e.key === "Enter"){ const first = $("#searchDropdown .search-result"); if(first) first.click(); }
+    if(e.key === "Escape"){ $("#searchDropdown").classList.remove("open"); $("#globalSearch").blur(); }
+  });
+  // close dropdowns / sidebar on outside click
+  document.addEventListener("click", e=>{
+    if(!e.target.closest(".dropdown") && !e.target.closest("#notiBtn") && !e.target.closest(".user-chip")) closeDropdowns();
+    if(!e.target.closest("#headerSearchWrap")) $("#searchDropdown").classList.remove("open");
+  });
+  document.addEventListener("keydown", e=>{
+    if(e.key === "Escape"){
+      if(!$("#modalOverlay").classList.contains("hidden")) closeModal();
+      else if($("#quickDrawer").classList.contains("open")) closeQuick();
+      else { closeDropdowns(); closeSidebar(); }
+    }
+  });
+  // default sub state
+  setApprovalSub("inbox");
+  switchView("home", "home");
+}
+document.addEventListener("DOMContentLoaded", init);
+</script>
+</body>
+</html>
