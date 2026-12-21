@@ -672,12 +672,12 @@ a.btn{text-decoration:none}
         <div class="ai-ask-head">
           <div>
             <h2><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.3 3h11.4v7.6H7l-3 2.7v-2.7H2.3z"/><path d="M5 6.8h6"/></svg> 업무 AI 도우미에게 업무 현황 바로 묻기</h2>
-            <p>인수인계 진행률·추후 기재·주의 계약을 질문하고, 답을 Quick AI 비서 채팅창에서 바로 확인하세요.</p>
+            <p>인수인계 진행률·추후 기재·주의 계약을 질문하고, 답을 업무 AI 도우미 채팅창에서 바로 확인하세요.</p>
           </div>
           <span class="ai-ask-badge">업무 AI 도우미 · 로컬 시연</span>
         </div>
         <div class="ai-ask-row">
-          <input id="aiAskInput" type="text" placeholder="예) 추후 기재 항목이 뭐야? / 주의 계약 2건 요약해줘" autocomplete="off" aria-label="Quick AI에게 업무 현황 질문" onkeydown="if(event.key==='Enter'){event.preventDefault();askAiFromBar(this.value);}">
+          <input id="aiAskInput" type="text" placeholder="예) 추후 기재 항목이 뭐야? / 주의 계약 2건 요약해줘" autocomplete="off" aria-label="업무 AI 도우미에게 업무 현황 질문" onkeydown="if(event.key==='Enter'){event.preventDefault();askAiFromBar(this.value);}">
           <button type="button" onclick="askAiFromBar(document.getElementById('aiAskInput').value)">질문하기</button>
         </div>
         <div class="ai-ask-chips">
@@ -2478,7 +2478,7 @@ const SEARCH_MENU = [
   {label:"조직도", type:"메뉴", fn:()=>openOrg()},
   {label:"인계자료실 — 예시 서류", type:"자료", fn:()=>openMaterials()},
   {label:"Quick 스페이스 · 미니앱 (공유 스페이스 · 앱 4종)", type:"연계", fn:()=>go("quick-apps")},
-  {label:"Quick AI 비서 — 업무 현황 질문", type:"연계", fn:()=>openAiChat()},
+  {label:"업무 AI 도우미 — 업무 현황 질문", type:"연계", fn:()=>openAiChat()},
   {label:"AWS Quick 연결 패널", type:"연계", fn:()=>openQuick()},
   {label:"사용자 매뉴얼", type:"메뉴", fn:()=>openManual()}
 ];
