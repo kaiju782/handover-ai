@@ -27,6 +27,10 @@ st.markdown(
                  background:#071d38; color:#dbeafe; border-radius:8px; padding:8px 12px; font-size:12.5px;
                  margin-bottom:8px; }
       .krm-bar span.hint { color:#9fb8d2; font-size:11.5px; }
+      /* 내장 iframe을 현재 창 높이에 맞춰 kRM 화면 내부가 스크롤되게 한다.
+         (우측 하단 플로팅 'Quick AI 비서' 버튼이 Streamlit 내장 화면에서도 항상 보이도록) */
+      div.stElementContainer:has(iframe[title="st.iframe"]) { height: calc(100vh - 122px) !important; min-height: 520px; }
+      iframe[title="st.iframe"] { height: 100% !important; }
     </style>
     <div class="krm-bar">
       <span>🏢 <b>K-water 기술 | 경영관리시스템(kRM)</b> 시연 화면 — 케이워터기술(주) 실제 내부 시스템이 아닌 시연용 UI입니다.</span>
