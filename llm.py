@@ -547,10 +547,17 @@ _COMPARE_FIELDS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("추진 일정", ("추진일정", "추진 일정", "일정표")),
     ("수행·진행 방법", ("수행방법", "수행 계획", "수행계획", "진행 방식", "커뮤니케이션")),
     ("멘토·보고 체계", ("멘토링", "멘토", "보고 체계")),
-    ("예산 총액", ("예산 총액", "예산총액", "총 계", "총계", "총액")),
+    ("예산 총액", ("예산 총액", "예산총액", "총 계", "총계", "총액", "주요 물품", "물품 및 예산", "물품및예산")),
     ("세부 집행 계획", ("세부 활용", "세부활용", "지출항목", "집행 계획")),
     ("증빙·정산", ("증빙", "정산")),
     ("보안·개인정보", ("보안", "개인정보", "유의사항")),
+    # 업무인계·인수서(별지 제12호서식) 등 인수인계 문서의 항목
+    ("담당 업무", ("담당 업무", "담당업무")),
+    ("주요 업무계획 및 진행사항", ("주요 업무계획", "주요업무계획", "진행사항")),
+    ("현안사항 및 문제점", ("현안사항", "현안 사항", "문제점")),
+    ("주요 미결사항", ("주요 미결사항", "주요미결사항", "미결사항")),
+    ("관련 문서 현황", ("관련 문서 현황", "관련문서현황")),
+    ("그 밖의 참고사항", ("그 밖의 참고사항", "그밖의참고사항", "참고사항")),
 )
 
 _PLACEHOLDER_WORDS = ("추후 기재", "추후기재", "작성 예정", "작성예정", "○○", "ㅇㅇ",
@@ -604,11 +611,14 @@ _TABLE_WORDS = {"구분", "항목", "설명", "내용", "비고", "이름", "역
 def _labelish(text: str) -> bool:
     """그 자체가 항목 이름인 짧은 줄(다른 칸의 라벨·표 머리글)인지."""
     core = _norm_label(text)
-    if not core or len(core) > 14:
+    if not core:
+        return False
+    # '1. 업무현황', '3. 주요 물품 및 예산 …' 처럼 번호로 시작하는 항목 제목
+    if re.match(r"^\d+[.\-)]\s", text.strip()):
+        return True
+    if len(core) > 14:
         return False
     if core in _TABLE_WORDS:
-        return True
-    if re.match(r"^\d+[.\-)]\s", text.strip()):
         return True
     return any(ns and ns in core for ns in _LABEL_NORMS)
 
@@ -643,8 +653,15 @@ def _lookup(lines: list[str], synonyms: tuple[str, ...], kind: str | None = None
         total, _amount = _find_budget(lines)
         if total:
             return total
-        for line in lines:
-            if "예산" in line and len(line) >= 6:
+        if strict:
+            return None
+        # 금액이 함께 적힌 '예산' 줄을 먼저 찾고, 없으면 '예산'이 언급된 줄을 돌려준다.
+        for need_amount in (True, False):
+            for line in lines:
+                if "예산" not in line or len(line) < 6:
+                    continue
+                if need_amount and not re.search(r"\d[\d,]{2,}|\d+\s*(?:만\s?원|원)", line):
+                    continue
                 return line if len(line) <= 120 else line[:119] + "…"
         return None
     if kind == "period":
@@ -703,10 +720,14 @@ def _form_comparison(files) -> dict | None:
     mismatch: list[tuple[str, str, str]] = []
     from_doc: list[tuple[str, str]] = []
 
+    form_norm_all = _norm_label(form.text)
     for label, syns in _COMPARE_FIELDS:
         kind = "budget" if label == "예산 총액" else ("period" if label.startswith("실행") else None)
         fv = _lookup(flines, syns, kind, strict=True)
         dv = _lookup(dlines, syns, kind) if dlines else None
+        if fv is None and dv is not None and any(_norm_label(s) in form_norm_all for s in syns):
+            # 빈 서식에 항목 이름만 있고 값이 비어 있는 경우
+            fv = ""
         if fv is None and dv is None:
             continue
 
