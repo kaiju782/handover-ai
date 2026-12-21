@@ -3,3 +3,6 @@ __pycache__/
 .venv/
 .DS_Store
 .streamlit/secrets.toml
+portal.db
+portal.db-wal
+portal.db-shm

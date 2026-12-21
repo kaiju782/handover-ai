@@ -1,640 +1,460 @@
-"""
-경영사무 AI 인수인계 도우미 — Streamlit 앱
-=========================================
-실행:  streamlit run app.py
+"""경영사무 인수인계 포털 — 인계자 1·2·3과 인수자가 함께 쓰는 사이트.
 
-4단계 흐름
-  1) 자료 통째 업로드 (다중 파일 / ZIP → 자동 분류·텍스트 추출)
-  2) AI 1차 분석 & 부족 정보 질문 5개
-  3) 인계자 Q&A 보충
-  4) 최종 인수인계서 완성 & Markdown / Word 내보내기
-"""
+첫 화면(메인)
+  - 📋 인수인계 현황: 항목별 진행 상태·메모·질문
+  - 💬 전체 채팅: 인계자 1·2·3과 인수자가 함께 보는 대화방
+  - 🤖 AI 도우미: 현황 요약 · 질문 (지금은 Claude · Gemini · GPT API 키로 임시 운용)
+부가 기능
+  - pages/1_문서로_인수인계서_만들기.py : 자료를 올리면 인수인계서 초안을 만드는 기존 도구
 
+최종적으로는 AI 부분을 AWS Quick 기업 요금제로 옮긴다(portal_ai.py의 ask()만 교체).
+"""
 from __future__ import annotations
 
-import hashlib
 import html
-import re
 
 import streamlit as st
 
-import exporters
-import llm
-import parsers
+import portal_ai as ai
+import portal_db as db
 
+db.init()
 
-# ----------------------------------------------------------------------------
-# 페이지 설정
-# ----------------------------------------------------------------------------
+st.set_page_config(page_title="경영사무 인수인계 포털", page_icon="🔄", layout="wide")
 
-st.set_page_config(
-    page_title="경영사무 AI 인수인계 도우미",
-    page_icon="🗂️",
-    layout="wide",
-    initial_sidebar_state="expanded",
-)
 
-st.markdown(
-    """
-    <style>
-      .block-container { padding-top: 1.6rem; max-width: 1180px; }
-      h1, h2, h3 { letter-spacing: -0.02em; }
-      .stepbar { display:flex; gap:8px; margin: 6px 0 18px 0; }
-      .stepbar div { flex:1; padding:9px 10px; border-radius:10px; font-size:0.82rem;
-                     background:#f3f4f6; color:#6b7280; text-align:center; border:1px solid #e5e7eb; }
-      .stepbar div.on { background:#1f6feb; color:#fff; border-color:#1f6feb; font-weight:600; }
-      .stepbar div.done { background:#e8f1ff; color:#1f4fa8; border-color:#c9dbff; }
-      .badge { display:inline-block; padding:3px 9px; border-radius:999px; font-size:0.75rem;
-               background:#eef2ff; color:#3b4ea8; margin-right:6px; }
-      .pill { display:inline-block; padding:2px 8px; border-radius:999px; font-size:0.72rem;
-              font-weight:600; margin-right:5px; vertical-align:middle; }
-      .pill.must { background:#fdecec; color:#b42318; border:1px solid #f7c9c4; }
-      .pill.rec { background:#eef2ff; color:#3b4ea8; border:1px solid #d9e0ff; }
-      .pill.cat { background:#f3f4f6; color:#4b5563; border:1px solid #e5e7eb; font-weight:500; }
-      .qmeta { color:#6b7280; font-size:0.8rem; margin:2px 0 6px 0; line-height:1.4; }
-      .rev { margin-top:8px; padding:9px 11px; border-radius:9px; font-size:0.85rem; line-height:1.45; }
-      .rev.ok { background:#ecfdf3; border:1px solid #b7ebc9; color:#05603a; }
-      .rev.warn { background:#fff7e8; border:1px solid #f5d9a0; color:#8a5300; }
-      .rev .rt { font-weight:700; margin-bottom:2px; }
-      .rev .rq { margin-top:4px; font-size:0.82rem; opacity:0.92; }
-      .qcard { border:1px solid #e5e7eb; border-radius:12px; padding:14px 16px; margin-bottom:10px;
-               background:#fafbfc; }
-      .qcard .q { font-weight:600; margin-bottom:4px; }
-      .qcard .why { color:#6b7280; font-size:0.86rem; }
-      .qcard .ev { color:#8a6d3b; font-size:0.82rem; margin-top:6px; }
-      /* 문서 미리보기는 문서답게 보이되 화면을 압도하지 않도록 */
-      [data-testid="stTabs"] h1 { font-size: 1.7rem; line-height: 1.35; }
-      [data-testid="stTabs"] h2 { font-size: 1.25rem; margin-top: 1.1rem; }
-      [data-testid="stTabs"] h3 { font-size: 1.05rem; }
-      [data-testid="stTabs"] blockquote { font-size: 0.86rem; color: #6b7280; }
-    </style>
-    """,
-    unsafe_allow_html=True,
-)
+# ---------------------------------------------------------------------------
+# 화면 색 (라이트/다크 테마에 맞춰 고른다)
+# ---------------------------------------------------------------------------
 
+def _is_dark() -> bool:
+    try:
+        return str(st.context.theme.type).lower() == "dark"
+    except Exception:
+        return False
 
-# ----------------------------------------------------------------------------
-# 상태 초기화
-# ----------------------------------------------------------------------------
 
-DEFAULTS = {
-    "step": 1,
-    "files": [],
-    "sig": None,
-    "analysis": None,
-    "questions": [],
-    "answers": {},
-    "reviews": {},
-    "review_summary": None,
-    "extra_notes": "",
-    "final_md": None,
-    "final_sig": None,
-    "last_error": None,
-}
-for k, v in DEFAULTS.items():
-    st.session_state.setdefault(k, v)
-
-
-def go(step: int):
-    st.session_state.step = step
-    st.rerun()
-
-
-def stepbar(current: int):
-    labels = ["1. 자료 업로드", "2. AI 1차 분석", "3. 인계자 Q&A·검수", "4. 최종 인수인계서"]
-    cells = []
-    for i, label in enumerate(labels, 1):
-        cls = "on" if i == current else ("done" if i < current else "")
-        cells.append(f'<div class="{cls}">{label}</div>')
-    st.markdown(f'<div class="stepbar">{"".join(cells)}</div>', unsafe_allow_html=True)
-
-
-# ----------------------------------------------------------------------------
-# 사이드바 — 실행 모드 / 민감정보
-# ----------------------------------------------------------------------------
-
-with st.sidebar:
-    st.markdown("### ⚙️ 실행 설정")
-
-    mode_label = st.radio(
-        "실행 모드",
-        ["데모 모드 (API 키 불필요)", "실제 API 연동 (K-water GPT / OpenAI 호환)"],
-        index=0,
-        help="데모 모드는 업로드한 자료의 실제 문장·수치로 초안을 만듭니다. 실제 API 모드는 설정한 LLM이 작성합니다.",
-    )
-    mode = "demo" if mode_label.startswith("데모") else "api"
-    st.session_state["mode_label"] = mode_label
-    st.session_state["mode"] = mode
-
-    base_url, api_key, model = "", "", ""
-    if mode == "api":
-        base_url = st.text_input(
-            "base_url", value="https://api.openai.com/v1",
-            help="OpenAI 호환이면 그대로 동작합니다. K-water GPT는 담당자에게 받은 게이트웨이 주소(…/v1)를 넣으세요.",
-        )
-        model = st.text_input("model", value="gpt-4o-mini",
-                             help="K-water GPT에서 안내받은 모델명으로 바꿔 주세요.")
-        api_key = st.text_input("api_key", type="password",
-                                help="입력값은 이 브라우저 세션에만 남고 파일로 저장되지 않습니다.")
-        if st.button("연결 확인 (1회 호출)", use_container_width=True):
-            try:
-                with st.spinner("연결 확인 중…"):
-                    reply = llm.call_llm(base_url=base_url, api_key=api_key, model=model,
-                                         messages=[{"role": "user", "content": "핑" }],
-                                         timeout=30)
-                st.success(f"연결됨 — 응답: {reply[:60]}")
-            except Exception as exc:
-                st.error(f"연결 실패: {exc}")
-        st.caption("※ '연결 확인'은 실제 API를 1회 호출합니다(제공처 정책에 따라 소액 과금될 수 있습니다).")
-        st.divider()
-    else:
-        st.caption("API 키 없이 4단계 전체 흐름을 그대로 체험할 수 있습니다.")
-    st.session_state["base_url"] = base_url
-    st.session_state["api_key"] = api_key
-    st.session_state["model"] = model
-
-    st.markdown("### 🔒 민감정보")
-    mask_on = st.toggle(
-        "민감정보 자동 마스킹", value=True,
-        help="주민등록번호·계좌번호·휴대폰·카드·사업자번호를 *로 가린 뒤 화면과 LLM에 전달합니다.",
-    )
-    st.session_state["_mask_on"] = mask_on
-
-    if st.session_state.files:
-        st.divider()
-        stats = parsers.summary_stats(st.session_state.files)
-        st.markdown("### 📊 현재 자료")
-        st.caption(
-            f"파일 {stats['files']}개 · 읽힘 {stats['readable']}개 · "
-            f"{stats['chars']:,}자 · 마스킹 {stats['masked']}건"
-        )
-
-    st.divider()
-    if st.button("처음부터 다시", use_container_width=True):
-        for k, v in DEFAULTS.items():
-            st.session_state[k] = v
-        st.rerun()
-
-    with st.expander("이 앱에 대해"):
-        st.markdown(
-            "- 업로드한 파일은 이 실행 환경 안에서만 처리됩니다.\n"
-            "- 실제 API 모드에서는 **추출된 텍스트가 설정한 LLM 제공처로 전송**됩니다. "
-            "사내 자료라면 마스킹을 켜고, 반출 정책을 먼저 확인하세요.\n"
-            "- ZIP은 압축을 풀어 안의 파일을 자동 분류합니다."
-        )
-
-
-# ----------------------------------------------------------------------------
-# 헤더
-# ----------------------------------------------------------------------------
-
-st.title("🗂️ 경영사무 AI 인수인계 도우미")
-st.caption("자료를 통째로 올리면 → 서식 1:1 대조 → 필요한 만큼 질문(필수/권장) → AI 답변 검수 → 인수인계서 완성")
-stepbar(st.session_state.step)
-
-
-# ----------------------------------------------------------------------------
-# Step 1 — 자료 업로드
-# ----------------------------------------------------------------------------
-
-def render_upload():
-    st.subheader("Step 1. 자료 통째 업로드")
-    st.write(
-        "양식, 완료 문서, 규정·메모를 **구분 없이 한꺼번에** 올리세요. ZIP으로 묶어 올려도 됩니다. "
-        "(지원: hwp · hwpx · pdf · docx · xlsx · xls · csv · txt · md · zip)"
-    )
-
-    uploaded = st.file_uploader(
-        "파일 선택 (여러 개 가능)",
-        type=["hwp", "hwpx", "pdf", "docx", "xlsx", "xls", "csv", "txt", "md", "zip"],
-        accept_multiple_files=True,
-        key="uploader",
-    )
-
-    mask_on = st.session_state.get("_mask_on", True)
-    payload = [(u.name, u.getvalue()) for u in uploaded] if uploaded else []
-    sig = None
-    if payload:
-        h = hashlib.sha1()
-        for name, data in payload:
-            h.update(name.encode("utf-8"))
-            h.update(hashlib.sha1(data).digest())
-        sig = (h.hexdigest(), mask_on)
-
-    if sig and sig != st.session_state.sig:
-        with st.spinner("파일에서 글자를 뽑는 중…"):
-            st.session_state.files = parsers.extract_uploads(payload, apply_mask=mask_on)
-        st.session_state.sig = sig
-        st.session_state.analysis = None
-        st.session_state.questions = []
-        st.session_state.answers = {}
-        st.session_state.reviews = {}
-        st.session_state.review_summary = None
-        st.session_state.final_md = None
-
-    files = st.session_state.files
-
-    if not uploaded:
-        st.info("먼저 자료를 올려 주세요. HWP 파일도 그대로 열립니다(별도 프로그램 설치 불필요).")
-        return
-
-    stats = parsers.summary_stats(files)
-    c1, c2, c3, c4 = st.columns(4)
-    c1.metric("파일", f"{stats['files']}개", border=True)
-    c2.metric("읽힌 문서", f"{stats['readable']}개", border=True)
-    c3.metric("추출 글자", f"{stats['chars']:,}자", border=True)
-    c4.metric("마스킹", f"{stats['masked']}건", border=True)
-
-    if stats["masked"]:
-        st.caption(f"민감정보 {stats['masked']}건이 마스킹되었습니다. (사이드바에서 끌 수 있습니다)")
-
-    st.markdown("#### 자동 분류 결과")
-    rows = [{
-        "파일": f.short_name,
-        "형식": f.ext,
-        "성격": f.category,
-        "분류 근거": f.category_reason,
-        "글자수": f"{f.char_count:,}",
-        "상태": "정상" if f.ok else "읽기 실패",
-    } for f in files]
-    st.dataframe(rows, use_container_width=True, hide_index=True)
-
-    problems = [f for f in files if f.warnings]
-    if problems:
-        with st.expander(f"⚠ 확인이 필요한 파일 {len(problems)}개"):
-            for f in problems:
-                for w in f.warnings:
-                    st.write(f"- **{f.short_name}** — {w}")
-
-    with st.expander("📄 추출 텍스트 미리보기 (파일별)"):
-        for f in files:
-            st.markdown(f"**{f.short_name}** · {f.category} · {f.char_count:,}자")
-            if f.text:
-                st.text_area("본문", f.text[:4000] + ("…" if f.char_count > 4000 else ""),
-                             height=180, key=f"preview_{hashlib.md5(f.name.encode()).hexdigest()}",
-                             label_visibility="collapsed")
-            else:
-                st.caption("추출된 텍스트가 없습니다.")
-            st.divider()
-
-    if stats["readable"] == 0:
-        st.error("읽을 수 있는 문서가 없습니다. 다른 형식으로 올려 주세요.")
-        return
-
-    st.divider()
-    if st.button("Step 2로 — AI 1차 분석 시작 →", type="primary"):
-        go(2)
-
-
-# ----------------------------------------------------------------------------
-# Step 2 — 1차 분석 + 질문 5개
-# ----------------------------------------------------------------------------
-
-def render_analysis():
-    st.subheader("Step 2. AI 1차 분석 — 빈 서식 대조 · 필요한 만큼 질문")
-    files = st.session_state.files
-    if not files:
-        st.warning("Step 1에서 자료를 먼저 올려 주세요.")
-        if st.button("← Step 1로"): go(1)
-        return
-
-    mode = st.session_state.get("mode", "demo")
-    analysis = st.session_state.analysis
-
-    if analysis is not None and analysis.get("mode") != mode:
-        st.warning("실행 모드가 바뀌었습니다. 이 모드로 다시 분석해 주세요.")
-        if st.button("이 모드로 다시 분석"):
-            st.session_state.analysis = None
-            st.rerun()
-
-    if analysis is None:
-        st.write("추출된 자료를 읽고 **1차 인수인계서 초안**과 **후임자가 막힐 질문**을 만듭니다. "
-                 "양식과 완료 문서가 함께 있으면 항목별로 1:1 대조하고, 질문 개수는 자료에 맞춰 달라집니다.")
-        st.caption(f"문서 {len(files)}개 · {sum(f.char_count for f in files):,}자"
-                   + (" · 데모 모드" if mode == "demo" else " · 실제 API"))
-        if st.button("분석 시작", type="primary"):
-            try:
-                with st.spinner("자료를 읽는 중…"):
-                    st.session_state.analysis = llm.run_analysis(
-                        files, mode=mode,
-                        base_url=st.session_state.get("base_url", ""),
-                        api_key=st.session_state.get("api_key", ""),
-                        model=st.session_state.get("model", ""),
-                    )
-                st.session_state.questions = st.session_state.analysis.get("questions", [])
-                st.session_state.reviews = {}
-                st.session_state.review_summary = None
-                st.rerun()
-            except llm.LLMError as exc:
-                st.session_state.last_error = str(exc)
-                st.error(f"실제 API 호출에 실패했습니다: {exc}")
-                st.info("사이드바에서 설정을 확인하거나, '데모 모드'로 바꾸면 같은 흐름을 그대로 진행할 수 있습니다.")
-                if st.button("데모 모드로 진행"):
-                    st.session_state["analysis"] = llm.run_analysis(files, mode="demo")
-                    st.session_state.questions = st.session_state.analysis["questions"]
-                    st.session_state.reviews = {}
-                    st.rerun()
-        if st.button("← Step 1로"):
-            go(1)
-        return
-
-    if analysis.get("mode") == "demo":
-        st.info("데모(시뮬레이션) 결과입니다 — 실제 API를 호출하지 않고, 업로드한 자료의 문장·수치를 근거로 구성했습니다.")
-    else:
-        st.success(f"실제 LLM({st.session_state.get('model', '')}) 응답으로 생성했습니다.")
-
-    tab1, tab2 = st.tabs(["① 1차 초안", f"② 질문 {len(st.session_state.questions)}개"])
-    with tab1:
-        st.markdown(analysis["draft_markdown"])
-    with tab2:
-        questions = st.session_state.questions
-        must = sum(1 for q in questions if q.get("priority") == "필수")
-        st.caption(f"질문 {len(questions)}개 · 필수 {must}개 · 권장 {len(questions) - must}개 "
-                   "— 자료의 빈칸·모호한 지점 수에 따라 개수가 달라집니다.")
-        for q in questions:
-            pri = q.get("priority", "권장")
-            cls = "must" if pri == "필수" else "rec"
-            st.markdown(
-                f'<div class="qcard">'
-                f'<span class="pill {cls}">{html.escape(pri)}</span>'
-                f'<span class="pill cat">{_meta(q.get("category", ""))}</span>'
-                f'<div class="q">Q{q["id"]}. {_meta(q["question"])}</div>'
-                f'<div class="why">왜 막히는가: {_meta(q.get("why", ""))}</div>'
-                f'<div class="ev">근거: {_meta(q.get("evidence", ""))}</div></div>',
-                unsafe_allow_html=True,
-            )
-
-    st.divider()
-    c1, c2 = st.columns([1, 1])
-    if c1.button("← Step 1로"):
-        go(1)
-    if c2.button("Step 3로 — 인계자 답변 입력·검수 →", type="primary"):
-        go(3)
-
-
-# ----------------------------------------------------------------------------
-# Step 3 — 인계자 Q&A
-# ----------------------------------------------------------------------------
-
-def _meta(text: str) -> str:
-    """질문 배경·근거를 Markdown 해석 없이 그대로 보여 준다."""
-    clean = (text or "").replace("\n", " ").replace("~", "∼")
-    return html.escape(clean)
-
-
-def _collect_answers(questions) -> dict:
-    return {q["id"]: st.session_state.get(f"ans_{q['id']}", "") for q in questions}
-
-
-def render_qa():
-    st.subheader("Step 3. 인계자 Q&A + AI 답변 검수")
-    questions = st.session_state.questions
-    files = st.session_state.files
-    if not questions:
-        st.warning("Step 2 분석을 먼저 실행해 주세요.")
-        if st.button("← Step 2로"): go(2)
-        return
-
-    mode = st.session_state.get("mode", "demo")
-    reviews = st.session_state.reviews or {}
-    must = sum(1 for q in questions if q.get("priority") == "필수")
-
-    st.write(
-        "자료에 없어서 후임자가 막힐 지점입니다. **짧아도 실제 경험을 적어 주세요.** "
-        "답변을 쓴 뒤 **🔍 AI로 답변 검수받기**를 누르면, 너무 짧거나 모호한 답변과 "
-        "자료의 숫자·기한과 어긋나는 답변을 먼저 짚어 드립니다."
-    )
-    st.caption(f"질문 {len(questions)}개 · 필수 {must}개 · 권장 {len(questions) - must}개")
-
-    if reviews:
-        enough = sum(1 for r in reviews.values() if r.get("verdict") == "충분함")
-        need = len(reviews) - enough
-        c1, c2, c3 = st.columns(3)
-        c1.metric("충분함 ✅", f"{enough}건", border=True)
-        c2.metric("보완 필요 ⚠️", f"{need}건", border=True)
-        c3.metric("검수한 문항", f"{len(reviews)}/{len(questions)}", border=True)
-        if st.session_state.review_summary:
-            st.caption(f"AI 총평: {st.session_state.review_summary}")
-        if need:
-            st.warning(f"{need}건은 보완이 필요합니다. 아래 코멘트대로 고친 뒤 다시 검수받거나, 그대로 최종본으로 넘어갈 수 있습니다.")
-        else:
-            st.success("모든 답변이 충분합니다. 최종 인수인계서를 만들 수 있습니다.")
-
-    if "extra_widget" not in st.session_state:
-        st.session_state["extra_widget"] = st.session_state.extra_notes
-
-    for q in questions:
-        qid = q["id"]
-        key = f"ans_{qid}"
-        if key not in st.session_state:
-            st.session_state[key] = st.session_state.answers.get(qid, "")
-        rv = reviews.get(qid) or reviews.get(str(qid)) or {}
-        pri = q.get("priority", "권장")
-        pill_cls = "must" if pri == "필수" else "rec"
-        with st.container(border=True):
-            st.markdown(
-                f'<span class="pill {pill_cls}">{html.escape(pri)}</span>'
-                f'<span class="pill cat">{html.escape(q.get("category", ""))}</span>'
-                f'<span style="font-weight:600">Q{qid}. {_meta(q["question"])}</span>',
-                unsafe_allow_html=True,
-            )
-            st.markdown(
-                f'<div class="qmeta">왜 막히는가: {_meta(q.get("why", ""))} · 근거: {_meta(q.get("evidence", ""))}</div>',
-                unsafe_allow_html=True,
-            )
-            st.text_area(
-                "답변", key=key, height=86, label_visibility="collapsed",
-                placeholder="예: 담당은 김소희 팀원, 부재 시 고승준 팀장에게 먼저 연락합니다. 매월 말일까지 노션에 증빙을 올립니다.",
-            )
-            if rv:
-                ok = rv.get("verdict") == "충분함"
-                cls = "ok" if ok else "warn"
-                badge = "충분함 ✅" if ok else "보완 필요 ⚠️"
-                rq = (f'<div class="rq">↳ 다시 적을 질문: {html.escape(rv.get("requestion", ""))}</div>'
-                      if rv.get("requestion") else "")
-                st.markdown(
-                    f'<div class="rev {cls}"><div class="rt">{badge}</div>'
-                    f'{html.escape(rv.get("comment", ""))}{rq}</div>',
-                    unsafe_allow_html=True,
-                )
-
-    st.markdown("#### ✍️ 기타 추가로 남길 인계 메모")
-    st.caption("질문에 담기지 않은 판단 기준·요령·비상 연락처를 인계자가 직접 적는 칸입니다. 최종본에 그대로 들어갑니다.")
-    st.text_area(
-        "기타 인계 메모", key="extra_widget", height=110, label_visibility="collapsed",
-        placeholder="예: 팀 노션의 '회의록 아카이브'에 결정 사항이 모여 있습니다. 급할 때는 고승준 팀장에게 먼저 전화하세요.",
-    )
-
-    st.divider()
-    if reviews:
-        c1, c2, c3 = st.columns([1.2, 1, 1])
-        make_final = c1.button("최종 인수인계서 생성 →", type="primary", use_container_width=True)
-        redo = c2.button("🔍 다시 검수받기", use_container_width=True)
-        skip = False
-        st.caption("답변을 고쳤다면 '다시 검수받기'로 확인한 뒤 생성하세요.")
-    else:
-        c1, c2 = st.columns([1.2, 1])
-        redo = c1.button("🔍 AI로 답변 검수받기", type="primary", use_container_width=True)
-        skip = c2.button("검수 없이 바로 생성", type="tertiary", use_container_width=True)
-        make_final = False
-        st.caption("기본 흐름은 '검수 → 최종본 생성'입니다. 검수를 건너뛰려면 오른쪽 보조 버튼을 쓰세요.")
-
-    if st.button("← Step 2로 (질문 다시 보기)"):
-        go(2)
-
-    if redo:
-        answers = _collect_answers(questions)
-        extra = st.session_state.get("extra_widget", "")
-        st.session_state.answers = answers
-        st.session_state.extra_notes = extra
-        try:
-            with st.spinner("답변을 검수하는 중…"):
-                res = llm.run_review(
-                    files, questions, answers, mode=mode,
-                    base_url=st.session_state.get("base_url", ""),
-                    api_key=st.session_state.get("api_key", ""),
-                    model=st.session_state.get("model", ""),
-                    extra_notes=extra,
-                )
-            st.session_state.reviews = res["reviews"]
-            st.session_state.review_summary = res.get("summary")
-            st.session_state.final_md = None
-            st.rerun()
-        except llm.LLMError as exc:
-            st.error(f"답변 검수 호출에 실패했습니다: {exc}")
-            st.info("사이드바에서 설정을 확인하거나, '데모 모드'로 바꾸면 같은 검수를 그대로 체험할 수 있습니다.")
-            if st.button("데모 모드로 검수"):
-                res = llm.run_review(files, questions, answers, mode="demo", extra_notes=extra)
-                st.session_state.reviews = res["reviews"]
-                st.session_state.review_summary = res.get("summary")
-                st.rerun()
-
-    if make_final or skip:
-        st.session_state.answers = _collect_answers(questions)
-        st.session_state.extra_notes = st.session_state.get("extra_widget", "")
-        st.session_state.final_md = None
-        go(4)
-
-
-# ----------------------------------------------------------------------------
-# Step 4 — 최종본 + 내보내기
-# ----------------------------------------------------------------------------
-
-def render_final():
-    st.subheader("Step 4. 최종 인수인계서 완성 & 내보내기")
-    files = st.session_state.files
-    questions = st.session_state.questions
-    answers = st.session_state.answers
-    if not questions:
-        st.warning("Step 2·3을 먼저 진행해 주세요.")
-        if st.button("← Step 2로"): go(2)
-        return
-
-    answered = sum(1 for v in answers.values() if str(v).strip())
-    reviews = st.session_state.reviews or {}
-    enough = sum(1 for r in reviews.values() if r.get("verdict") == "충분함")
-    need = len(reviews) - enough
-    c1, c2, c3, c4 = st.columns(4)
-    c1.metric("답변 완료", f"{answered}/{len(questions)}", border=True)
-    c2.metric("검수 충분", f"{enough}/{len(questions)}", border=True)
-    c3.metric("검수 보완", f"{need}건", border=True)
-    c4.metric("자료", f"{len(files)}개", border=True)
-
-    if answered == 0:
-        st.warning("답변이 하나도 없습니다. 그래도 만들 수는 있지만, 빈 항목은 '미확인'으로 남습니다.")
-    elif not reviews:
-        st.info("AI 답변 검수를 거치지 않았습니다. Step 3에서 검수받으면 모호한 답변을 먼저 걸러낼 수 있습니다.")
-    elif need:
-        st.warning(f"검수에서 보완 필요 {need}건이 남아 있습니다. 지금 생성해도 되지만, 그 항목은 확인이 필요한 상태로 표시됩니다.")
-
-    mode = "demo" if st.session_state.get("analysis", {}).get("mode") == "demo" else "api"
-    if st.session_state.final_md is None:
-        if st.button("최종 인수인계서 만들기", type="primary"):
-            try:
-                with st.spinner("4개 파트를 채우는 중…"):
-                    st.session_state.final_md = llm.run_final(
-                        files, st.session_state.analysis["draft_markdown"], questions, answers,
-                        mode=mode,
-                        base_url=st.session_state.get("base_url", ""),
-                        api_key=st.session_state.get("api_key", ""),
-                        model=st.session_state.get("model", ""),
-                        extra_notes=st.session_state.get("extra_notes", ""),
-                        reviews=reviews,
-                    )
-                st.rerun()
-            except llm.LLMError as exc:
-                st.error(f"최종본 생성 실패: {exc}")
-        if st.button("← Step 3로"):
-            go(3)
-        return
-
-    final_md = st.session_state.final_md
-    st.success("4개 파트가 모두 포함된 최종 인수인계서입니다.")
-
-    title_match = re.search(r"^#\s+(.+)$", final_md, re.M)
-    title = title_match.group(1).strip() if title_match else "업무 인수인계서"
-
-    tab1, tab2 = st.tabs(["📄 미리보기", "⬇️ 다운로드"])
-    with tab1:
-        st.markdown(final_md)
-    with tab2:
-        st.write("Markdown은 그대로 편집·공유하고, Word는 사내 결재·게시용으로 쓰세요.")
-        col1, col2 = st.columns(2)
-        col1.download_button(
-            "Markdown(.md) 내려받기",
-            data=exporters.markdown_bytes(final_md),
-            file_name=exporters.safe_filename(title, "md"),
-            mime="text/markdown",
-            use_container_width=True,
-        )
-        try:
-            docx = exporters.docx_bytes(final_md, title=title)
-            col2.download_button(
-                "Word(.docx) 내려받기",
-                data=docx,
-                file_name=exporters.safe_filename(title, "docx"),
-                mime="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-                use_container_width=True,
-            )
-        except Exception as exc:      # pragma: no cover
-            col2.error(f"Word 변환 실패: {exc}")
-
-        st.divider()
-        st.download_button(
-            "전체 결과(.md, 초안+최종 합본)",
-            data=exporters.markdown_bytes(
-                st.session_state.analysis["draft_markdown"] + "\n\n---\n\n" + final_md
-            ),
-            file_name=exporters.safe_filename(title, "md").replace(".md", "_초안포함.md"),
-            mime="text/markdown",
-        )
-
-    st.divider()
-    c1, c2 = st.columns(2)
-    if c1.button("← Step 3로 (답변 수정·재검수)"):
-        st.session_state.final_md = None
-        go(3)
-    if c2.button("새 자료로 다시 시작"):
-        for k, v in DEFAULTS.items():
-            st.session_state[k] = v
-        st.rerun()
-
-
-# ----------------------------------------------------------------------------
-# 라우팅
-# ----------------------------------------------------------------------------
-
-# 사이드바 위젯 값은 사이드바 안에서 이미 session_state에 저장된다.
-
-step = st.session_state.step
-if step == 1:
-    render_upload()
-elif step == 2:
-    render_analysis()
-elif step == 3:
-    render_qa()
+if _is_dark():
+    _PAL = {
+        "hero_bg": "rgba(96,165,250,.14)", "hero_bd": "rgba(96,165,250,.32)", "sub": "#9aa7bd",
+        "todo_bg": "rgba(148,163,184,.18)", "todo_fg": "#cbd5e1", "todo_bd": "rgba(148,163,184,.40)",
+        "doing_bg": "rgba(96,165,250,.20)", "doing_fg": "#93c5fd", "doing_bd": "rgba(96,165,250,.45)",
+        "wait_bg": "rgba(251,191,36,.20)", "wait_fg": "#fcd34d", "wait_bd": "rgba(251,191,36,.45)",
+        "done_bg": "rgba(52,211,153,.18)", "done_fg": "#6ee7b7", "done_bd": "rgba(52,211,153,.45)",
+    }
 else:
-    render_final()
+    _PAL = {
+        "hero_bg": "rgba(37,99,235,.07)", "hero_bd": "rgba(37,99,235,.22)", "sub": "#5b6577",
+        "todo_bg": "rgba(100,116,139,.13)", "todo_fg": "#475569", "todo_bd": "rgba(100,116,139,.32)",
+        "doing_bg": "rgba(37,99,235,.11)", "doing_fg": "#1d4ed8", "doing_bd": "rgba(37,99,235,.30)",
+        "wait_bg": "rgba(217,119,6,.13)", "wait_fg": "#b45309", "wait_bd": "rgba(217,119,6,.35)",
+        "done_bg": "rgba(5,150,105,.12)", "done_fg": "#047857", "done_bd": "rgba(5,150,105,.32)",
+    }
+
+_CSS = """
+<style>
+  .block-container { padding-top: 1.3rem; max-width: 1060px; }
+  .portal-hero { padding: 16px 20px; border-radius: 14px; background: %(hero_bg)s;
+                 border: 1px solid %(hero_bd)s; margin-bottom: 6px; }
+  .portal-title { font-size: 1.55rem; font-weight: 800; letter-spacing: -0.02em; }
+  .portal-sub { margin-top: 3px; font-size: 0.93rem; color: %(sub)s; }
+  .bl-badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 0.78rem;
+              font-weight: 700; border: 1px solid transparent; white-space: nowrap; }
+  .bl-todo  { background: %(todo_bg)s;  color: %(todo_fg)s;  border-color: %(todo_bd)s; }
+  .bl-doing { background: %(doing_bg)s; color: %(doing_fg)s; border-color: %(doing_bd)s; }
+  .bl-wait  { background: %(wait_bg)s;  color: %(wait_fg)s;  border-color: %(wait_bd)s; }
+  .bl-done  { background: %(done_bg)s;  color: %(done_fg)s;  border-color: %(done_bd)s; }
+  .item-title { font-size: 1.03rem; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 1px; }
+  .note-meta { font-size: 0.8rem; color: %(sub)s; }
+</style>
+""" % _PAL
+
+st.markdown(_CSS, unsafe_allow_html=True)
+
+_STATUS_CLASS = {
+    "시작 전": "bl-todo",
+    "작업 중": "bl-doing",
+    "확인 대기": "bl-wait",
+    "완료": "bl-done",
+}
+
+_HERO = (
+    '<div class="portal-hero">'
+    '<div class="portal-title">🔄 경영사무 인수인계 포털</div>'
+    '<div class="portal-sub">인계자 1·2·3과 인수자가 한 곳에서 — 인수인계 현황 공유 · 질문 · 채팅</div>'
+    '</div>'
+)
+
+
+def status_badge(status: str) -> str:
+    return f'<span class="bl-badge {_STATUS_CLASS.get(status, "bl-todo")}">{html.escape(status)}</span>'
+
+
+# ---------------------------------------------------------------------------
+# 역할 고르기 (로그인 화면)
+# ---------------------------------------------------------------------------
+
+def render_login() -> None:
+    st.markdown(_HERO, unsafe_allow_html=True)
+    st.markdown("#### 누구로 들어오실래요?")
+    st.caption("역할을 누르면 바로 들어갑니다. 이름은 남기고 싶을 때만 적어 주세요.")
+
+    st.text_input("표시 이름 (선택)", key="login_name", placeholder="예: 양정모")
+
+    cols = st.columns(2)
+    for i, role in enumerate(db.ROLES):
+        with cols[i % 2]:
+            if st.button(f"{db.ROLE_ICON[role]} {role}", key=f"login_{role}", width="stretch"):
+                st.session_state["role"] = role
+                st.session_state["display_name"] = (st.session_state.get("login_name") or "").strip()
+                st.rerun()
+
+    st.divider()
+    st.caption(
+        "데모 버전이라 비밀번호 없이 역할만 고르면 들어옵니다. "
+        "기업 도입 때는 사내 계정(SSO·IAM)과 AWS Quick 기업 요금제로 인증과 AI를 붙이는 구상이에요."
+    )
+
+
+if "role" not in st.session_state:
+    render_login()
+    st.stop()
+
+ROLE: str = st.session_state["role"]
+NAME: str = (st.session_state.get("display_name") or "").strip()
+
+
+def me() -> str:
+    return f"{ROLE} · {NAME}" if NAME else ROLE
+
+
+# ---------------------------------------------------------------------------
+# 사이드바 — 내 역할 / AI 설정(임시) / 최종 전환 / 부가 기능
+# ---------------------------------------------------------------------------
+
+def render_sidebar() -> tuple[str, str, str]:
+    with st.sidebar:
+        st.markdown("### 👤 지금 사용 중")
+        st.markdown(f"**{db.ROLE_ICON.get(ROLE, '')} {me()}**")
+        if st.button("🔄 역할 바꾸기", key="switch_role", width="stretch"):
+            st.session_state.pop("role", None)
+            st.session_state.pop("display_name", None)
+            st.rerun()
+
+        st.divider()
+        st.markdown("### 🤖 AI 설정 (임시)")
+        st.caption("Claude · Gemini · GPT 중 하나의 API 키를 넣으면 AI 기능이 움직여요.")
+        provider = st.selectbox("제공자", list(ai.PROVIDERS), key="ai_provider")
+        info = ai.PROVIDERS[provider]
+        api_key = st.text_input(
+            f"{provider} API 키", type="password", key=f"ai_key_{provider}",
+            placeholder="API 키를 붙여넣기",
+        )
+        model = st.text_input("모델", value=info["default_model"], key=f"ai_model_{provider}")
+        if (api_key or "").strip():
+            st.caption(f"✅ {provider} 키 입력됨 — 이 브라우저 세션에만 머물고 서버에는 저장되지 않아요.")
+        else:
+            st.caption("키는 이 브라우저 세션에만 머물고 서버에는 저장되지 않아요.")
+        st.caption(f"키 발급: {info['key_url']}")
+
+        st.divider()
+        st.markdown("### 🏢 최종 전환")
+        st.markdown("**AWS Quick 기업 요금제**")
+        st.caption("지금은 임시로 위 API 키로 돌리고, 최종적으로는 AWS Quick 기업 요금제로 결제해 이 시스템의 AI로 씁니다.")
+
+        st.divider()
+        st.page_link(
+            "pages/1_문서로_인수인계서_만들기.py",
+            label="📄 문서로 인수인계서 만들기 (부가 기능)",
+        )
+        st.caption("기존 handover-ai 도구예요. 자료를 올리면 인수인계서 초안을 만들어 줍니다.")
+    return provider, (api_key or "").strip(), (model or "").strip()
+
+
+PROVIDER, API_KEY, MODEL = render_sidebar()
+
+
+# ---------------------------------------------------------------------------
+# 인수인계 현황판 탭
+# ---------------------------------------------------------------------------
+
+def render_item(it: dict, note_count: int) -> None:
+    with st.container(border=True):
+        head, tail = st.columns([5, 2])
+        with head:
+            st.markdown(f'<div class="item-title">{html.escape(it["title"])}</div>', unsafe_allow_html=True)
+            st.caption(
+                f"{db.ROLE_ICON.get(it['owner'], '')} 담당 {it['owner']} · "
+                f"{it['updated_by']} 수정 · {it['updated_at']}"
+            )
+        with tail:
+            st.markdown(
+                f'<div style="text-align:right">{status_badge(it["status"])}</div>',
+                unsafe_allow_html=True,
+            )
+
+        if it["detail"]:
+            st.markdown(it["detail"])
+
+        actions: list[tuple[str, str, str]] = []
+        if ROLE in db.HANDOVER_ROLES:
+            if it["status"] == "시작 전":
+                actions.append(("▶ 작업 시작", "작업 중", "secondary"))
+            if it["status"] in ("시작 전", "작업 중"):
+                actions.append(("🙋 인수자 확인 요청", "확인 대기", "primary"))
+            if it["status"] == "확인 대기":
+                actions.append(("↩ 작업 중으로", "작업 중", "secondary"))
+        else:
+            if it["status"] in ("확인 대기", "작업 중"):
+                actions.append(("✅ 확인 완료", "완료", "primary"))
+            if it["status"] in ("완료", "확인 대기"):
+                actions.append(("↩ 다시 작업 중", "작업 중", "secondary"))
+
+        if actions:
+            cols = st.columns(len(actions))
+            for i, (label, target, kind) in enumerate(actions):
+                with cols[i]:
+                    if st.button(label, key=f"act_{it['id']}_{i}", type=kind, width="stretch"):
+                        db.set_status(it["id"], target, me())
+                        st.rerun()
+
+        with st.expander(f"💬 메모·질문 ({note_count})" if note_count else "💬 메모·질문 남기기"):
+            notes = db.list_notes(it["id"])
+            if notes:
+                for n in notes:
+                    st.markdown(
+                        f'<span class="note-meta">{html.escape(n["author"])} · {n["created_at"]}</span>',
+                        unsafe_allow_html=True,
+                    )
+                    st.markdown(n["body"])
+            else:
+                st.caption("아직 메모가 없어요.")
+            with st.form(f"note_form_{it['id']}", clear_on_submit=True):
+                note_body = st.text_input(
+                    "메모·질문", key=f"note_input_{it['id']}",
+                    placeholder="질문이나 답변을 남겨 주세요", label_visibility="collapsed",
+                )
+                note_sent = st.form_submit_button("남기기")
+            if note_sent:
+                if note_body.strip():
+                    db.add_note(it["id"], me(), note_body.strip())
+                    st.rerun()
+                else:
+                    st.caption("내용을 적어 주세요.")
+
+        with st.expander("✏️ 항목 고치기·삭제"):
+            with st.form(f"edit_form_{it['id']}"):
+                e_title = st.text_input("제목", value=it["title"], key=f"edit_title_{it['id']}")
+                e_detail = st.text_area("내용", value=it["detail"], key=f"edit_detail_{it['id']}", height=80)
+                owner_idx = db.HANDOVER_ROLES.index(it["owner"]) if it["owner"] in db.HANDOVER_ROLES else 0
+                e_owner = st.selectbox(
+                    "담당 인계자", db.HANDOVER_ROLES, index=owner_idx, key=f"edit_owner_{it['id']}"
+                )
+                saved = st.form_submit_button("저장")
+            if saved:
+                if e_title.strip():
+                    db.edit_item(it["id"], e_title.strip(), e_detail.strip(), e_owner, me())
+                    st.rerun()
+                else:
+                    st.caption("제목은 비울 수 없어요.")
+            if st.button("🗑️ 이 항목 삭제", key=f"del_{it['id']}"):
+                db.delete_item(it["id"])
+                st.rerun()
+            st.caption("삭제하면 이 항목의 메모도 함께 사라져요.")
+
+
+def render_board() -> None:
+    all_items = db.list_items()
+    total = len(all_items)
+    by_status = {s: sum(1 for it in all_items if it["status"] == s) for s in db.STATUSES}
+    done = by_status["완료"]
+
+    c1, c2, c3, c4 = st.columns(4)
+    c1.metric("전체 항목", f"{total}개")
+    c2.metric("작업 중", f"{by_status['작업 중']}개")
+    c3.metric("확인 대기", f"{by_status['확인 대기']}개")
+    c4.metric("완료", f"{done}개")
+    if total:
+        st.progress(done / total, text=f"완료 {done}/{total}")
+
+    f1, f2 = st.columns(2)
+    with f1:
+        owner_filter = st.selectbox("담당 인계자", ["전체"] + db.HANDOVER_ROLES, key="filter_owner")
+    with f2:
+        status_filter = st.selectbox("상태", ["전체"] + db.STATUSES, key="filter_status")
+
+    with st.expander("➕ 새 인수인계 항목 올리기", expanded=(total == 0)):
+        with st.form("add_item_form", clear_on_submit=True):
+            n_title = st.text_input("항목 제목", placeholder="예: 월간 지출결의 정리")
+            n_detail = st.text_area(
+                "내용 — 인수자가 알아야 할 절차·파일 위치·담당자를 적어 주세요", height=90
+            )
+            default_owner = ROLE if ROLE in db.HANDOVER_ROLES else db.HANDOVER_ROLES[0]
+            n_owner = st.selectbox(
+                "담당 인계자", db.HANDOVER_ROLES,
+                index=db.HANDOVER_ROLES.index(default_owner), key="new_owner",
+            )
+            added = st.form_submit_button("현황판에 올리기", type="primary")
+        if added:
+            if n_title.strip():
+                db.add_item(n_title.strip(), n_detail.strip(), n_owner, me())
+                st.rerun()
+            else:
+                st.warning("제목은 꼭 적어 주세요.")
+
+    items = [
+        it for it in all_items
+        if (owner_filter == "전체" or it["owner"] == owner_filter)
+        and (status_filter == "전체" or it["status"] == status_filter)
+    ]
+    if not items:
+        st.caption("조건에 맞는 항목이 없어요.")
+    counts = db.note_counts()
+    for it in items:
+        render_item(it, counts.get(it["id"], 0))
+
+    st.caption("처음 들어 있을 때 보이는 5개 항목은 화면 예시예요. 고치거나 지우고 우리 팀 항목으로 채워 주세요.")
+
+
+# ---------------------------------------------------------------------------
+# 전체 채팅 탭
+# ---------------------------------------------------------------------------
+
+@st.fragment(run_every="4s", key="chat_stream")
+def _chat_stream() -> None:
+    msgs = db.list_messages(200)
+    with st.container(height=440, border=True):
+        if not msgs:
+            st.caption("아직 메시지가 없어요. 첫 마디를 남겨 보세요.")
+        for m in msgs:
+            is_ai = m["kind"] == "ai"
+            if is_ai:
+                avatar = db.ROLE_ICON["AI 도우미"]
+            else:
+                avatar = db.ROLE_ICON.get(m["author"].split(" · ")[0], "💬")
+            with st.chat_message(m["author"], avatar=avatar):
+                st.markdown(m["body"])
+                st.caption(m["created_at"])
+
+
+def render_chat() -> None:
+    st.caption("인계자 1·2·3과 인수자가 모두 보는 대화방이에요. 새 메시지는 몇 초 안에 저절로 나타납니다.")
+    _chat_stream()
+    with st.form("chat_form", clear_on_submit=True):
+        c1, c2 = st.columns([5, 1])
+        with c1:
+            msg = st.text_input(
+                "메시지", key="chat_msg",
+                placeholder="메시지를 쓰고 Enter — 모두에게 보여요", label_visibility="collapsed",
+            )
+        with c2:
+            sent = st.form_submit_button("보내기", width="stretch")
+    if sent and msg.strip():
+        db.add_message(me(), msg.strip())
+        st.rerun()
+    st.caption("AI에게 현황을 요약시켜 채팅에 남기려면 🤖 AI 도우미 탭에서 '지금 현황 한눈에 요약'을 눌러 주세요.")
+
+
+# ---------------------------------------------------------------------------
+# AI 도우미 탭
+# ---------------------------------------------------------------------------
+
+AI_SYSTEM = (
+    "당신은 경영사무 인수인계를 돕는 AI 도우미입니다. "
+    "반드시 아래 [인수인계 현황판]과 [최근 채팅]에 적힌 내용만 근거로 한국어로 짧고 분명하게 답하세요. "
+    "적혀 있지 않은 내용은 지어내지 말고 '현황판에는 없습니다'라고 말하세요."
+)
+
+
+def render_ai() -> None:
+    st.markdown("#### 🤖 AI 도우미")
+    st.caption(
+        "지금은 Claude · Gemini · GPT 중 고른 제공자의 API 키로 답합니다. "
+        "최종적으로는 AWS Quick 기업 요금제에서 이 기능이 돌아가도록 바꿉니다."
+    )
+
+    ready = bool(API_KEY)
+    if not ready:
+        st.info(
+            "왼쪽 사이드바 **🤖 AI 설정 (임시)** 에 API 키를 넣으면 바로 쓸 수 있어요. "
+            "키는 이 브라우저 세션에만 머물고 서버에는 저장되지 않습니다."
+        )
+
+    c1, c2 = st.columns(2)
+    with c1:
+        ask_summary = st.button("📝 지금 현황 한눈에 요약", type="primary", width="stretch", disabled=not ready)
+    with c2:
+        ask_questions = st.button("❓ 인수자가 꼭 확인할 질문 3개", width="stretch", disabled=not ready)
+
+    with st.form("ai_q_form", clear_on_submit=True):
+        question = st.text_input(
+            "AI에게 물어보기", key="ai_question",
+            placeholder="예: 아직 확인 안 된 항목만 정리해 줘", label_visibility="collapsed",
+        )
+        ask_button = st.form_submit_button("질문하기", disabled=not ready)
+
+    if ask_summary or ask_questions or ask_button:
+        if not ready:
+            st.warning("먼저 왼쪽 사이드바에서 API 키를 넣어 주세요.")
+        elif ask_button and not question.strip():
+            st.warning("질문을 적어 주세요.")
+        else:
+            context = db.board_text()
+            if ask_summary:
+                title = "📝 현황 요약"
+                prompt = (
+                    "아래 인수인계 현황판과 최근 채팅을 보고, 지금 인수인계가 어디까지 진행됐는지 3~5줄로 요약해 주세요. "
+                    "이어서 아직 남은 확인 사항을 3개 이내의 불릿으로 적어 주세요.\n\n" + context
+                )
+            elif ask_questions:
+                title = "❓ 인수자가 꼭 확인할 질문 3개"
+                prompt = (
+                    "아래 인수인계 현황판에서 아직 비어 있거나 부족해 보이는 부분을 근거로, "
+                    "인수자가 인계자에게 꼭 물어봐야 할 질문 3개를 번호를 붙여 적어 주세요. "
+                    "각 질문 아래에 왜 그 질문이 필요한지 한 줄로 덧붙여 주세요.\n\n" + context
+                )
+            else:
+                title = f"💬 {question.strip()[:60]}"
+                prompt = context + "\n\n[질문]\n" + question.strip()
+
+            with st.spinner("AI가 현황판을 읽는 중…"):
+                try:
+                    reply = ai.ask(PROVIDER, API_KEY, MODEL, AI_SYSTEM, prompt)
+                except ai.AIError as exc:
+                    st.error(str(exc))
+                    reply = ""
+            if reply:
+                st.session_state["ai_result"] = {
+                    "title": title, "body": reply, "model": f"{PROVIDER} · {MODEL}",
+                }
+                if ask_summary:
+                    db.add_message("AI 도우미", reply, kind="ai")
+
+    result = st.session_state.get("ai_result")
+    if result:
+        with st.container(border=True):
+            st.markdown(f"**{result['title']}**")
+            st.markdown(result["body"])
+            st.caption(result["model"])
+
+
+# ---------------------------------------------------------------------------
+# 본문
+# ---------------------------------------------------------------------------
+
+st.markdown(_HERO, unsafe_allow_html=True)
+
+tab_board, tab_chat, tab_ai = st.tabs(["📋 인수인계 현황", "💬 전체 채팅", "🤖 AI 도우미"])
+with tab_board:
+    render_board()
+with tab_chat:
+    render_chat()
+with tab_ai:
+    render_ai()
 
 st.divider()
-st.caption("경영사무 AI 인수인계 도우미 · Streamlit · HWP/HWPX/PDF/DOCX/XLSX/CSV/TXT/ZIP 지원")
+st.page_link(
+    "pages/1_문서로_인수인계서_만들기.py",
+    label="📄 부가 기능 · 자료를 올리면 AI가 인수인계서 초안을 만드는 도구 (기존 handover-ai)",
+)
+st.caption("데모 사이트예요. 앱 서버가 잠들었다 깨어나면 저장한 내용이 처음 예시 상태로 돌아갈 수 있어요.")
