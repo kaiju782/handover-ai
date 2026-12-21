@@ -1,7 +1,7 @@
 """
 부가 기능 — 경영사무 AI 인수인계 도우미 (문서로 인수인계서 만들기)
 ===================================================================
-인수인계 포털(app.py)의 하위 페이지.
+인수인계 포털(portal_home.py)의 부가 기능. 입구 app.py의 st.navigation에 묶여 있다.
 
 4단계 흐름
   1) 자료 통째 업로드 (다중 파일 / ZIP → 자동 분류·텍스트 추출)
@@ -15,8 +15,8 @@ from __future__ import annotations
 import os
 import sys
 
-# multipage 앱에서는 이 페이지가 pages/ 안에서 돌기 때문에 저장소 루트를 import 경로에 넣어 둔다.
-_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# st.navigation으로 실행되면 이 파일이 있는 폴더(저장소 루트)를 import 경로에 넣어 둔다.
+_ROOT = os.path.dirname(os.path.abspath(__file__))
 if _ROOT not in sys.path:
     sys.path.insert(0, _ROOT)
 
