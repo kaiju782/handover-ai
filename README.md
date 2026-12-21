@@ -2,6 +2,10 @@
 
 인계자 1·2·3과 인수자가 **인수인계 현황을 공유하고 채팅**하는 사이트입니다. (`app.py`)
 
+> 🏢 **시연용 사내 업무포털(kRM 스타일)**: <https://kaiju782.github.io/handover-ai/kwater-erp/> (`docs/kwater-erp/index.html`)
+> — 케이워터기술(주) 경영지원본부 사내 포털을 본뜬 단일 파일 HTML 시연 화면(전자결재·업무인계·인수서·계약 19건·AWS Quick 연동 패널).
+> 실제 내부 시스템이 아닌 시연용이며, 국내 공기업 사내 시스템 UI 조사 결과는 [`docs/kwater-system-research/README.md`](docs/kwater-system-research/README.md)에 있습니다.
+
 | 화면 | 하는 일 |
 |---|---|
 | 📋 인수인계 현황 | 항목별 진행 상태(시작 전 · 작업 중 · 확인 대기 · 완료), 담당 인계자, 항목별 메모·질문 |
