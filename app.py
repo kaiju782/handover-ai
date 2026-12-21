@@ -9,6 +9,7 @@ from __future__ import annotations
 import streamlit as st
 
 portal = st.Page("portal_home.py", title="인수인계 포털", icon="🔄", default=True)
+dash = st.Page("dashboard.py", title="계약 현황 대시보드", icon="📊")
 doc_tool = st.Page("doc_tool.py", title="문서로 인수인계서 만들기", icon="📄")
 
-st.navigation([portal, doc_tool], position="sidebar", expanded=False).run()
+st.navigation([portal, dash, doc_tool], position="sidebar", expanded=False).run()
