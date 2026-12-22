@@ -4,6 +4,8 @@ AWS Quick Free 체험 계정(`074416823212`)의 미니앱 4종을 **게시(Publi
 
 ## 공개 링크 4종 (무로그인)
 
+- 공유 스페이스 — **경영지원본부 업무 인수인계 스페이스**: <https://quick.aws.com/sn/account/074416823212/start/spaces/6338cd70adb941559fd9504b6d16e41e> (스페이스는 **AWS Quick 로그인 필요** — 무로그인 Public 공개는 미니앱 4종만 지원)
+
 | 앱 | appId | 공개 URL |
 | --- | --- | --- |
 | 업무 인수인계 체크리스트 | `40f5196d-28ed-4afb-9aa1-5106cb600887` | https://quick.aws.com/sn/accounts/074416823212/apps/40f5196d-28ed-4afb-9aa1-5106cb600887/public/app |

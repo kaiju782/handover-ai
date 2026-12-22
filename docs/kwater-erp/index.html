@@ -455,6 +455,7 @@ a.btn{text-decoration:none}
 .qapps-space .qs-meta span{font-size:10.5px;border:1px solid #D5DCE5;background:#F7F9FC;border-radius:3px;padding:2px 7px;color:#334155}
 .qapps-space .qs-actions{display:flex;flex-direction:column;gap:6px;align-items:stretch}
 .qapps-space .qs-actions .btn{white-space:nowrap}
+.qapps-space .qs-note{font-size:10.5px;color:#64748B;line-height:1.45;text-align:right;margin-top:1px}
 .qapps-sources{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin-top:10px;width:100%}
 .qapps-sources div{font-size:11px;background:#F7F9FC;border:1px solid #E2E7EE;border-radius:3px;padding:5px 8px;color:#334155;display:flex;gap:6px;align-items:center;word-break:break-all}
 .qapps-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}
@@ -1221,8 +1222,9 @@ a.btn{text-decoration:none}
           </div>
         </div>
         <div class="qs-actions">
-          <a class="btn primary" href="https://quick.aws.com/sn/account/074416823212/start/spaces/6338cd70adb941559fd9504b6d16e41e" target="_blank" rel="noopener" title="AWS Quick 로그인이 필요한 스페이스 링크">스페이스 바로가기 (로그인 필요) ↗</a>
+          <a class="btn primary" href="https://quick.aws.com/sn/account/074416823212/start/spaces/6338cd70adb941559fd9504b6d16e41e" target="_blank" rel="noopener" title="AWS Quick 로그인이 필요한 스페이스 링크">스페이스 열기 ↗</a>
           <button class="btn" onclick="openAiChat('인수인계 현황 요약해줘')"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.3 3h11.4v7.6H7l-3 2.7v-2.7H2.3z"/><path d="M5 6.8h6"/></svg> 스페이스 내용 AI에게 묻기</button>
+          <div class="qs-note">AWS Quick 로그인 필요<br>무로그인 Public 공개는 미니앱 4종만 지원</div>
         </div>
       </div>
 
@@ -1349,7 +1351,7 @@ a.btn{text-decoration:none}
       <h3>Quick 스페이스 · 앱 바로가기 <span class="badge aqua">앱 4종 Public</span></h3>
       <div class="qd-app-list">
         <a class="qd-app" href="https://quick.aws.com/sn/account/074416823212/start/spaces/6338cd70adb941559fd9504b6d16e41e" target="_blank" rel="noopener">
-          <span class="app-ico"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.4" y="2.4" width="4.8" height="4.8" rx=".6"/><rect x="8.8" y="2.4" width="4.8" height="4.8" rx=".6"/><rect x="2.4" y="8.8" width="4.8" height="4.8" rx=".6"/><rect x="8.8" y="8.8" width="4.8" height="4.8" rx=".6"/></svg></span><span>경영지원본부 업무 인수인계 스페이스<small>자료 4건 공유 · Quick 로그인 필요</small></span><span class="ext">↗</span>
+          <span class="app-ico"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.4" y="2.4" width="4.8" height="4.8" rx=".6"/><rect x="8.8" y="2.4" width="4.8" height="4.8" rx=".6"/><rect x="2.4" y="8.8" width="4.8" height="4.8" rx=".6"/><rect x="8.8" y="8.8" width="4.8" height="4.8" rx=".6"/></svg></span><span>경영지원본부 업무 인수인계 스페이스<small>자료 4건 공유 · AWS Quick 로그인 필요 (무로그인 Public은 앱 4종만 지원)</small></span><span class="ext">↗</span>
         </a>
         <a class="qd-app" href="https://quick.aws.com/sn/accounts/074416823212/apps/cc67019f-4864-4cb6-85a9-86a4684fd84e/public/app" target="_blank" rel="noopener">
           <span class="app-ico"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.2" y="3" width="11.6" height="10" rx="1"/><path d="M2.2 6.2h11.6M6.4 6.2V13M2.2 9.6h11.6"/></svg></span><span>케이워터기술 계약 현황 대시보드<small>공개 계약 19건 · 필터 · 주의 계약 강조</small></span><span class="ext">↗</span>

@@ -4,6 +4,7 @@
 
 > 🏢 **시연용 사내 업무 시스템**: <https://handover-ai-egtb9b3xsikqjcavpmyhvd.streamlit.app/krm_demo> (`docs/kwater-erp/index.html`, 사이드바 `사내 업무 시스템 시연 화면`)
 > — 케이워터기술(주) 경영지원본부 사내 포털을 본뜬 단일 파일 HTML 시연 화면(전자결재·업무인계·인수서·계약 19건·AWS Quick 연동 패널).
+> 공유 스페이스 링크: <https://quick.aws.com/sn/account/074416823212/start/spaces/6338cd70adb941559fd9504b6d16e41e> (AWS Quick 로그인 필요 · 무로그인 Public 공개는 미니앱 4종만 지원)
 > GitHub Pages용 파일도 `docs/kwater-erp/`에 준비되어 있습니다(저장소 Settings → Pages에서 `main` / `/docs` 설정 시 <https://kaiju782.github.io/handover-ai/kwater-erp/>).
 > 실제 내부 시스템이 아닌 시연용이며, 국내 공기업 사내 시스템 UI 조사 결과는 [`docs/kwater-system-research/README.md`](docs/kwater-system-research/README.md)에 있습니다.
 
