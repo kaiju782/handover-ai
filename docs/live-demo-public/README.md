@@ -26,7 +26,7 @@ AWS Quick Free 체험 계정(`074416823212`)의 미니앱 4종을 **게시(Publi
 | `02_contract_dashboard_public_loggedout.png` | 계약 현황 대시보드 — 로그아웃 상태 공개 링크 실행(KPI 4개·막대·도넛·주의 계약 2건) |
 | `03_handover_form_public_loggedout.png` | 업무인계인수서 — 로그아웃 상태 공개 링크 실행(별지 제12호서식 입력폼·미리보기) |
 | `04_doc_search_edit_public_loggedout.png` | 문서 검색·일괄 수정 도구 — 로그아웃 상태 공개 링크 실행 |
-| `05_krm_quick_space_public_links.png` | 사내 업무 시스템 `Quick 스페이스 · 미니앱` 탭 — Public 공개 링크 4종 반영 (배포 URL `/krm_demo` 실제 화면) |
+| `05_krm_quick_space_public_links.png` | 사내 업무 시스템 `Quick 스페이스 · 미니앱` 탭 — `스페이스 열기` 링크(로그인 필요)·Public 공개 링크 4종 반영 (배포 URL `/krm_demo` 실제 화면) |
 | `06_krm_chat_miniapp_progress.png` | 업무 AI 도우미 채팅 — `비품 신청 현황 관리 미니앱 만들어줘` 요청 후 단계별 진행 중 (배포 URL) |
 | `07_krm_chat_miniapp_done.png` | 같은 요청의 완료 상태 — 4단계 완료·`미니앱 탭에서 보기` 버튼·시연용 안내 (배포 URL) |
 | `08_krm_quick_space_chat_added.png` | `Quick 스페이스 · 미니앱` 탭에 추가·강조된 `비품 신청 현황 관리`(시연용) 카드 (배포 URL) |
