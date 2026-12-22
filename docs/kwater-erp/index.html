@@ -480,6 +480,28 @@ a.btn{text-decoration:none}
 .qapp-pv-row.warn{background:#FDF7EC;border-color:var(--amber-line)}
 .qapp-pv-row .num{margin-left:auto;color:var(--muted);font-size:10.5px;white-space:nowrap}
 .qapp-preview-body .data-table{background:#fff;border:1px solid var(--line);font-size:11px}
+
+/* ===== 채팅 미니앱 생성 시연 ===== */
+.mapp-bubble{white-space:normal}
+.mapp-head{font-weight:700;color:var(--navy);margin-bottom:5px}
+.mapp-steps{display:flex;flex-direction:column;gap:4px}
+.mapp-step{display:flex;align-items:flex-start;gap:6px;font-size:11px;line-height:1.45;color:#64748B}
+.mapp-step .st-dot{width:14px;height:14px;border-radius:50%;border:1.5px solid #B9C7D5;display:grid;place-items:center;flex-shrink:0;margin-top:1px;color:#0B7A4B}
+.mapp-step .st-label{font-weight:600;color:#64748B}
+.mapp-step.active .st-dot{border-color:var(--aqua)}
+.mapp-step.active .st-dot::after{content:"";width:5px;height:5px;border-radius:50%;background:var(--aqua)}
+.mapp-step.active .st-label{color:var(--aqua)}
+.mapp-step.done .st-dot{border-color:#0B7A4B;background:#EDF6EC}
+.mapp-step.done .st-label{color:#1E344C}
+.mapp-step .st-note{color:#64748B}
+.mapp-note{margin-top:6px;font-size:10px;color:#64748B;line-height:1.45}
+.mapp-cta{margin-top:7px;display:flex;gap:6px;flex-wrap:wrap}
+.mapp-cta button{border:1px solid var(--aqua);background:var(--aqua);color:#fff;border-radius:3px;padding:4px 10px;font-size:11px;font-weight:700}
+.mapp-cta button:hover{background:var(--aqua-2)}
+.qapp-card.generated::before{background:var(--aqua)}
+.qapp-card.generated{background:#F8FBFF}
+.qapp-card.generated.flash{box-shadow:0 0 0 3px rgba(0,102,179,.28);border-color:var(--aqua)}
+.qapp-gen-note{font-size:10px;color:var(--muted-2);align-self:center}
 @media print{.ai-fab,.ai-panel{display:none!important}}
 @media (max-width:1180px){
   .header-search{width:210px}
@@ -582,7 +604,7 @@ a.btn{text-decoration:none}
       <button class="quick-badge" id="quickBadge" onclick="openQuick()" title="AWS Quick 연결 패널 열기">
         <span class="dot"></span>
         <span class="q-label">AWS Quick 연결 상태</span>
-        <span class="q-status" id="quickBadgeText">Enterprise 연결 대기</span>
+        <span class="q-status" id="quickBadgeText">Public 공개 4종</span>
       </button>
       <button class="icon-btn" id="notiBtn" onclick="toggleNoti(event)" aria-label="알림"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.4a3.7 3.7 0 0 1 3.7 3.7v2.4l1.1 1.8H3.2L4.3 8.5V6.1A3.7 3.7 0 0 1 8 2.4z"/><path d="M6.5 12.5a1.6 1.6 0 0 0 3 0"/></svg><span class="noti-dot">4</span></button>
       <button class="user-chip" onclick="toggleUserMenu(event)" aria-label="사용자 메뉴">
@@ -639,8 +661,8 @@ a.btn{text-decoration:none}
     </div>
     <div class="menu-group">
       <div class="menu-label">연계 시스템</div>
-      <button class="menu-item" data-menu="quick-apps" onclick="go('quick-apps')"><span class="ico"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.4" y="2.4" width="4.8" height="4.8" rx=".6"/><rect x="8.8" y="2.4" width="4.8" height="4.8" rx=".6"/><rect x="2.4" y="8.8" width="4.8" height="4.8" rx=".6"/><rect x="8.8" y="8.8" width="4.8" height="4.8" rx=".6"/></svg></span>Quick 스페이스·미니앱 <span class="cnt live">앱 4</span></button>
-      <button class="menu-item" data-menu="quick" onclick="openQuick()"><span class="ico"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 9.4a2.7 2.7 0 0 0 3.8 0l1.9-1.9a2.7 2.7 0 0 0-3.8-3.8l-.8.8"/><path d="M9.4 6.6a2.7 2.7 0 0 0-3.8 0L3.7 8.5a2.7 2.7 0 0 0 3.8 3.8l.8-.8"/></svg></span>AWS Quick 연동 <span class="cnt warn" id="sideQuickStatus">연결 대기</span></button>
+      <button class="menu-item" data-menu="quick-apps" onclick="go('quick-apps')"><span class="ico"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.4" y="2.4" width="4.8" height="4.8" rx=".6"/><rect x="8.8" y="2.4" width="4.8" height="4.8" rx=".6"/><rect x="2.4" y="8.8" width="4.8" height="4.8" rx=".6"/><rect x="8.8" y="8.8" width="4.8" height="4.8" rx=".6"/></svg></span>Quick 스페이스·미니앱 <span class="cnt live" id="qappsCount">앱 4</span></button>
+      <button class="menu-item" data-menu="quick" onclick="openQuick()"><span class="ico"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 9.4a2.7 2.7 0 0 0 3.8 0l1.9-1.9a2.7 2.7 0 0 0-3.8-3.8l-.8.8"/><path d="M9.4 6.6a2.7 2.7 0 0 0-3.8 0L3.7 8.5a2.7 2.7 0 0 0 3.8 3.8l.8-.8"/></svg></span>AWS Quick 연동 <span class="cnt live" id="sideQuickStatus">Public 4종</span></button>
       <a class="menu-item" style="text-decoration:none" href="https://handover-ai-egtb9b3xsikqjcavpmyhvd.streamlit.app" target="_blank" rel="noopener"><span class="ico"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.4 2.4h4.2v4.2"/><path d="M13.6 2.4 7.4 8.6"/><path d="M12 9.6v3a.8.8 0 0 1-.8.8H3.6a.8.8 0 0 1-.8-.8V5.2a.8.8 0 0 1 .8-.8h3"/></svg></span>인수인계 포털 (기존)</a>
     </div>
     <div class="side-foot">
@@ -685,6 +707,7 @@ a.btn{text-decoration:none}
           <button type="button" onclick="askAiFromBar('추후 기재 6건')">추후 기재 6건</button>
           <button type="button" onclick="askAiFromBar('주의 계약 2건')">주의 계약 2건</button>
           <button type="button" onclick="askAiFromBar('인수인계 진행률')">인수인계 진행률</button>
+          <button type="button" onclick="askAiFromBar('비품 신청 현황 관리 미니앱 만들어줘')">미니앱 만들기</button>
         </div>
       </div>
 
@@ -917,7 +940,7 @@ a.btn{text-decoration:none}
           <span class="ht-meta">원 서식: 행정 효율과 협업 촉진에 관한 규정 시행규칙 [별지 제12호서식] &lt;개정 2021. 9. 7.&gt;</span>
           <span class="ht-spacer"></span>
           <span class="badge amber" id="handoverTopBadge">추후 기재 6건</span>
-          <a class="btn small aqua" href="https://quick.aws.com/sn/account/074416823212/start/apps?appId=49f44f4a-ec59-4cec-a871-350c767ed3e3" target="_blank" rel="noopener" title="새 창에서 AWS Quick 업무인계·인수서 앱 열기"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.8 2.4h5.4L12.2 5.4V13.6H3.8z"/><path d="M9.2 2.4v3.1h3"/><path d="M5.6 8h4.8M5.6 10.4h4.8"/></svg> Quick 양식 앱으로 열기 ↗</a>
+          <a class="btn small aqua" href="https://quick.aws.com/sn/accounts/074416823212/apps/49f44f4a-ec59-4cec-a871-350c767ed3e3/public/app" target="_blank" rel="noopener" title="새 창에서 AWS Quick 업무인계·인수서 공개 앱 열기 (로그인 없이 실행)"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.8 2.4h5.4L12.2 5.4V13.6H3.8z"/><path d="M9.2 2.4v3.1h3"/><path d="M5.6 8h4.8M5.6 10.4h4.8"/></svg> Quick 양식 앱으로 열기 ↗</a>
           <button class="btn small" onclick="autoCheckTodos()">추후 기재 6건 자동 점검</button>
           <button class="btn small" onclick="window.print()">인쇄 / PDF 저장</button>
         </div>
@@ -1106,7 +1129,7 @@ a.btn{text-decoration:none}
           <p class="page-desc">나라장터 공개 계약 기록 19건(2024~2026) 기준 · 일부 소관 본부·예정가격은 시연용 보완값입니다.</p>
         </div>
         <div class="page-actions">
-          <a class="btn aqua" href="https://quick.aws.com/sn/account/074416823212/start/apps?appId=cc67019f-4864-4cb6-85a9-86a4684fd84e" target="_blank" rel="noopener" title="새 창에서 AWS Quick 계약 현황 대시보드 앱 열기"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.2" y="3" width="11.6" height="10" rx="1"/><path d="M2.2 6.2h11.6M6.4 6.2V13M2.2 9.6h11.6"/></svg> Quick 대시보드 앱 열기 ↗</a>
+          <a class="btn aqua" href="https://quick.aws.com/sn/accounts/074416823212/apps/cc67019f-4864-4cb6-85a9-86a4684fd84e/public/app" target="_blank" rel="noopener" title="새 창에서 AWS Quick 계약 현황 대시보드 공개 앱 열기 (로그인 없이 실행)"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.2" y="3" width="11.6" height="10" rx="1"/><path d="M2.2 6.2h11.6M6.4 6.2V13M2.2 9.6h11.6"/></svg> Quick 대시보드 앱 열기 ↗</a>
           <button class="btn" onclick="exportCsv()"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5v7.2"/><path d="M5.2 7 8 9.7 10.8 7"/><path d="M3 12.9h10"/></svg> 조회 결과 CSV</button>
           <button class="btn" onclick="openG2b()">나라장터 공개기록 ↗</button>
         </div>
@@ -1172,7 +1195,7 @@ a.btn{text-decoration:none}
         <div>
           <div class="eyebrow">QUICK · 스페이스 · 미니앱</div>
           <h1>Quick 스페이스 · 미니앱</h1>
-          <p class="page-desc">경영지원본부 업무 인수인계 공유 스페이스와 사내 미니앱(Quick Apps) 4종을 한 곳에서 실행합니다. (시연용 · 실제 AWS Quick 연결 전 로컬 미리보기 포함)</p>
+          <p class="page-desc">경영지원본부 업무 인수인계 공유 스페이스와 사내 미니앱(Quick Apps) 4종을 한 곳에서 실행합니다. 앱 4종은 AWS Quick Public 공개 링크로 로그인 없이 열리며, 내장 데이터 기반의 시연용 미리보기도 함께 제공합니다.</p>
         </div>
         <div class="page-actions">
           <button class="btn" onclick="openQuick()"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 9.4a2.7 2.7 0 0 0 3.8 0l1.9-1.9a2.7 2.7 0 0 0-3.8-3.8l-.8.8"/><path d="M9.4 6.6a2.7 2.7 0 0 0-3.8 0L3.7 8.5a2.7 2.7 0 0 0 3.8 3.8l.8-.8"/></svg> AWS Quick 연결 설정</button>
@@ -1188,7 +1211,7 @@ a.btn{text-decoration:none}
           <div class="qs-meta">
             <span>자료 4건 공유 중</span>
             <span>스페이스 ID <b>6338cd70…</b></span>
-            <span id="qappsSpaceStatus">Quick 연동 대기 (Enterprise 연결 예정)</span>
+            <span id="qappsSpaceStatus">Quick 공개 링크 4종 · 무로그인 실행</span>
           </div>
           <div class="qapps-sources">
             <div><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 2.5h9v11h-9z"/><path d="M5.5 5.2h5M5.5 7.6h5M5.5 10h3.2"/></svg> 인계_현황_요약_2026-12-21.md</div>
@@ -1198,17 +1221,17 @@ a.btn{text-decoration:none}
           </div>
         </div>
         <div class="qs-actions">
-          <a class="btn primary" href="https://quick.aws.com/sn/account/074416823212/start/spaces/6338cd70adb941559fd9504b6d16e41e" target="_blank" rel="noopener">스페이스 바로가기 ↗</a>
+          <a class="btn primary" href="https://quick.aws.com/sn/account/074416823212/start/spaces/6338cd70adb941559fd9504b6d16e41e" target="_blank" rel="noopener" title="AWS Quick 로그인이 필요한 스페이스 링크">스페이스 바로가기 (로그인 필요) ↗</a>
           <button class="btn" onclick="openAiChat('인수인계 현황 요약해줘')"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.3 3h11.4v7.6H7l-3 2.7v-2.7H2.3z"/><path d="M5 6.8h6"/></svg> 스페이스 내용 AI에게 묻기</button>
         </div>
       </div>
 
       <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap;margin:2px 2px 9px">
         <div>
-          <div style="font-size:15px;font-weight:800;color:var(--navy)">② 사내 미니앱(Quick Apps) 4종 런처</div>
-          <div style="font-size:11px;color:var(--muted);margin-top:3px">카드의 <b>시연용 미리보기</b>로 화면을 확인하고, <b>AWS Quick에서 열기</b>로 실제 앱을 새 창에서 실행합니다.</div>
+          <div style="font-size:15px;font-weight:800;color:var(--navy)">② 사내 미니앱(Quick Apps) <span id="qappsLauncherCount">4종</span> 런처 <span class="badge green">4종 Public 공개</span></div>
+          <div style="font-size:11px;color:var(--muted);margin-top:3px">카드의 <b>시연용 미리보기</b>로 화면을 확인하고, <b>Public 링크로 열기</b>를 누르면 로그인 없이 새 창에서 실제 Public 앱이 실행됩니다. 외부 iframe 임베드는 Quick 보안 헤더로 차단됩니다.</div>
         </div>
-        <button class="btn small" onclick="openQuick()">연결 상태 · 설정 보기</button>
+        <div style="display:flex;gap:5px;flex-wrap:wrap"><button class="btn small" id="qappsResetBtn" onclick="resetChatMiniApps()" style="display:none">채팅 생성 앱 초기화</button><button class="btn small" onclick="openQuick()">연결 상태 · 설정 보기</button></div>
       </div>
       <div class="qapps-grid" id="qappsGrid">
         <div class="qapp-card" data-app="dashboard">
@@ -1217,7 +1240,7 @@ a.btn{text-decoration:none}
           <div class="qapp-tags"><span class="badge blue">계약 19건</span><span class="badge amber">주의 계약 2건</span><span class="badge gray">CSV · Excel</span></div>
           <div class="qapp-actions">
             <button class="btn small" onclick="previewQuickApp('dashboard')"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.8 8S4.3 3.9 8 3.9 14.2 8 14.2 8 11.7 12.1 8 12.1 1.8 8 1.8 8z"/><circle cx="8" cy="8" r="1.8"/></svg> 시연용 미리보기</button>
-            <a class="btn small primary" href="https://quick.aws.com/sn/account/074416823212/start/apps?appId=cc67019f-4864-4cb6-85a9-86a4684fd84e" target="_blank" rel="noopener">AWS Quick에서 열기 ↗</a>
+            <a class="btn small primary" href="https://quick.aws.com/sn/accounts/074416823212/apps/cc67019f-4864-4cb6-85a9-86a4684fd84e/public/app" target="_blank" rel="noopener" title="새 창에서 AWS Quick Public 공개 앱 열기 (로그인 없이 실행)">Public 링크로 열기 ↗</a>
           </div>
         </div>
         <div class="qapp-card" data-app="handoverForm">
@@ -1226,7 +1249,7 @@ a.btn{text-decoration:none}
           <div class="qapp-tags"><span class="badge blue">별지 제12호서식</span><span class="badge amber">추후 기재 경고</span><span class="badge gray">md · html · txt</span></div>
           <div class="qapp-actions">
             <button class="btn small" onclick="previewQuickApp('handoverForm')"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.8 8S4.3 3.9 8 3.9 14.2 8 14.2 8 11.7 12.1 8 12.1 1.8 8 1.8 8z"/><circle cx="8" cy="8" r="1.8"/></svg> 시연용 미리보기</button>
-            <a class="btn small primary" href="https://quick.aws.com/sn/account/074416823212/start/apps?appId=49f44f4a-ec59-4cec-a871-350c767ed3e3" target="_blank" rel="noopener">AWS Quick에서 열기 ↗</a>
+            <a class="btn small primary" href="https://quick.aws.com/sn/accounts/074416823212/apps/49f44f4a-ec59-4cec-a871-350c767ed3e3/public/app" target="_blank" rel="noopener" title="새 창에서 AWS Quick Public 공개 앱 열기 (로그인 없이 실행)">Public 링크로 열기 ↗</a>
           </div>
         </div>
         <div class="qapp-card" data-app="docTool">
@@ -1235,7 +1258,7 @@ a.btn{text-decoration:none}
           <div class="qapp-tags"><span class="badge blue">키워드 검색</span><span class="badge purple">일괄 치환</span><span class="badge gray">ZIP 다운로드</span></div>
           <div class="qapp-actions">
             <button class="btn small" onclick="previewQuickApp('docTool')"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.8 8S4.3 3.9 8 3.9 14.2 8 14.2 8 11.7 12.1 8 12.1 1.8 8 1.8 8z"/><circle cx="8" cy="8" r="1.8"/></svg> 시연용 미리보기</button>
-            <a class="btn small primary" href="https://quick.aws.com/sn/account/074416823212/start/apps?appId=a2197e6b-145d-4506-9c10-56d85cb05b68" target="_blank" rel="noopener">AWS Quick에서 열기 ↗</a>
+            <a class="btn small primary" href="https://quick.aws.com/sn/accounts/074416823212/apps/a2197e6b-145d-4506-9c10-56d85cb05b68/public/app" target="_blank" rel="noopener" title="새 창에서 AWS Quick Public 공개 앱 열기 (로그인 없이 실행)">Public 링크로 열기 ↗</a>
           </div>
         </div>
         <div class="qapp-card" data-app="checklist">
@@ -1244,13 +1267,13 @@ a.btn{text-decoration:none}
           <div class="qapp-tags"><span class="badge blue">항목 5건</span><span class="badge amber">누락 확인 메모</span><span class="badge green">진행률</span></div>
           <div class="qapp-actions">
             <button class="btn small" onclick="previewQuickApp('checklist')"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.8 8S4.3 3.9 8 3.9 14.2 8 14.2 8 11.7 12.1 8 12.1 1.8 8 1.8 8z"/><circle cx="8" cy="8" r="1.8"/></svg> 시연용 미리보기</button>
-            <a class="btn small primary" href="https://quick.aws.com/sn/account/074416823212/start/apps?appId=40f5196d-28ed-4afb-9aa1-5106cb600887" target="_blank" rel="noopener">AWS Quick에서 열기 ↗</a>
+            <a class="btn small primary" href="https://quick.aws.com/sn/accounts/074416823212/apps/40f5196d-28ed-4afb-9aa1-5106cb600887/public/app" target="_blank" rel="noopener" title="새 창에서 AWS Quick Public 공개 앱 열기 (로그인 없이 실행)">Public 링크로 열기 ↗</a>
           </div>
         </div>
       </div>
 
       <div class="qapp-note">
-        <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.2 13 4.1v3.7c0 3-2 5.3-5 6-3-.7-5-3-5-6V4.1z"/><path d="M5.9 8 7.4 9.5 10.2 6.6"/></svg> <b>보안 안내</b> — 사내 미니앱은 <code>iframe</code>으로 직접 삽입하지 않고, <b>사내 SSO(IAM Identity Center) 인증 후 새 창 실행</b> 또는 <b>AWS Quick Enterprise 임베드</b> 방식으로 엽니다. 이 화면의 미리보기는 내장 데이터 기반 로컬 시연이며, 실제 Quick 앱 연결은 12/23 Enterprise 연결 후 활성화됩니다.
+        <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.2 13 4.1v3.7c0 3-2 5.3-5 6-3-.7-5-3-5-6V4.1z"/><path d="M5.9 8 7.4 9.5 10.2 6.6"/></svg> <b>보안·연동 안내</b> — Quick Apps는 외부 <code>iframe</code> 임베드가 차단(<code>X-Frame-Options: DENY</code> · <code>Content-Security-Policy: frame-ancestors 'none'</code>)되어 <b>새 창</b>으로 엽니다. ① 시연용은 <b>Public 공개 링크(무로그인)</b>로 바로 실행하고, ② 실도입 시에는 <b>사내 SSO(IAM Identity Center) 로그인 후 새 창 실행(Enterprise 권장)</b>을 씁니다. Public 공개는 인터넷에서 누구나 열 수 있으므로 대외비·민감 자료는 올리지 않습니다. Quick Sight 대시보드·시각화·Q 검색바 임베드와 도메인 허용 목록은 <b>Enterprise 전용</b>이며 현재 Free 체험 계정에는 해당 메뉴가 없습니다. 이 화면의 미리보기는 내장 데이터 기반 로컬 시연이고, 채팅 요청으로 추가되는 미니앱 카드는 업무 흐름을 보여 주는 <b>kRM 시연용 시뮬레이션</b>입니다(실제 신규 앱 생성은 AWS Quick의 <code>앱 → 생성</code>에서).
       </div>
     </section>
 
@@ -1263,7 +1286,7 @@ a.btn{text-decoration:none}
       </div>
       <div class="f-bottom">
         <span>데이터 출처: 나라장터 계약정보서비스 공개 기록(2024.01.01~2026.12.20 등록분, 케이워터기술 주식회사 19건) · 공개 입찰공고(공공일감·공공알림 등) · 케이워터기술(주) 공개 홈페이지 · 서식: 행정 효율과 협업 촉진에 관한 규정 시행규칙 [별지 제12호서식]</span>
-        <span>kRM 시연판 v1.1 · 2026-12-22 · 국내 그룹웨어 레퍼런스 기반 리디자인 · 업무 AI 도우미 · Quick 스페이스·미니앱 · AWS Quick Enterprise 연동 슬롯 포함 · <a href="https://github.com/kaiju782/handover-ai" target="_blank" rel="noopener">kaiju782/handover-ai</a></span>
+        <span>kRM 시연판 v1.1 · 2026-12-22 · 국내 그룹웨어 레퍼런스 기반 리디자인 · 업무 AI 도우미 · Quick 스페이스·미니앱 · Quick Public 공개 링크 4종 · 채팅 미니앱 생성 시연 포함 · <a href="https://github.com/kaiju782/handover-ai" target="_blank" rel="noopener">kaiju782/handover-ai</a></span>
       </div>
     </footer>
   </main>
@@ -1274,19 +1297,20 @@ a.btn{text-decoration:none}
 <aside class="quick-drawer" id="quickDrawer" aria-hidden="true" aria-label="AWS Quick 연결 패널">
   <div class="qd-head">
     <div>
-      <h2><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 9.4a2.7 2.7 0 0 0 3.8 0l1.9-1.9a2.7 2.7 0 0 0-3.8-3.8l-.8.8"/><path d="M9.4 6.6a2.7 2.7 0 0 0-3.8 0L3.7 8.5a2.7 2.7 0 0 0 3.8 3.8l.8-.8"/></svg> AWS Quick Enterprise 연동</h2>
-      <p>케이워터기술 경영지원본부 시연 시스템 · 내일(12/23) 연결 슬롯</p>
+      <h2><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 9.4a2.7 2.7 0 0 0 3.8 0l1.9-1.9a2.7 2.7 0 0 0-3.8-3.8l-.8.8"/><path d="M9.4 6.6a2.7 2.7 0 0 0-3.8 0L3.7 8.5a2.7 2.7 0 0 0 3.8 3.8l.8-.8"/></svg> AWS Quick 연결 · 공개 링크</h2>
+      <p>케이워터기술 경영지원본부 시연 시스템 · 2026-12-22 기준</p>
     </div>
     <button class="qd-close" onclick="closeQuick()" aria-label="닫기"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.6 3.6l8.8 8.8M12.4 3.6l-8.8 8.8"/></svg></button>
   </div>
   <div class="qd-body">
     <div class="qd-card">
-      <h3>연결 상태 <span class="badge amber" id="quickPlanBadge">Enterprise 연결 대기</span></h3>
-      <div class="qd-status-row"><span>현재 체험 계정</span><span>Quick Plus · 계정 074416823212</span></div>
-      <div class="qd-status-row"><span>Enterprise 30일 무료체험</span><span>가능 확인 · 25명 / 미리 결제 없음</span></div>
+      <h3>연결 상태 <span class="badge amber" id="quickPlanBadge">Public 공개 4종</span></h3>
+      <div class="qd-status-row"><span>현재 체험 계정</span><span>Quick Free(30일 체험) · 계정 074416823212</span></div>
+      <div class="qd-status-row"><span>Public 공개 앱</span><span>4 / 4 · 무로그인 접속 확인 (2026-12-22)</span></div>
+      <div class="qd-status-row"><span>Enterprise 30일 무료체험</span><span>자격 확인 · 구독 전</span></div>
       <div class="qd-status-row"><span>SSO / IAM Identity Center</span><span id="quickSsoStatus">연결 대기</span></div>
       <div class="qd-status-row"><span>스페이스</span><span id="quickSpaceStatus">6338cd70… 준비됨</span></div>
-      <div class="qd-test-result" id="quickStatusNote">아래 설정을 확인하고 <b>연결 테스트</b>를 누르면 Enterprise 연결 준비 상태를 점검합니다. (실제 외부 호출 없음)</div>
+      <div class="qd-test-result" id="quickStatusNote">현재 무료 체험 계정에서 Quick 앱 4종을 <b>Public 공개</b>로 게시해 로그아웃 상태에서 4종 모두 열림을 확인했습니다. 실도입 시에는 <b>Enterprise + 사내 SSO 새 창 연동</b>을 권장합니다. 아래 연결 테스트는 시연용이며 실제 외부 호출은 없습니다.</div>
     </div>
 
     <div class="qd-card">
@@ -1309,7 +1333,7 @@ a.btn{text-decoration:none}
       <div class="qd-field">
         <label for="quickPlanSelect">Enterprise 구독 상태</label>
         <select id="quickPlanSelect">
-          <option value="체험 확인">30일 무료체험 확인 (구독 전)</option>
+          <option value="체험 확인">Free 체험 (30일, 구독 전)</option>
           <option value="구독 예정">구독 예정 (내일 팀 회의 후)</option>
           <option value="활성">활성 (Enterprise 연결 완료)</option>
         </select>
@@ -1322,28 +1346,28 @@ a.btn{text-decoration:none}
     </div>
 
     <div class="qd-card">
-      <h3>기존 Quick 스페이스 · 앱 바로가기 <span class="badge aqua">미리보기</span></h3>
+      <h3>Quick 스페이스 · 앱 바로가기 <span class="badge aqua">앱 4종 Public</span></h3>
       <div class="qd-app-list">
         <a class="qd-app" href="https://quick.aws.com/sn/account/074416823212/start/spaces/6338cd70adb941559fd9504b6d16e41e" target="_blank" rel="noopener">
-          <span class="app-ico"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.4" y="2.4" width="4.8" height="4.8" rx=".6"/><rect x="8.8" y="2.4" width="4.8" height="4.8" rx=".6"/><rect x="2.4" y="8.8" width="4.8" height="4.8" rx=".6"/><rect x="8.8" y="8.8" width="4.8" height="4.8" rx=".6"/></svg></span><span>경영지원본부 업무 인수인계 스페이스<small>자료 4건 공유 · 인수자 질의 · 출처 표시</small></span><span class="ext">↗</span>
+          <span class="app-ico"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.4" y="2.4" width="4.8" height="4.8" rx=".6"/><rect x="8.8" y="2.4" width="4.8" height="4.8" rx=".6"/><rect x="2.4" y="8.8" width="4.8" height="4.8" rx=".6"/><rect x="8.8" y="8.8" width="4.8" height="4.8" rx=".6"/></svg></span><span>경영지원본부 업무 인수인계 스페이스<small>자료 4건 공유 · Quick 로그인 필요</small></span><span class="ext">↗</span>
         </a>
-        <a class="qd-app" href="https://quick.aws.com/sn/account/074416823212/start/apps?appId=cc67019f-4864-4cb6-85a9-86a4684fd84e" target="_blank" rel="noopener">
+        <a class="qd-app" href="https://quick.aws.com/sn/accounts/074416823212/apps/cc67019f-4864-4cb6-85a9-86a4684fd84e/public/app" target="_blank" rel="noopener">
           <span class="app-ico"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.2" y="3" width="11.6" height="10" rx="1"/><path d="M2.2 6.2h11.6M6.4 6.2V13M2.2 9.6h11.6"/></svg></span><span>케이워터기술 계약 현황 대시보드<small>공개 계약 19건 · 필터 · 주의 계약 강조</small></span><span class="ext">↗</span>
         </a>
-        <a class="qd-app" href="https://quick.aws.com/sn/account/074416823212/start/apps?appId=49f44f4a-ec59-4cec-a871-350c767ed3e3" target="_blank" rel="noopener">
+        <a class="qd-app" href="https://quick.aws.com/sn/accounts/074416823212/apps/49f44f4a-ec59-4cec-a871-350c767ed3e3/public/app" target="_blank" rel="noopener">
           <span class="app-ico"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.8 2.4h5.4L12.2 5.4V13.6H3.8z"/><path d="M9.2 2.4v3.1h3"/><path d="M5.6 8h4.8M5.6 10.4h4.8"/></svg></span><span>케이워터기술 업무인계인수서<small>별지 제12호서식 · 추후 기재 경고 · md/html/txt</small></span><span class="ext">↗</span>
         </a>
-        <a class="qd-app" href="https://quick.aws.com/sn/account/074416823212/start/apps?appId=40f5196d-28ed-4afb-9aa1-5106cb600887" target="_blank" rel="noopener">
+        <a class="qd-app" href="https://quick.aws.com/sn/accounts/074416823212/apps/40f5196d-28ed-4afb-9aa1-5106cb600887/public/app" target="_blank" rel="noopener">
           <span class="app-ico"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.4" y="2.4" width="11.2" height="11.2" rx="1"/><path d="M4.9 8.1 7.2 10.3 11.1 5.6"/></svg></span><span>경영지원본부 업무 인수인계 체크리스트<small>역할별 항목 추가 · 진행률 20→40% 확인</small></span><span class="ext">↗</span>
         </a>
-        <a class="qd-app" href="https://quick.aws.com/sn/account/074416823212/start/apps?appId=a2197e6b-145d-4506-9c10-56d85cb05b68" target="_blank" rel="noopener">
+        <a class="qd-app" href="https://quick.aws.com/sn/accounts/074416823212/apps/a2197e6b-145d-4506-9c10-56d85cb05b68/public/app" target="_blank" rel="noopener">
           <span class="app-ico"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="7" r="3.9"/><path d="M10 10 13.5 13.5"/><path d="M5.3 7h3.4"/></svg></span><span>문서 검색·일괄 수정 도구<small>추후 기재 14건 검색 → 일괄 수정 → ZIP 다운로드</small></span><span class="ext">↗</span>
         </a>
         <a class="qd-app" href="https://quick.aws.com/sn/account/074416823212/start/chat" target="_blank" rel="noopener">
-          <span class="app-ico"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.3 3h11.4v7.6H7l-3 2.7v-2.7H2.3z"/><path d="M5 6.8h6"/></svg></span><span>AWS Quick 채팅 (AI 비서)<small>스페이스·문서 기반 질문 · Enterprise 연결 후 계속</small></span><span class="ext">↗</span>
+          <span class="app-ico"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.3 3h11.4v7.6H7l-3 2.7v-2.7H2.3z"/><path d="M5 6.8h6"/></svg></span><span>AWS Quick 채팅 (AI 비서)<small>스페이스·문서 기반 질문 · Quick 로그인 필요</small></span><span class="ext">↗</span>
         </a>
       </div>
-      <div class="quick-note">※ 위 링크는 정모 님 AWS Quick 계정의 초안(게시 전) 스페이스·앱으로 이동합니다. 새 탭에서 열리며 로그인 상태에 따라 접근됩니다.</div>
+      <div class="quick-note">※ 앱 4종은 <b>Public 공개 링크</b>라 로그인 없이 새 탭에서 열립니다. (Quick 공유창이 보여 주는 <code>spaceneedle.amazon.com</code> 주소는 열리지 않아 같은 경로의 <code>quick.aws.com</code> 주소를 사용합니다.) 스페이스·Quick 채팅 링크는 정모 님 Quick 계정 로그인이 필요합니다.</div>
     </div>
 
     <div class="qd-card">
@@ -1382,7 +1406,7 @@ a.btn{text-decoration:none}
     <button type="button" onclick="askAi('추후 기재 6건')">추후 기재 6건</button>
     <button type="button" onclick="askAi('주의 계약 2건')">주의 계약 2건</button>
     <button type="button" onclick="askAi('인수인계 진행률')">인수인계 진행률</button>
-    <button type="button" onclick="askAi('클라우드 임차료 추이 알려줘')">클라우드 임차료 추이</button>
+    <button type="button" onclick="askAi('비품 신청 현황 관리 미니앱 만들어줘')">미니앱 만들기</button>
   </div>
   <div class="ai-input-row">
     <input id="aiChatInput" type="text" placeholder="예: 추후 기재 항목이 뭐야?" autocomplete="off" onkeydown="if(event.key==='Enter'){askAi(this.value);this.value='';}">
@@ -1400,7 +1424,7 @@ a.btn{text-decoration:none}
   <div class="dd-head"><span>양정모 대리</span><span style="font-weight:400;color:var(--muted-2);font-size:10.5px">경영지원본부 · 계약자산팀</span></div>
   <button class="dd-btn" onclick="closeDropdowns();goApproval('inbox')">내 결재함 <span style="color:var(--muted-2);font-size:10.5px">미결 4</span></button>
   <button class="dd-btn" onclick="closeDropdowns();goApproval('handover')">업무인계·인수서 <span class="badge amber">추후 6</span></button>
-  <button class="dd-btn" onclick="closeDropdowns();openQuick()">AWS Quick 연결 <span style="color:var(--amber);font-size:10.5px" id="userQuickStatus">연결 대기</span></button>
+  <button class="dd-btn" onclick="closeDropdowns();openQuick()">AWS Quick 연결 <span style="color:var(--amber);font-size:10.5px" id="userQuickStatus">Public 4종</span></button>
   <button class="dd-btn" onclick="closeDropdowns();toggleHandoverMode(true)">인수인계 모드 <span style="font-size:10.5px;color:var(--muted-2)" id="userModeStatus">OFF</span></button>
   <button class="dd-btn danger" onclick="closeDropdowns();showToast('시연용 화면입니다. 로그아웃 기능은 제공하지 않습니다.','warn')">로그아웃 (시연)</button>
 </div>
@@ -1465,7 +1489,7 @@ let APPROVALS = [
 ];
 
 const NOTICES = [
-  {d:"2026-12-22", t:"AWS Quick Enterprise 시범 연동 안내 (12/23~)", body:"내일(12/23) 팀 회의 후 AWS Quick Enterprise 30일 무료체험 연결을 진행합니다. 본 kRM 시연 화면 우측 상단의 'AWS Quick 연결 상태'에서 스페이스 ID·엔드포인트·SSO 상태를 설정하고, 준비된 스페이스와 앱으로 바로 이동할 수 있습니다. (시연용 공지)"},
+  {d:"2026-12-22", t:"AWS Quick 미니앱 4종 공개 링크 개방", body:"업무 인수인계 체크리스트·계약 현황 대시보드·업무인계인수서·문서 검색·일괄 수정 도구 4종을 Quick Public 공개로 게시해 로그인 없이 열 수 있습니다. 좌측 메뉴 'Quick 스페이스·미니앱'에서 Public 링크로 실행됩니다. 외부 iframe 임베드는 차단되어 새 창으로 열리며, 실도입 시에는 사내 SSO 로그인 후 새 창 연동(Enterprise)을 권장합니다. 공개 링크에는 대외비 자료를 올리지 않습니다. (시연용 공지)"},
   {d:"2026-12-21", t:"업무인계·인수서(별지 제12호서식) 작성 안내", body:"행정 효율과 협업 촉진에 관한 규정 시행규칙 [별지 제12호서식] 기준으로 경영지원본부 계약 업무 인계 예시를 작성했습니다. 전자결재 > 업무인계·인수서 탭에서 추후 기재 6건을 확인하고 기안 상신할 수 있습니다. (시연용 공지)"},
   {d:"2026-12-19", t:"'27년 본사 사옥 시설관리(청소) 용역 낙찰 결과", body:"2026-12-02 공고(R26BK01871745), 2026-12-09 개찰 결과 비제이엠텍(주)이 50,603,760원(낙찰률 90.068%)으로 낙찰되었습니다. 계약번호 R26TE21104013, 계약기간 2027-01-01~2027-12-31. 계약 기록에 체결일이 미기재(등록일 2026-12-18)되어 원본 확인이 필요합니다."},
   {d:"2026-12-15", t:"2027년 예산 편성 일정 안내", body:"2027년도 예산 편성 및 배정 일정을 안내합니다. 부서별 배정예산 확정 후 나라장터 발주 계획을 수립해 주시기 바랍니다. (시연용 공지)"},
@@ -2173,17 +2197,17 @@ function applyQuickStatusUI(){
   const connected = q.plan === "활성";
   const badge = $("#quickBadge");
   badge.classList.toggle("connected", connected);
-  const text = connected ? "AWS Quick 연결됨" : q.plan === "구독 예정" ? "Enterprise 연결 예정" : "Enterprise 연결 대기";
+  const text = connected ? "AWS Quick 연결됨" : q.plan === "구독 예정" ? "Enterprise 연결 예정" : "Public 공개 4종";
   $("#quickBadgeText").textContent = text;
   const side = $("#sideQuickStatus");
-  if(side) side.textContent = connected ? "연결됨" : "연결 대기";
+  if(side) side.textContent = connected ? "연결됨" : "Public 4종";
   const badge2 = $("#quickPlanBadge");
   if(badge2){ badge2.textContent = text; badge2.className = "badge " + (connected ? "green" : q.plan === "구독 예정" ? "blue" : "amber"); }
   const sso = $("#quickSsoStatus"); if(sso) sso.textContent = q.sso;
   const sp = $("#quickSpaceStatus"); if(sp) sp.textContent = (q.spaceId ? q.spaceId.slice(0,8) + "…" : "미설정") + " " + (connected ? "연결됨" : "준비됨");
-  const uq = $("#userQuickStatus"); if(uq) uq.textContent = connected ? "연결됨" : q.plan === "구독 예정" ? "구독 예정" : "연결 대기";
+  const uq = $("#userQuickStatus"); if(uq) uq.textContent = connected ? "연결됨" : q.plan === "구독 예정" ? "구독 예정" : "Public 4종";
   const qs = $("#qappsSpaceStatus");
-  if(qs) qs.textContent = connected ? "Quick 연동됨 · AWS Quick에서 바로 열기" : q.plan === "구독 예정" ? "Enterprise 연결 예정 (12/23)" : "Quick 연동 대기 (Enterprise 연결 예정)";
+  if(qs) qs.textContent = connected ? "Quick 연동됨 · 공개 링크 4종 무로그인 실행" : "Quick 공개 링크 4종 · 무로그인 실행";
 }
 function testQuick(){
   const el = $("#quickTestResult");
@@ -2214,10 +2238,10 @@ function saveQuick(){
   applyQuickStatusUI();
   const result = $("#quickTestResult");
   result.className = "qd-test-result ok";
-  result.textContent = "연결 설정을 저장했습니다. " + (state.quick.plan === "활성" ? "상단 배지가 'AWS Quick 연결됨'으로 표시됩니다." : "내일 Enterprise 연결 시 그대로 이어서 사용합니다.");
+  result.textContent = "연결 설정을 저장했습니다. " + (state.quick.plan === "활성" ? "상단 배지가 'AWS Quick 연결됨'으로 표시됩니다." : "Enterprise 연결 시 그대로 이어서 사용합니다.");
   showToast("AWS Quick 연결 설정을 저장했습니다.", "ok");
 }
-const QUICK_GREETING = "안녕하세요. 업무 AI 도우미(Quick AI)입니다. 이 화면의 인수인계 5개 항목과 공개 계약 19건을 바탕으로 바로 답변합니다.\n예: '추후 기재 6건 알려줘', '주의 계약 2건 요약해줘', '인수인계 진행률', '클라우드 추이'";
+const QUICK_GREETING = "안녕하세요. 업무 AI 도우미(Quick AI)입니다. 이 화면의 인수인계 5개 항목과 공개 계약 19건을 바탕으로 바로 답변합니다.\n예: '추후 기재 6건 알려줘', '주의 계약 2건 요약해줘', '비품 신청 현황 관리 미니앱 만들어줘'";
 let quickChatInit = false;
 function initQuickChat(){
   if(quickChatInit) return;
@@ -2240,6 +2264,7 @@ function askQuick(raw){
   const text = (raw || "").trim(); if(!text) return;
   initQuickChat();
   appendChat("user", text);
+  if(isMiniAppRequest(text)){ setTimeout(()=>startMiniAppFlow(text), 200); return; }
   setTimeout(()=>appendChat("bot", quickAnswer(text)), 180);
 }
 function quickAnswer(q){
@@ -2301,6 +2326,7 @@ function askAi(raw){
   if(!$("#aiPanel").classList.contains("open")) openAiChat();
   initQuickChat();
   appendChat("user", text);
+  if(isMiniAppRequest(text)){ setTimeout(()=>startMiniAppFlow(text), 200); return; }
   setTimeout(()=>appendChat("bot", quickAnswer(text)), 180);
 }
 function askAiFromBar(raw){
@@ -2313,10 +2339,10 @@ function askAiFromBar(raw){
 /* ---------- QUICK SPACE · MINI APPS ---------- */
 const QUICK_LINKS = {
   space: "https://quick.aws.com/sn/account/074416823212/start/spaces/6338cd70adb941559fd9504b6d16e41e",
-  dashboard: "https://quick.aws.com/sn/account/074416823212/start/apps?appId=cc67019f-4864-4cb6-85a9-86a4684fd84e",
-  handoverForm: "https://quick.aws.com/sn/account/074416823212/start/apps?appId=49f44f4a-ec59-4cec-a871-350c767ed3e3",
-  docTool: "https://quick.aws.com/sn/account/074416823212/start/apps?appId=a2197e6b-145d-4506-9c10-56d85cb05b68",
-  checklist: "https://quick.aws.com/sn/account/074416823212/start/apps?appId=40f5196d-28ed-4afb-9aa1-5106cb600887",
+  dashboard: "https://quick.aws.com/sn/accounts/074416823212/apps/cc67019f-4864-4cb6-85a9-86a4684fd84e/public/app",
+  handoverForm: "https://quick.aws.com/sn/accounts/074416823212/apps/49f44f4a-ec59-4cec-a871-350c767ed3e3/public/app",
+  docTool: "https://quick.aws.com/sn/accounts/074416823212/apps/a2197e6b-145d-4506-9c10-56d85cb05b68/public/app",
+  checklist: "https://quick.aws.com/sn/accounts/074416823212/apps/40f5196d-28ed-4afb-9aa1-5106cb600887/public/app",
   chat: "https://quick.aws.com/sn/account/074416823212/start/chat"
 };
 function previewQuickApp(key){
@@ -2405,10 +2431,165 @@ function previewQuickApp(key){
       </div>
       <p style="margin:0;color:var(--muted);font-size:11.5px">실제 앱에서는 역할(인계자·인수자)별 항목 추가·상태 변경·누락 확인 메모를 관리하고 전체 진행률을 자동 계산합니다.</p>`
   };
+  if(key === "supplies"){
+    openModal("시연용 미리보기 — 비품 신청 현황 관리", suppliesPreviewHTML(),
+      `<button class="btn" onclick="closeModal()">닫기</button><button class="btn primary" onclick="closeModal();go('quick-apps')">미니앱 탭에서 보기</button>`, true);
+    return;
+  }
   const body = bodies[key]; if(!body) return;
   const link = QUICK_LINKS[key];
   openModal("시연용 미리보기 — " + titles[key], body,
-    `<button class="btn" onclick="closeModal()">닫기</button><a class="btn primary" href="${link}" target="_blank" rel="noopener">AWS Quick에서 열기 ↗</a>`, true);
+    `<button class="btn" onclick="closeModal()">닫기</button><a class="btn primary" href="${link}" target="_blank" rel="noopener" title="새 창에서 AWS Quick Public 공개 앱 열기 (로그인 없이 실행)">Public 링크로 열기 ↗</a>`, true);
+}
+
+/* ---------- CHAT MINI-APP CREATION (시연용 시뮬레이션) ---------- */
+const CHAT_MINIAPP_KEY = "krm_chat_miniapps_v1";
+const CHAT_MINIAPP_DEF = {
+  id: "supplies",
+  name: "비품 신청 현황 관리",
+  desc: "부서 비품 신청 8건을 부서·품목·수량·상태(신청·승인 대기·구매 중·지급 완료)별로 관리하고, 긴급·승인 대기 항목을 강조해 보여 줍니다.",
+  steps: [
+    ["요청 분석", "비품 신청 현황 관리 · 신청 8건 / 상태 4단계"],
+    ["화면 구성 생성", "요약 KPI · 상태 필터 · 신청 목록 표"],
+    ["저장소·권한 연결", "경영지원본부 공유 스페이스 권한 상속 (시연)"],
+    ["Quick 스페이스 · 미니앱 탭에 등록 완료", "시연용 카드로 추가"]
+  ]
+};
+const ST_DONE_SVG = '<svg viewBox="0 0 16 16" width="9" height="9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 8.4 6.4 11.4 12.8 4.8"/></svg>';
+let chatMiniAppsMem = null;
+function isMiniAppRequest(t){
+  return ((/미니\s*앱|앱/.test(t)) && /(만들|생성|추가|등록)/.test(t)) || /신규\s*(미니)?앱/.test(t);
+}
+function chatMiniApps(){
+  try{ const raw = localStorage.getItem(CHAT_MINIAPP_KEY); if(raw !== null) return JSON.parse(raw) || []; }catch(e){}
+  return chatMiniAppsMem || [];
+}
+function saveChatMiniApps(list){
+  chatMiniAppsMem = list.slice();
+  try{ localStorage.setItem(CHAT_MINIAPP_KEY, JSON.stringify(list)); }catch(e){}
+}
+function hasChatMiniApp(id){
+  return chatMiniApps().some(a=>a.id===id) || !!document.querySelector('.qapp-card[data-app="'+id+'"]');
+}
+function miniAppCardHTML(app){
+  return '<div class="qapp-card generated" data-app="'+app.id+'" id="qapp-'+app.id+'">' +
+    '<div class="qapp-top"><div class="qapp-ico">'+ICON.inbox+'</div><div><h3>'+esc(app.name)+'</h3><div class="qapp-id">chat-created · 시연용</div></div></div>' +
+    '<p class="qapp-desc">'+esc(app.desc)+'</p>' +
+    '<div class="qapp-tags"><span class="badge green">시연용</span><span class="badge gray">채팅 요청으로 생성</span><span class="badge blue">신청 8건</span><span class="badge amber">승인 대기 2건</span></div>' +
+    '<div class="qapp-actions"><button class="btn small" onclick="previewQuickApp(\''+app.id+'\')"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.8 8S4.3 3.9 8 3.9 14.2 8 14.2 8 11.7 12.1 8 12.1 1.8 8 1.8 8z"/><circle cx="8" cy="8" r="1.8"/></svg> 시연용 미리보기</button><span class="qapp-gen-note">실제 생성은 AWS Quick 앱 → 생성</span></div>' +
+    '</div>';
+}
+function renderChatMiniApps(flashId){
+  const grid = $("#qappsGrid"); if(!grid) return;
+  grid.querySelectorAll(".qapp-card.generated").forEach(el=>el.remove());
+  chatMiniApps().forEach(app=>{ if(app.id !== CHAT_MINIAPP_DEF.id) return; const full = Object.assign({}, CHAT_MINIAPP_DEF, app); full.desc = full.desc || CHAT_MINIAPP_DEF.desc; grid.insertAdjacentHTML("beforeend", miniAppCardHTML(full)); });
+  updateMiniAppCounts();
+  if(flashId){
+    const el = document.querySelector('.qapp-card[data-app="'+flashId+'"]');
+    if(el) el.classList.add("flash");
+  }
+}
+function updateMiniAppCounts(){
+  const extra = chatMiniApps().filter(a=>a.id===CHAT_MINIAPP_DEF.id).length;
+  const tot = 4 + extra;
+  const cnt = $("#qappsCount"); if(cnt) cnt.textContent = "앱 " + tot;
+  const lc = $("#qappsLauncherCount"); if(lc) lc.textContent = extra ? tot + "종 (채팅 생성 " + extra + "종 포함)" : "4종";
+  const rb = $("#qappsResetBtn"); if(rb) rb.style.display = extra ? "" : "none";
+}
+function resetChatMiniApps(){
+  saveChatMiniApps([]);
+  renderChatMiniApps();
+  showToast("채팅으로 추가된 시연용 미니앱을 초기화했습니다.", "ok");
+}
+function goToMiniApp(appId){
+  closeAiChat();
+  go("quick-apps");
+  setTimeout(()=>{
+    const el = document.querySelector('.qapp-card[data-app="'+appId+'"]');
+    if(el){
+      el.scrollIntoView({behavior:"smooth", block:"center"});
+      el.classList.add("flash");
+      setTimeout(()=>el.classList.remove("flash"), 4500);
+    }
+  }, 140);
+  showToast("Quick 스페이스 · 미니앱 탭의 새 미니앱 카드를 확인하세요.", "ok");
+}
+function appendChatBubbles(html){
+  const els = [];
+  ["#quickChat", "#aiChatBody"].forEach(sel=>{
+    const box = $(sel); if(!box) return;
+    const d = document.createElement("div");
+    d.className = "chat-bubble bot mapp-bubble";
+    d.innerHTML = html;
+    box.appendChild(d);
+    box.scrollTop = box.scrollHeight;
+    els.push(d);
+  });
+  return els;
+}
+function suppliesPreviewHTML(){
+  const rows = [
+    ["2026-12-22","총무·자산관리팀","A4 복사용지 20박스","신청","긴급"],
+    ["2026-12-22","계약자산팀","토너 카트리지 4개","승인 대기",""],
+    ["2026-12-21","전산기획팀","HDMI 케이블 6개","승인 대기",""],
+    ["2026-12-19","총무·자산관리팀","사무용 의자 2개","구매 중",""],
+    ["2026-12-18","경영지원본부","명함 제작 1,000매","구매 중",""],
+    ["2026-12-17","계약자산팀","파일 바인더 30개","지급 완료",""],
+    ["2026-12-16","인프라개선본부","공동인증서 저장매체 2개","지급 완료",""],
+    ["2026-12-22","총무·자산관리팀","정수기 필터 4개","신청","긴급"]
+  ];
+  const cls = {"신청":"amber","승인 대기":"blue","구매 중":"purple","지급 완료":"green"};
+  const tr = rows.map(r=>'<tr><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td><td>'+esc(r[2])+'</td><td><span class="badge '+cls[r[3]]+'">'+esc(r[3])+'</span></td><td>'+esc(r[4]||"-")+'</td></tr>').join("");
+  return '<div class="qapp-preview-box">' +
+    '<div class="qapp-preview-bar"><span>'+ICON.inbox+' 비품 신청 현황 관리</span><span>채팅 요청 생성 · 시연용</span></div>' +
+    '<div class="qapp-preview-body">' +
+      '<div class="qapp-pv-kpis">' +
+        '<div class="qapp-pv-kpi"><span>전체 신청</span><b>8건</b></div>' +
+        '<div class="qapp-pv-kpi"><span>승인 대기</span><b style="color:var(--amber)">2건</b></div>' +
+        '<div class="qapp-pv-kpi"><span>구매 중</span><b>2건</b></div>' +
+        '<div class="qapp-pv-kpi"><span>지급 완료</span><b style="color:var(--green)">2건</b></div>' +
+      '</div>' +
+      '<table class="data-table"><thead><tr><th>신청일</th><th>부서</th><th>품목 · 수량</th><th>상태</th><th>비고</th></tr></thead><tbody>'+tr+'</tbody></table>' +
+    '</div>' +
+  '</div>' +
+  '<p style="margin:0;color:var(--muted);font-size:11.5px">채팅 요청으로 <b>Quick 스페이스 · 미니앱</b> 탭에 추가된 <b>시연용</b> 카드입니다. 실제 신규 앱 생성은 AWS Quick의 <code>앱 → 생성</code>에서 이뤄집니다.</p>';
+}
+function startMiniAppFlow(text){
+  const def = CHAT_MINIAPP_DEF;
+  if(hasChatMiniApp(def.id)){
+    appendChatBubbles('<b>' + esc(def.name) + '</b> 미니앱이 이미 등록되어 있습니다.<div class="mapp-cta"><button type="button" onclick="goToMiniApp(\'' + def.id + '\')">미니앱 탭에서 보기</button></div><div class="mapp-note">※ 시연용 시뮬레이션 — 실제 신규 앱 생성은 AWS Quick의 앱 → 생성에서 이뤄집니다.</div>');
+    return;
+  }
+  const html = '<div class="mapp-head">미니앱 생성 요청을 처리합니다 — ' + esc(def.name) + '</div>' +
+    '<div class="mapp-steps">' + def.steps.map((s,i)=>'<div class="mapp-step" data-step="'+i+'"><span class="st-dot"></span><span><span class="st-label">'+esc(s[0])+'</span><span class="st-note"> — '+esc(s[1])+'</span></span></div>').join("") + '</div>' +
+    '<div class="mapp-note">※ 시연용 시뮬레이션 — 실제 신규 앱 생성은 AWS Quick의 앱 → 생성에서 이뤄집니다.</div>';
+  const bubbles = appendChatBubbles(html);
+  const mark = (idx, state)=>{
+    bubbles.forEach(b=>{
+      const el = b.querySelector('.mapp-step[data-step="'+idx+'"]'); if(!el) return;
+      el.classList.remove("active","done"); el.classList.add(state);
+      const dot = el.querySelector(".st-dot"); if(dot) dot.innerHTML = state === "done" ? ST_DONE_SVG : "";
+      if(b.parentElement) b.parentElement.scrollTop = b.parentElement.scrollHeight;
+    });
+  };
+  let i = 0;
+  const finish = ()=>{
+    const list = chatMiniApps();
+    if(!list.some(a=>a.id===def.id)){ list.push({id:def.id, name:def.name, desc:def.desc, created:"2026-12-22"}); saveChatMiniApps(list); }
+    renderChatMiniApps(def.id);
+    appendChatBubbles('<b>' + esc(def.name) + '</b> 미니앱을 Quick 스페이스 · 미니앱 탭에 추가했습니다.<br>· 화면: 요약 KPI · 상태 필터 · 신청 목록 8건<br>· 표시: <span class="badge green">시연용</span> 배지' +
+      '<div class="mapp-cta"><button type="button" onclick="goToMiniApp(\'' + def.id + '\')">미니앱 탭에서 보기</button></div>' +
+      '<div class="mapp-note">※ 시연용 시뮬레이션 — 실제 신규 앱 생성은 AWS Quick의 앱 → 생성에서 이뤄집니다.</div>');
+    showToast("비품 신청 현황 관리 미니앱을 미니앱 탭에 추가했습니다. (시연용)", "ok");
+  };
+  const tick = ()=>{
+    if(i > 0) mark(i-1, "done");
+    if(i >= def.steps.length){ finish(); return; }
+    mark(i, "active");
+    i++;
+    setTimeout(tick, 560);
+  };
+  tick();
 }
 
 /* ---------- MATERIALS / ORG / MANUAL ---------- */
@@ -2449,9 +2630,10 @@ function openManual(){
       <li><b>업무 현황판</b>: 미결재·확인 대기, 인수인계 진행률(5개 항목·인계자 1·2·3), 계약 요약(19건·43억 4,337만 원), 주의 계약 2건</li>
       <li><b>전자결재</b>: 결재함 · 기안 작성 · 업무인계·인수서(별지 제12호서식, 추후 기재 6건 자동 경고)</li>
       <li><b>계약 현황</b>: 나라장터 공개 계약 19건 필터·검색·상세 보기·CSV 내려받기</li>
-      <li><b>AWS Quick 연동 패널</b>: 우측 상단 'AWS Quick 연결 상태' 배지 또는 사이드 메뉴에서 열기 — 스페이스 ID·엔드포인트·SSO·Enterprise 상태 설정, 기존 Quick 스페이스·앱 6개 바로가기, 미리보기 AI</li>
+      <li><b>AWS Quick 연결 패널</b>: 우측 상단 'AWS Quick 연결 상태' 배지 또는 사이드 메뉴에서 열기 — 스페이스 ID·엔드포인트·SSO·Enterprise 상태 설정, Quick 스페이스·앱 바로가기(앱 4종 Public 공개 링크), 미리보기 AI</li>
       <li><b>업무 AI 도우미</b>: 우측 하단 고정 버튼(모든 화면 공통) 또는 홈 상단 AI 질문 바로 열기 — 추천 질문 4개·자유 질문 즉시 응답</li>
-      <li><b>Quick 스페이스 · 미니앱</b>: 공유 스페이스(자료 4건)와 사내 미니앱 4종(계약 현황 대시보드 · 업무인계·인수서 · 문서 검색/일괄 수정 · 인수인계 체크리스트) 런처 — 시연용 미리보기 + AWS Quick 새 창 열기</li>
+      <li><b>Quick 스페이스 · 미니앱</b>: 공유 스페이스(자료 4건)와 사내 미니앱 4종(계약 현황 대시보드 · 업무인계·인수서 · 문서 검색/일괄 수정 · 인수인계 체크리스트) 런처 — 시연용 미리보기 + Public 공개 링크(무로그인) 새 창 열기</li>
+      <li><b>채팅으로 미니앱 만들기(시연)</b>: 업무 AI 도우미에게 "비품 신청 현황 관리 미니앱 만들어줘"라고 요청하면 진행 단계가 표시되고 Quick 스페이스·미니앱 탭에 시연용 카드가 추가됩니다. (실제 신규 앱 생성은 AWS Quick의 앱 → 생성에서)</li>
     </ul>
     <div class="modal-section-title">2. 시연 순서 제안 (12/23 팀 미팅)</div>
     <ol style="margin:0 0 8px;padding-left:18px;line-height:1.75">
@@ -2504,6 +2686,7 @@ function init(){
   let saved = {};
   try{ saved = JSON.parse(localStorage.getItem("krm_quick_settings_v1") || "{}"); }catch(e){}
   state.quick = Object.assign({}, state.quick, saved);
+  renderChatMiniApps();
   applyQuickStatusUI();
 
   // filters
