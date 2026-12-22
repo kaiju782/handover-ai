@@ -57,8 +57,9 @@
 | `13_v1.1_handover_live.png` | **v1.1 리디자인** 전자결재 > 업무인계·인수서 — 배포 URL 실제 화면 |
 | `14_v1.1_quick_space_apps_live.png` | **v1.1 리디자인** Quick 스페이스·미니앱 탭 — 배포 URL 실제 화면 |
 | `15_v1.1_quick_space_public_live.png` | Public 공개 링크 4종 반영 후 Quick 스페이스·미니앱 탭 (배포 URL) |
-| `16_v1.1_chat_miniapp_progress_live.png` | 업무 AI 도우미 채팅 — 미니앱 생성 요청·단계별 진행 (배포 URL) |
-| `17_v1.1_quick_space_chat_added_live.png` | 채팅으로 추가된 `비품 신청 현황 관리`(시연용) 카드 — 강조 표시 (배포 URL) |
+| `16_v1.1_chat_miniapp_progress_live.png` | 업무 AI 도우미 채팅 — 미니앱 생성 요청·단계별 진행 중 (배포 URL) |
+| `17_v1.1_chat_miniapp_done_live.png` | 업무 AI 도우미 채팅 — 4단계 완료·`미니앱 탭에서 보기` (배포 URL) |
+| `18_v1.1_quick_space_chat_added_live.png` | 채팅으로 추가된 `비품 신청 현황 관리`(시연용) 카드 — 강조 표시 (배포 URL) |
 
 ## 동작 메모
 
